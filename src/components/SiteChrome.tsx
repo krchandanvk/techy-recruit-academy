@@ -60,15 +60,16 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto mt-12 max-w-6xl px-4 pb-10 text-center text-xs leading-relaxed text-ink-3">
       <div className="mb-3 flex flex-wrap justify-center gap-4 text-sm">
-        <Link href="/legal/terms">Terms</Link>
-        <Link href="/legal/privacy">Privacy</Link>
-        <Link href="/legal/refund">No-refund policy</Link>
+        <Link href="/legal/terms">Terms &amp; Conditions</Link>
+        <Link href="/legal/privacy">Privacy Policy</Link>
+        <Link href="/legal/refund">Refund &amp; Cancellation</Link>
+        <Link href="/legal/delivery">Delivery Policy</Link>
+        <Link href="/contact">Contact Us</Link>
         <a href={COMPANY.mainSite}>Techy Recruit</a>
-        <a href={`mailto:${COMPANY.email}`}>Contact</a>
       </div>
       {COMPANY.brand} is a unit of {COMPANY.legalName} · GSTIN {COMPANY.gstin}
       <br />
-      {COMPANY.shortAddress}
+      {COMPANY.shortAddress} · {COMPANY.email}
       <br />
       Course names may reference third-party technologies and certifications (AWS, Microsoft, Google, CompTIA, PMI, SAP, Tally, Adobe and others). Techy Recruit Academy is not affiliated with or endorsed by those vendors; courses are skill training and exam preparation only. Certificates are skill certificates issued by the company, not government or university qualifications.
     </footer>

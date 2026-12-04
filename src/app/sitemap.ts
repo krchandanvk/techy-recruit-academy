@@ -4,7 +4,7 @@ import { COMPANY } from "@/lib/company";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = COMPANY.academyUrl;
-  const pages = ["", "/courses", "/career-paths", "/pricing", "/verify", "/legal/terms", "/legal/privacy", "/legal/refund"];
+  const pages = ["", "/courses", "/career-paths", "/pricing", "/verify", "/legal/terms", "/legal/privacy", "/legal/refund", "/legal/delivery", "/contact"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}` })),
     ...COURSES.map((c) => ({ url: `${base}/courses/${c.slug}` })),
