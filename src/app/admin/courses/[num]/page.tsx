@@ -6,8 +6,9 @@ import { requireRole, STAFF_ROLES, MANAGER_ROLES } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { ADMIN_NAV, STATUS_STYLE } from "../../nav";
 import { SubmitButton } from "@/components/SubmitButton";
+import { readCourseContent } from "@/lib/content-import";
 import {
-  setCourseStatus, addModule, renameModule, deleteModule, moveItem, addLesson, updateLesson, deleteLesson,
+  setCourseStatus, addModule, renameModule, deleteModule, moveItem, addLesson, updateLesson, deleteLesson, importContent,
 } from "./actions";
 
 export const metadata: Metadata = { title: "Course builder | Admin", robots: { index: false } };
@@ -42,8 +43,9 @@ function LessonFields({ l }: { l?: { title: string; type: string; durationSec: n
   );
 }
 
-export default async function CourseBuilder({ params }: { params: Promise<{ num: string }> }) {
+export default async function CourseBuilder({ params, searchParams }: { params: Promise<{ num: string }>; searchParams: Promise<{ import?: string }> }) {
   const { num: numStr } = await params;
+  const { import: importMsg } = await searchParams;
   const num = Number.parseInt(numStr, 10);
   const user = await requireRole(STAFF_ROLES, `/admin/courses/${numStr}`);
   if (!Number.isFinite(num)) notFound();
@@ -54,6 +56,9 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
   });
   if (!course) notFound();
   const canPublish = MANAGER_ROLES.includes(user.role);
+  let repoLessons = 0;
+  let repoError: string | null = null;
+  try { repoLessons = readCourseContent(num)?.length ?? 0; } catch (e) { repoError = e instanceof Error ? e.message : "content file padhne mein dikkat"; }
   const totalLessons = course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const totalMin = Math.round(course.modules.flatMap((m) => m.lessons).reduce((n, l) => n + (l.durationSec ?? 0), 0) / 60);
 
@@ -95,6 +100,26 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
           )}
         </div>
       </section>
+
+      {importMsg && (
+        <p role={importMsg.startsWith("ok:") ? "status" : "alert"} className={`mt-4 rounded-xl px-4 py-3 text-sm ${importMsg.startsWith("ok:") ? "bg-[#DCFCE7] text-[#166534]" : "bg-coral-tint text-coral-text"}`}>
+          {importMsg.startsWith("ok:") ? `Import ho gaya: ${importMsg.slice(3)}.` : `Import nahi hua: ${importMsg.slice(4)}`}
+        </p>
+      )}
+      {(repoLessons > 0 || repoError) && canPublish && (
+        <section className="card mt-4 flex flex-wrap items-center justify-between gap-3 p-5">
+          <div className="text-sm">
+            <p className="font-semibold">Repo mein is course ke {repoLessons} lesson drafts hain</p>
+            <p className="text-ink-3">{repoError ?? "Import karne pe wahi lessons update honge (module + order se match), naye ban jayenge, aur unke sawaal badal jayenge. Admin editor mein kiye badlaav us lesson pe overwrite ho jayenge."}</p>
+          </div>
+          {!repoError && (
+            <form action={importContent}>
+              <input type="hidden" name="num" value={course.num} />
+              <SubmitButton className="min-h-11 rounded-xl bg-navy px-5 text-sm font-bold text-white">Repo se content import karo</SubmitButton>
+            </form>
+          )}
+        </section>
+      )}
 
       <div className="mt-6 space-y-4">
         {course.modules.map((m, mi) => (

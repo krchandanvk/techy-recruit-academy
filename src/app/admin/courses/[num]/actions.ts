@@ -1,5 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { importCourseContent } from "@/lib/content-import";
 import type { CourseStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { requireRole, STAFF_ROLES, MANAGER_ROLES } from "@/lib/auth";
@@ -126,4 +128,21 @@ export async function deleteLesson(fd: FormData) {
   // Lessons students have already started are kept, so their progress and notes stay intact.
   if (used === 0) await prisma.lesson.delete({ where: { id } });
   await done(lesson.module.course.num);
+}
+
+/** Load the course's lesson drafts from content/courses in the repo (managers only). */
+export async function importContent(fd: FormData) {
+  const user = await requireRole(MANAGER_ROLES);
+  const num = int(fd, "num");
+  let msg: string;
+  try {
+    const r = await importCourseContent(num);
+    await prisma.auditLog.create({ data: { adminId: user.id, action: "course.import", details: { num, ...r }, reason: `Imported course ${num} content from repo` } });
+    msg = `ok:${r.lessons} lessons (${r.created} naye, ${r.updated} update), ${r.questions} sawaal`;
+  } catch (e) {
+    msg = `err:${e instanceof Error ? e.message : "Import nahi hua"}`;
+  }
+  await done(num);
+  revalidatePath("/learn", "layout");
+  redirect(`/admin/courses/${num}?import=${encodeURIComponent(msg)}`);
 }
