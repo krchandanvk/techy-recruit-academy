@@ -26,8 +26,16 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     prisma.order.findMany({ where: { userId: user.id, status: "PAID" }, orderBy: { createdAt: "desc" }, include: { plan: true } }),
     pathUpgradeOffers(user.id),
   ]);
-  const active = entitlements.filter((e) => e.status === "ACTIVE" && e.expiryAt > now);
-  const expired = entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now));
+  // One card per course: renewals and upgrades stack extra entitlement rows, so
+  // keep the row that runs longest. A course that is active is never "expired".
+  const latestPerCourse = (rows: typeof entitlements) => {
+    const m = new Map<number, (typeof entitlements)[number]>();
+    for (const e of rows) if (!m.has(e.courseNum) || e.expiryAt > m.get(e.courseNum)!.expiryAt) m.set(e.courseNum, e);
+    return [...m.values()].sort((x, y) => y.expiryAt.getTime() - x.expiryAt.getTime());
+  };
+  const active = latestPerCourse(entitlements.filter((e) => e.status === "ACTIVE" && e.expiryAt > now));
+  const activeNums = new Set(active.map((e) => e.courseNum));
+  const expired = latestPerCourse(entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now) && !activeNums.has(e.courseNum)));
 
   return (
     <AppShell

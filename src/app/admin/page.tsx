@@ -16,7 +16,8 @@ export default async function AdminHome() {
     prisma.course.count({ where: { status: "PUBLISHED" } }),
     prisma.course.count({ where: { status: "DRAFT" } }),
     prisma.lesson.count(),
-    prisma.entitlement.count({ where: { status: "ACTIVE", expiryAt: { gt: now } } }),
+    // distinct student + course pairs (stacked renewals are extra rows)
+    prisma.entitlement.groupBy({ by: ["userId", "courseNum"], where: { status: "ACTIVE", expiryAt: { gt: now } } }).then((g) => g.length),
     prisma.order.aggregate({ where: { status: "PAID" }, _count: true, _sum: { total: true } }),
     prisma.user.findMany({ orderBy: { createdAt: "desc" }, take: 6 }),
   ]);
