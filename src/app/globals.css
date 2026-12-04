@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1e2148;
+  --color-navy-2: #2a2e5c;
+  --color-navy-3: #3b4075;
+  --color-coral: #f07467;
+  --color-coral-dark: #cc4636;
+  --color-coral-text: #b83b2d;
+  --color-coral-tint: #fdedea;
+  --color-page: #f5f6fb;
+  --color-ink-2: #475569;
+  --color-ink-3: #64748b;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(30, 33, 72, 0.06);
+}

@@ -1,0 +1,305 @@
+// Techy Recruit Academy data model (from PRD "Data Model").
+// Database: Supabase Postgres (Mumbai, ap-south-1). Env: DATABASE_URL + DIRECT_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Supabase pooled (port 6543, ?pgbouncer=true)
+  directUrl = env("DIRECT_URL")   // Supabase direct (port 5432), used for migrations
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+  SUPER_ADMIN
+  EDITOR
+}
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum PlanType {
+  SINGLE
+  PATH
+  PICK_N
+  ALL_ACCESS
+}
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+enum EntitlementStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  SUSPENDED
+}
+enum EntitlementSource {
+  ORDER
+  CREDIT
+  UPGRADE
+  ADMIN_GRANT
+  SUBSCRIPTION
+}
+enum CertificateType {
+  COURSE
+  CAREER_PATH
+}
+enum CertificateTemplate {
+  CLASSIC
+  MODERN
+  MINIMAL
+  GOLD
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  mobile         String?
+  passwordHash   String?
+  role           Role     @default(STUDENT)
+  languagePref   String   @default("hinglish")
+  reminderTime   String?  // "08:00"
+  whatsappOptIn  Boolean  @default(false)
+  state          String?  // for GST place of supply
+  talentPoolOptIn Boolean @default(false) // share profile with Techy Recruit
+  createdAt      DateTime @default(now())
+  sessions       Session[]
+  orders         Order[]
+  entitlements   Entitlement[]
+  progress       Progress[]
+  notes          Note[]
+  attempts       TestAttempt[]
+  certificates   Certificate[]
+  credits        PlanCredit[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  deviceInfo String?
+  ip         String?
+  lastSeen   DateTime @default(now())
+}
+
+model Category {
+  id      String   @id
+  name    String
+  order   Int
+  courses Course[]
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  num         Int          @unique
+  slug        String       @unique
+  title       String
+  categoryId  String
+  category    Category     @relation(fields: [categoryId], references: [id])
+  level       String
+  weeks       Int
+  languages   String[]
+  status      CourseStatus @default(DRAFT)
+  outcomes    String[]
+  modules     Module[]
+  questions   Question[]
+}
+
+model Module {
+  id       String   @id @default(cuid())
+  courseId String
+  course   Course   @relation(fields: [courseId], references: [id])
+  title    String
+  order    Int
+  lessons  Lesson[]
+}
+
+model Lesson {
+  id              String  @id @default(cuid())
+  moduleId        String
+  module          Module  @relation(fields: [moduleId], references: [id])
+  title           String
+  order           Int
+  type            String  // video | text | quiz | task
+  videoHinglishId String?
+  videoEnglishId  String?
+  durationSec     Int?
+  isFreePreview   Boolean @default(false)
+  progress        Progress[]
+  notes           Note[]
+}
+
+model Plan {
+  id             String   @id @default(cuid())
+  code           String   @unique // e.g. single-12m, path-6m
+  name           String
+  type           PlanType
+  credits        Int?
+  mrp            Int
+  price          Int      // before GST, also the floor price
+  floorPrice     Int
+  gstRate        Float    @default(0.18)
+  durationMonths Int      // 6 or 12
+  bonusMonths    Int      // 1 or 3
+  isActive       Boolean  @default(true)
+  courseNums     Int[]    // fixed courses for SINGLE / PATH
+  orders         Order[]
+}
+
+model Coupon {
+  id           String    @id @default(cuid())
+  code         String    @unique
+  type         String    // percent_mrp | flat | extra_month
+  value        Int
+  appliesTo    String    // all | plan:<id> | courses
+  maxUses      Int?
+  perUserLimit Int       @default(1)
+  validTill    DateTime?
+  active       Boolean   @default(true)
+}
+
+model Affiliate {
+  id              String   @id @default(cuid())
+  name            String
+  contact         String
+  type            String
+  code            String   @unique
+  commissionType  String   // percent | flat
+  commissionValue Int
+  cookieDays      Int      @default(30)
+  active          Boolean  @default(true)
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id])
+  planId          String
+  plan            Plan        @relation(fields: [planId], references: [id])
+  couponCode      String?
+  affiliateCode   String?
+  mrp             Int
+  discount        Int
+  taxable         Float
+  cgst            Float       @default(0)
+  sgst            Float       @default(0)
+  igst            Float       @default(0)
+  total           Float
+  buyerState      String
+  razorpayOrderId String?     @unique
+  status          OrderStatus @default(PENDING)
+  noRefundAccepted Boolean    @default(false)
+  createdAt       DateTime    @default(now())
+  payments        Payment[]
+}
+
+model Payment {
+  id                String   @id @default(cuid())
+  orderId           String
+  order             Order    @relation(fields: [orderId], references: [id])
+  razorpayPaymentId String   @unique
+  signatureVerified Boolean
+  method            String?
+  capturedAt        DateTime?
+  rawWebhook        Json?
+}
+
+model Entitlement {
+  id       String            @id @default(cuid())
+  userId   String
+  user     User              @relation(fields: [userId], references: [id])
+  courseNum Int
+  source   EntitlementSource
+  orderId  String?
+  startAt  DateTime
+  expiryAt DateTime
+  status   EntitlementStatus @default(ACTIVE)
+  @@index([userId, courseNum])
+}
+
+model PlanCredit {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  orderId  String
+  total    Int
+  used     Int      @default(0)
+  expiryAt DateTime
+}
+
+model Progress {
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  lessonId     String
+  lesson       Lesson   @relation(fields: [lessonId], references: [id])
+  watchPercent Int      @default(0)
+  completedAt  DateTime?
+  @@id([userId, lessonId])
+}
+
+model Note {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  lessonId       String
+  lesson         Lesson   @relation(fields: [lessonId], references: [id])
+  videoTimestamp Int?
+  content        String
+  updatedAt      DateTime @updatedAt
+}
+
+model Question {
+  id            String  @id @default(cuid())
+  courseId      String
+  course        Course  @relation(fields: [courseId], references: [id])
+  topic         String
+  difficulty    Int
+  text          String
+  options       String[]
+  correctOption Int
+  explanation   String?
+}
+
+model TestAttempt {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  courseNum    Int
+  questionIds  String[]
+  scorePercent Float?
+  passed       Boolean   @default(false)
+  startedAt    DateTime  @default(now())
+  submittedAt  DateTime?
+}
+
+model Certificate {
+  id          String              @id // public code, e.g. TRA-DA-2026-04817
+  userId      String
+  user        User                @relation(fields: [userId], references: [id])
+  type        CertificateType
+  courseNum   Int?
+  pathSlug    String?
+  score       Float
+  distinction Boolean             @default(false)
+  template    CertificateTemplate @default(CLASSIC)
+  status      String              @default("valid")
+  issuedAt    DateTime            @default(now())
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  adminId      String
+  action       String
+  targetUserId String?
+  details      Json?
+  reason       String
+  createdAt    DateTime @default(now())
+}

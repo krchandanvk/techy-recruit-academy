@@ -1,0 +1,45 @@
+import Link from "next/link";
+import type { Course } from "@/data/courses";
+import { getCategory } from "@/data/courses";
+import { inr, SINGLE_MRP } from "@/lib/pricing";
+
+export function CourseCard({ course }: { course: Course }) {
+  const cat = getCategory(course.category);
+  return (
+    <article className="card flex flex-col gap-3 p-5">
+      <div className="flex items-center justify-between">
+        <span className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: cat.tint, color: cat.text }}>
+          {cat.name}
+        </span>
+        <span className="text-xs text-ink-3">#{course.num}</span>
+      </div>
+      <h3 className="min-h-11 font-display text-[17px] font-bold leading-snug">
+        <Link href={`/courses/${course.slug}`} className="hover:underline">
+          {course.title}
+        </Link>
+      </h3>
+      <div className="flex flex-wrap gap-1.5 text-xs text-ink-2">
+        <span className="rounded-lg bg-page px-2 py-1">{course.level}</span>
+        <span className="rounded-lg bg-page px-2 py-1">{course.weeks} {course.weeks === 1 ? "hafta" : "hafte"}</span>
+        <span className="rounded-lg bg-page px-2 py-1">Hinglish + English</span>
+      </div>
+      <p className="text-sm text-ink-2">Free certificate · projects · daily reminders</p>
+      <div className="mt-auto flex items-end justify-between gap-2">
+        <div>
+          <div className="text-xs text-ink-3">
+            <s>{inr(SINGLE_MRP["6m"])}</s> <span className="font-bold text-green-700">53% off</span>
+          </div>
+          <div className="font-display text-lg font-bold">
+            ₹699 <span className="text-xs font-medium text-ink-2">+ GST</span>
+          </div>
+        </div>
+        <Link
+          href={`/courses/${course.slug}`}
+          className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
+        >
+          Details
+        </Link>
+      </div>
+    </article>
+  );
+}
