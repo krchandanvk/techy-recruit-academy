@@ -12,7 +12,7 @@ import CheckoutForm from "./CheckoutForm";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
-const TYPE: Record<string, string> = { single: "single", path: "path", all: "all" };
+const TYPE: Record<string, string> = { single: "single", path: "path", all: "all", pick3: "pick3", pick5: "pick5" };
 
 export default async function CheckoutPage({
   searchParams,
@@ -78,6 +78,14 @@ export default async function CheckoutPage({
                 ))}
               </ol>
             )}
+            {first.courseNums.length === 0 && (
+              <p className="mt-4 rounded-xl bg-page px-4 py-3 text-sm text-ink-2">
+                <T
+                  hi="Payment ke baad aapko course credits milenge. Dashboard mein 'Courses chuno' se apni pasand ke courses ek-ek karke unlock karo, plan ki poori avadhi tak."
+                  en="After payment you get course credits. Use 'Choose courses' in your dashboard to unlock the courses you want, one by one, for the full plan period."
+                />
+              </p>
+            )}
             {owned.length > 0 && (
               <p className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
                 <T
@@ -90,7 +98,7 @@ export default async function CheckoutPage({
               <li><T hi="✓ Hinglish aur English videos, quiz aur project" en="✓ Hinglish and English videos, quizzes and project" /></li>
               <li><T hi="✓ Free certificate (final test 60%+)" en="✓ Free certificate (60%+ on the final test)" /></li>
               <li><T hi="✓ Payment ke turant baad dashboard mein access" en="✓ Access in your dashboard right after payment" /></li>
-              <li><T hi="✓ GST invoice email pe" en="✓ GST invoice by email" /></li>
+              <li><T hi="✓ GST invoice turant dashboard mein" en="✓ GST invoice instantly in your dashboard" /></li>
             </ul>
           </section>
           <CheckoutForm

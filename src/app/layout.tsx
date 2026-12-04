@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
+import { RefCapture } from "@/components/RefCapture";
 
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.academyUrl),
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <RefCapture />
+        {children}
+      </body>
     </html>
   );
 }

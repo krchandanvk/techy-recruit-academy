@@ -6,7 +6,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/courses", label: "Courses", icon: "book" },
   { href: "/admin/students", label: "Students", icon: "users" },
   { href: "/admin/orders", label: "Orders & payments", icon: "cart" },
-  { href: "/admin/coupons", label: "Coupons", icon: "tag", soon: true },
+  { href: "/admin/coupons", label: "Coupons", icon: "tag" },
   { href: "/admin/affiliates", label: "Affiliates", icon: "link", soon: true },
   { href: "/admin/certificates", label: "Certificates", icon: "award", soon: true },
   { href: "/admin/settings", label: "Settings", icon: "settings", soon: true },

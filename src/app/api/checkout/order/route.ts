@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstBreakup } from "@/lib/pricing";
+import { quoteCoupon, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 
 export async function POST(req: NextRequest) {
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; noRefundAccepted?: boolean;
+    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; noRefundAccepted?: boolean; coupon?: string;
   };
   if (body.noRefundAccepted !== true) return NextResponse.json({ error: "accept_policy" }, { status: 400 });
   const state = String(body.state ?? "");
@@ -22,7 +23,18 @@ export async function POST(req: NextRequest) {
   if (!purchase) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
 
   // Price always comes from the database, never from the browser.
-  const taxable = purchase.plan.floorPrice;
+  let taxable = purchase.plan.price;
+  let couponCode: string | null = null;
+  let extraMonths = 0;
+  if (body.coupon) {
+    const q = await quoteCoupon(body.coupon, purchase.plan, user.id);
+    if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
+    taxable = q.price;
+    couponCode = q.code;
+    extraMonths = q.extraMonths;
+  }
+  taxable = Math.max(purchase.plan.floorPrice, taxable);
+  const affiliateCode = await validAffiliate(req.cookies.get("tra_ref")?.value);
   const gst = gstBreakup(taxable, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
@@ -41,6 +53,9 @@ export async function POST(req: NextRequest) {
       noRefundAccepted: true,
       courseNums: purchase.courseNums,
       pathSlug: purchase.pathSlug,
+      couponCode,
+      affiliateCode,
+      extraMonths,
     },
   });
 

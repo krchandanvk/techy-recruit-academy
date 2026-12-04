@@ -24,7 +24,19 @@ export async function resolvePurchase(input: PurchaseInput): Promise<ResolvedPur
   if (plan.type === "ALL_ACCESS") {
     return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: "All-Access (all 50 courses)" };
   }
-  return null; // Pick-N credit plans come in the next step
+  if (plan.type === "PICK_N" && plan.credits) {
+    // Credits are granted on payment; the student picks courses afterwards.
+    return { plan, courseNums: [], pathSlug: null, label: `Pick Any ${plan.credits} (${plan.credits} course credits)` };
+  }
+  return null;
+}
+
+/** Indian financial year label (April to March) in IST, e.g. "26-27". */
+export function financialYear(d: Date) {
+  const ist = new Date(d.getTime() + 330 * 60 * 1000);
+  const y = ist.getUTCFullYear();
+  const start = ist.getUTCMonth() >= 3 ? y : y - 1;
+  return `${String(start).slice(2)}-${String(start + 1).slice(2)}`;
 }
 
 export function addMonths(date: Date, months: number) {
@@ -61,9 +73,24 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
 
     if (claimed.count === 0) return { granted: false };
 
+    // GST invoice number: one running sequence, labelled by Indian financial year.
+    const [{ n }] = await tx.$queryRaw<{ n: bigint }[]>`SELECT nextval('invoice_seq') AS n`;
+    const issued = new Date();
+    await tx.order.update({
+      where: { id: orderId },
+      data: { invoiceNo: `TRA/${financialYear(issued)}/${String(n).padStart(6, "0")}`, invoiceDate: issued },
+    });
+
     const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { plan: true } });
-    const months = order.plan.durationMonths + order.plan.bonusMonths;
+    const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
     const now = new Date();
+
+    if (order.plan.type === "PICK_N" && order.plan.credits) {
+      await tx.planCredit.create({
+        data: { userId: order.userId, orderId: order.id, total: order.plan.credits, expiryAt: addMonths(now, months) },
+      });
+      return { granted: true };
+    }
 
     for (const courseNum of order.courseNums) {
       const current = await tx.entitlement.findFirst({
@@ -77,4 +104,34 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
     }
     return { granted: true };
   });
+}
+
+/**
+ * Spend one credit on a course. Uses the credit that expires first; the course
+ * stays open until that credit's plan ends. Returns false when no credit is left.
+ */
+export async function claimCredit(userId: string, courseNum: number) {
+  return prisma.$transaction(async (tx) => {
+    const now = new Date();
+    const active = await tx.entitlement.findFirst({ where: { userId, courseNum, status: "ACTIVE", expiryAt: { gt: now } } });
+    if (active) return { ok: false as const, reason: "already" as const };
+
+    const credits = await tx.planCredit.findMany({ where: { userId, expiryAt: { gt: now } }, orderBy: { expiryAt: "asc" } });
+    const credit = credits.find((c) => c.used < c.total);
+    if (!credit) return { ok: false as const, reason: "none" as const };
+
+    // Conditional update so two clicks cannot spend the same credit twice.
+    const spent = await tx.planCredit.updateMany({ where: { id: credit.id, used: credit.used }, data: { used: { increment: 1 } } });
+    if (spent.count === 0) return { ok: false as const, reason: "retry" as const };
+
+    await tx.entitlement.create({
+      data: { userId, courseNum, source: "CREDIT", orderId: credit.orderId, startAt: now, expiryAt: credit.expiryAt },
+    });
+    return { ok: true as const };
+  });
+}
+
+export async function creditsLeft(userId: string) {
+  const credits = await prisma.planCredit.findMany({ where: { userId, expiryAt: { gt: new Date() } } });
+  return credits.reduce((n, c) => n + Math.max(0, c.total - c.used), 0);
 }

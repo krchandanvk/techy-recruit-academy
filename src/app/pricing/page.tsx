@@ -55,9 +55,13 @@ export default function PricingPage() {
           <div className="card mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
             <div>
               <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>
-              <p className="mt-1 text-sm text-ink-2"><T hi="Single course: course page pe 'Abhi enroll karo'. Career Path: Career Paths page pe 'Yeh path lo'. Pick Any 3/5 jaldi aa raha hai." en="Single course: 'Enroll now' on the course page. Career Path: 'Get this path' on the Career Paths page. Pick Any 3/5 is coming soon." /></p>
+              <p className="mt-1 text-sm text-ink-2"><T hi="Single course: course page pe 'Abhi enroll karo'. Career Path: Career Paths page pe 'Yeh path lo'. Pick Any 3/5: payment ke baad apni pasand ke courses chuno." en="Single course: 'Enroll now' on the course page. Career Path: 'Get this path' on the Career Paths page. Pick Any 3/5: choose your courses after payment." /></p>
             </div>
-            <a href="/checkout?plan=all&d=12m" className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-6 font-bold text-white"><T hi="All-Access lo" en="Get All-Access" /></a>
+            <div className="flex flex-wrap gap-2">
+              <a href="/checkout?plan=pick3&d=12m" className="inline-flex min-h-12 items-center rounded-2xl border border-slate-200 bg-white px-5 font-bold text-navy">Pick Any 3</a>
+              <a href="/checkout?plan=pick5&d=12m" className="inline-flex min-h-12 items-center rounded-2xl border border-slate-200 bg-white px-5 font-bold text-navy">Pick Any 5</a>
+              <a href="/checkout?plan=all&d=12m" className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-6 font-bold text-white"><T hi="All-Access lo" en="Get All-Access" /></a>
+            </div>
           </div>
         )}
         <div className="mt-6 grid gap-4 md:grid-cols-2">

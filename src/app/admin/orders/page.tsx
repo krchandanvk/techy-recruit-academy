@@ -55,9 +55,9 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
         ))}
       </nav>
       <div className="card mt-4 overflow-x-auto">
-        <table className="w-full min-w-[860px] text-left text-sm">
+        <table className="w-full min-w-[980px] text-left text-sm">
           <thead className="text-xs text-ink-3">
-            <tr><th className="p-3">Date</th><th className="p-3">Student</th><th className="p-3">Item</th><th className="p-3">Plan</th><th className="p-3">State</th><th className="p-3">Total</th><th className="p-3">Status</th><th className="p-3">Payment ID</th></tr>
+            <tr><th className="p-3">Date</th><th className="p-3">Student</th><th className="p-3">Item</th><th className="p-3">Plan</th><th className="p-3">State</th><th className="p-3">Total</th><th className="p-3">Status</th><th className="p-3">Payment ID</th><th className="p-3">Invoice</th></tr>
           </thead>
           <tbody>
             {orders.map((o) => (
@@ -70,6 +70,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
                 <td className="p-3 font-semibold">{inr(o.total, 2)}</td>
                 <td className="p-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STYLE[o.status]}`}>{o.status}</span></td>
                 <td className="p-3 font-mono text-xs">{o.payments[0]?.razorpayPaymentId ?? "—"}</td>
+                <td className="p-3 text-xs">{o.invoiceNo ? <Link href={`/invoice/${o.id}`} className="text-coral-text underline">{o.invoiceNo}</Link> : "—"}</td>
               </tr>
             ))}
           </tbody>

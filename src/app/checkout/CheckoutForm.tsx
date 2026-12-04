@@ -25,7 +25,20 @@ function loadRazorpay(): Promise<boolean> {
   });
 }
 
+const COUPON_ERR: Record<string, { hi: string; en: string }> = {
+  invalid: { hi: "Yeh code sahi nahi hai.", en: "This code is not valid." },
+  expired: { hi: "Yeh code expire ho gaya hai.", en: "This code has expired." },
+  used_up: { hi: "Is code ki limit poori ho gayi.", en: "This code has reached its limit." },
+  not_for_plan: { hi: "Yeh code is plan pe nahi chalta.", en: "This code does not apply to this plan." },
+  already_used: { hi: "Aap yeh code pehle use kar chuke ho.", en: "You have already used this code." },
+};
+
 const ERR: Record<string, { hi: string; en: string }> = {
+  coupon_invalid: { hi: "Coupon sahi nahi hai. Hata ke dobara try karo.", en: "The coupon is not valid. Remove it and try again." },
+  coupon_expired: { hi: "Coupon expire ho gaya.", en: "The coupon has expired." },
+  coupon_used_up: { hi: "Coupon ki limit poori ho gayi.", en: "The coupon has reached its limit." },
+  coupon_not_for_plan: { hi: "Yeh coupon is plan pe nahi chalta.", en: "This coupon does not apply to this plan." },
+  coupon_already_used: { hi: "Aap yeh coupon pehle use kar chuke ho.", en: "You have already used this coupon." },
   state_required: { hi: "Apna state chuno, GST usi se lagta hai.", en: "Choose your state; GST depends on it." },
   accept_policy: { hi: "Aage badhne ke liye refund policy maanni hogi.", en: "Please accept the refund policy to continue." },
   not_configured: { hi: "Payment abhi set up ho raha hai. Thodi der baad try karo.", en: "Payments are still being set up. Please try again later." },
@@ -47,9 +60,26 @@ export default function CheckoutForm({
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; price: number; extraMonths: number; note: { hi: string; en: string } } | null>(null);
+  const [couponErr, setCouponErr] = useState<string | null>(null);
 
   const opt = options.find((o) => o.d === d)!;
-  const gst = useMemo(() => (state ? gstBreakup(opt.price, state) : null), [opt.price, state]);
+  const price = coupon ? coupon.price : opt.price;
+  const gst = useMemo(() => (state ? gstBreakup(price, state) : null), [price, state]);
+
+  async function applyCoupon(code = couponInput, planCode = opt.code) {
+    setCouponErr(null);
+    if (!code.trim()) { setCoupon(null); return; }
+    const res = await fetch("/api/checkout/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ planCode, coupon: code }),
+    });
+    const q = await res.json();
+    if (q.ok) setCoupon(q);
+    else { setCoupon(null); setCouponErr(q.reason ?? "invalid"); }
+  }
 
   async function pay() {
     setErr(null);
@@ -60,7 +90,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, noRefundAccepted: true }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, noRefundAccepted: true, coupon: coupon?.code }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -105,7 +135,7 @@ export default function CheckoutForm({
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {options.map((o) => (
             <label key={o.d} className={`cursor-pointer rounded-2xl border-2 p-4 ${d === o.d ? "border-coral-dark bg-coral-tint" : "border-slate-200"}`}>
-              <input type="radio" name="duration" value={o.d} checked={d === o.d} onChange={() => setD(o.d)} className="sr-only" />
+              <input type="radio" name="duration" value={o.d} checked={d === o.d} onChange={() => { setD(o.d); if (coupon) applyCoupon(coupon.code, o.code); }} className="sr-only" />
               <span className="flex items-center justify-between font-bold">
                 <T hi={`${o.paid} mahine + ${o.bonus} FREE`} en={`${o.paid} months + ${o.bonus} FREE`} />
                 {o.d === "12m" && <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] text-white">Best value</span>}
@@ -125,10 +155,26 @@ export default function CheckoutForm({
         </select>
       </label>
 
+      <div className="mt-5">
+        <label htmlFor="coupon" className="text-sm font-semibold"><T hi="Coupon ya referral code (agar hai)" en="Coupon or referral code (if any)" /></label>
+        <div className="mt-1 flex gap-2">
+          <input id="coupon" value={couponInput} onChange={(e) => setCouponInput(e.target.value.toUpperCase())} autoComplete="off"
+            className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 uppercase outline-none focus:border-navy" />
+          <button type="button" onClick={() => applyCoupon()} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">
+            <T hi="Lagao" en="Apply" />
+          </button>
+        </div>
+        {coupon && <p className="mt-2 text-sm text-[#166534]"><T {...coupon.note} /></p>}
+        {couponErr && <p className="mt-2 text-sm text-coral-text"><T {...(COUPON_ERR[couponErr] ?? COUPON_ERR.invalid)} /></p>}
+      </div>
+
       <dl className="mt-5 space-y-2 rounded-2xl bg-page p-4 text-sm">
         <div className="flex justify-between"><dt>MRP</dt><dd className="text-ink-3"><s>{inr(opt.mrp)}</s></dd></div>
-        <div className="flex justify-between"><dt><T hi="Launch discount" en="Launch discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - opt.price)}</dd></div>
-        <div className="flex justify-between"><dt><T hi="Price (GST se pehle)" en="Price (before GST)" /></dt><dd>{inr(opt.price, 2)}</dd></div>
+        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - price)}</dd></div>
+        {coupon && coupon.extraMonths > 0 && (
+          <div className="flex justify-between"><dt><T hi="Extra free months" en="Extra free months" /></dt><dd className="text-[#166534]">+ {coupon.extraMonths}</dd></div>
+        )}
+        <div className="flex justify-between"><dt><T hi="Price (GST se pehle)" en="Price (before GST)" /></dt><dd>{inr(price, 2)}</dd></div>
         {gst && gst.cgst > 0 && (
           <>
             <div className="flex justify-between"><dt>CGST 9%</dt><dd>{inr(gst.cgst, 2)}</dd></div>

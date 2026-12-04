@@ -200,6 +200,9 @@ model Order {
   courseNums      Int[]       // courses this order unlocks
   pathSlug        String?     // career path, for PATH plans
   fulfilledAt     DateTime?   // set once access has been granted (idempotency)
+  extraMonths     Int         @default(0) // bonus months from an extra_month coupon
+  invoiceNo       String?     @unique // TRA/26-27/000001, from invoice_seq at payment
+  invoiceDate     DateTime?
   createdAt       DateTime    @default(now())
   payments        Payment[]
 

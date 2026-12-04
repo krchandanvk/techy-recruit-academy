@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireUser, isStaff } from "@/lib/auth";
+import { creditsLeft } from "@/lib/orders";
 import { AppShell, StatCard } from "@/components/AppShell";
 import { byNum, getCategory } from "@/data/courses";
 import { STUDENT_NAV } from "./nav";
@@ -10,14 +11,16 @@ export const metadata: Metadata = { title: "My dashboard", robots: { index: fals
 
 const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string; picked?: string }> }) {
   const user = await requireUser("/dashboard");
-  const { denied, paid } = await searchParams;
+  const { denied, paid, picked } = await searchParams;
   const now = new Date();
 
-  const [entitlements, certificates] = await Promise.all([
+  const [entitlements, certificates, credits, orders] = await Promise.all([
     prisma.entitlement.findMany({ where: { userId: user.id }, orderBy: { expiryAt: "desc" } }),
     prisma.certificate.count({ where: { userId: user.id, status: "valid" } }),
+    creditsLeft(user.id),
+    prisma.order.findMany({ where: { userId: user.id, status: "PAID" }, orderBy: { createdAt: "desc" }, include: { plan: true } }),
   ]);
   const active = entitlements.filter((e) => e.status === "ACTIVE" && e.expiryAt > now);
   const expired = entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now));
@@ -32,8 +35,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     >
       {paid && (
         <p role="status" className="mb-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">
-          Payment ho gaya! Aapka course neeche unlock ho gaya hai. GST invoice email pe aayega.
+          Payment ho gaya! Aapka course neeche unlock ho gaya hai. GST invoice neeche "Payments aur invoices" mein hai.
         </p>
+      )}
+      {picked && (
+        <p role="status" className="mb-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Course unlock ho gaya! Neeche My courses mein dekho.</p>
+      )}
+      {credits > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-coral-tint px-5 py-4">
+          <p className="text-sm"><strong className="font-display text-lg">{credits} course credits</strong> bache hain. Apni pasand ke courses unlock karo.</p>
+          <Link href="/dashboard/choose" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white no-underline">Courses chuno</Link>
+        </div>
       )}
       {denied && (
         <p role="alert" className="mb-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">
@@ -87,6 +99,19 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <li key={e.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                 <span>{byNum(e.courseNum)?.title ?? `Course ${e.courseNum}`}</span>
                 <span className="text-ink-3">{e.status === "ACTIVE" ? `Expired ${fmt(e.expiryAt)}` : e.status}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {orders.length > 0 && (
+        <>
+          <h2 className="mt-8 font-display text-lg font-bold">Payments aur invoices</h2>
+          <ul className="card mt-3 divide-y divide-slate-100">
+            {orders.map((o) => (
+              <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                <span>{fmt(o.createdAt)} · {o.plan.name} · ₹{o.total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                {o.invoiceNo && <Link href={`/invoice/${o.id}`} className="font-semibold text-coral-text">Invoice {o.invoiceNo}</Link>}
               </li>
             ))}
           </ul>
