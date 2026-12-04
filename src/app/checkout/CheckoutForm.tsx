@@ -156,7 +156,7 @@ export default function CheckoutForm({
               </span>
               <span className="mt-1 block text-sm text-ink-3"><s>{inr(o.upgrade ? o.price : o.mrp)}</s></span>
               <span className="block font-display text-2xl font-bold">{inr(o.upgrade ? o.upgrade.price : o.price, o.upgrade && o.upgrade.price % 1 ? 2 : 0)} <span className="text-sm font-medium text-ink-2">+ GST</span></span>
-              {!o.upgrade && options.some((x) => x.upgrade) && <span className="mt-1 block text-xs text-ink-3"><T hi="Upgrade credit 12 mahine wale pe hi" en="Upgrade credit applies to the longer plan only" /></span>}
+              {!o.upgrade && options.some((x) => x.upgrade) && <span className="mt-1 block text-xs text-ink-3"><T hi="Upgrade credit is avadhi pe nahi lagta" en="Upgrade credit does not apply to this duration" /></span>}
             </label>
           ))}
         </div>
