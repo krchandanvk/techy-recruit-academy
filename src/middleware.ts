@@ -4,6 +4,23 @@ import { NextResponse, type NextRequest } from "next/server";
 // Refreshes the Supabase session cookie and keeps logged-out visitors out of
 // /dashboard and /admin. Role checks happen on the server pages themselves.
 export async function middleware(request: NextRequest) {
+  // Safety net: if Supabase falls back to the Site URL (homepage), finish the login there too.
+  if (request.nextUrl.pathname === "/") {
+    const params = request.nextUrl.searchParams;
+    if (params.has("code") || params.has("token_hash")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/auth/callback";
+      return NextResponse.redirect(url);
+    }
+    if (params.has("error") || params.has("error_code")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "?error=link";
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -36,7 +53,7 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-// Only the account pages run the middleware, so the public pages stay static and fast.
+// Account pages run the middleware; on the homepage it only catches stray login links.
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/auth/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/admin/:path*", "/login", "/auth/:path*"],
 };
