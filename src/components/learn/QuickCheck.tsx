@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { T } from "@/components/T";
-import { recordCheck } from "@/app/learn/actions";
+import { recordCheck, submitModuleQuiz } from "@/app/learn/actions";
 
 export type CheckQuestion = {
   id: string;
@@ -15,7 +15,11 @@ export type CheckQuestion = {
 
 // J step: answer every question, then the server marks them. Correct answers
 // are only sent back after submitting, so the quiz can't be read from the page.
-export function QuickCheck({ lessonId, questions, lastScore, onDone }: { lessonId: string; questions: CheckQuestion[]; lastScore: number | null; onDone?: () => void }) {
+export function QuickCheck({
+  lessonId, moduleId, questions, lastScore, onDone, title,
+}: {
+  lessonId?: string; moduleId?: string; questions: CheckQuestion[]; lastScore: number | null; onDone?: () => void; title?: { hi: string; en: string };
+}) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [result, setResult] = useState<{ score: number; correct: number[] } | null>(null);
   const [err, setErr] = useState(false);
@@ -26,7 +30,10 @@ export function QuickCheck({ lessonId, questions, lastScore, onDone }: { lessonI
     start(async () => {
       setErr(false);
       try {
-        const r = await recordCheck(lessonId, answers.map((a) => a ?? -1));
+        const picked = answers.map((a) => a ?? -1);
+        const r = moduleId
+          ? await submitModuleQuiz(moduleId, questions.map((q) => q.id), picked)
+          : await recordCheck(lessonId!, picked);
         setResult(r);
         onDone?.();
       } catch {
@@ -35,9 +42,9 @@ export function QuickCheck({ lessonId, questions, lastScore, onDone }: { lessonI
     });
 
   return (
-    <section id="check" className="card mt-10 p-5 sm:p-6" aria-labelledby="check-title">
+    <section id="check" className={`card p-5 sm:p-6 ${moduleId ? "" : "mt-10"}`} aria-labelledby="check-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="check-title" className="font-display text-xl font-bold"><T hi="Khud check karo" en="Check yourself" /></h2>
+        <h2 id="check-title" className="font-display text-xl font-bold"><T {...(title ?? { hi: "Khud check karo", en: "Check yourself" })} /></h2>
         <p className="text-sm text-ink-3">
           <T hi="Ye test nahi hai, yaad pakka karne ka tareeka hai. Bina notes dekhe karo." en="This isn't a test; it's how you lock it in. Try it without your notes." />
         </p>
@@ -100,8 +107,12 @@ export function QuickCheck({ lessonId, questions, lastScore, onDone }: { lessonI
           <p className="font-display text-2xl font-bold">{result.score}%</p>
           <p className="text-sm text-ink-2">
             <T
-              hi={result.score >= 60 ? "Badhiya! Ye sawaal aapke revision cards mein aa gaye, kal dobara aayenge." : "Koi baat nahi. Galat wale sawaal ka lesson part dobara padho; ye revision cards mein bhi aayenge."}
-              en={result.score >= 60 ? "Nice! These questions are now in your revision cards and come back tomorrow." : "No problem. Re-read the part behind the wrong ones; they're in your revision cards too."}
+              hi={moduleId
+                ? (result.score >= 60 ? "Badhiya! Ye score save ho gaya." : "Score save ho gaya. Galat wale topics dobara padho aur page refresh karke naye mix ke saath try karo.")
+                : (result.score >= 60 ? "Badhiya! Ye sawaal aapke revision cards mein aa gaye, kal dobara aayenge." : "Koi baat nahi. Galat wale sawaal ka lesson part dobara padho; ye revision cards mein bhi aayenge.")}
+              en={moduleId
+                ? (result.score >= 60 ? "Nice! Your score is saved." : "Score saved. Re-read the weak topics, then refresh for a new mix and try again.")
+                : (result.score >= 60 ? "Nice! These questions are now in your revision cards and come back tomorrow." : "No problem. Re-read the part behind the wrong ones; they're in your revision cards too.")}
             />
           </p>
           <button type="button" onClick={() => { setResult(null); setAnswers(questions.map(() => null)); }} className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold">

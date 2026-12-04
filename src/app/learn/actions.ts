@@ -44,6 +44,27 @@ export async function recordCheck(lessonId: string, answers: number[]) {
   return { score, correct: questions.map((q) => q.correct) };
 }
 
+/** Module quiz: mixed questions from the module's lessons; score feeds the final-test unlock (avg 60%+). */
+export async function submitModuleQuiz(moduleId: string, questionIds: string[], answers: number[]) {
+  const user = await requireUser();
+  const mod = await prisma.module.findUnique({ where: { id: moduleId }, include: { course: true } });
+  if (!mod) throw new Error("not_found");
+  const { access } = await courseAccess(user, mod.course.num);
+  if (access !== "full") throw new Error("no_access");
+
+  const ids = questionIds.slice(0, 20);
+  const qs = await prisma.lessonQuestion.findMany({ where: { id: { in: ids }, lesson: { moduleId } } });
+  const byId = new Map(qs.map((q) => [q.id, q]));
+  if (byId.size !== ids.length || ids.length === 0) throw new Error("bad_questions");
+
+  const correct = ids.map((id) => byId.get(id)!.correct);
+  const right = correct.filter((c, i) => answers[i] === c).length;
+  const score = Math.round((right / ids.length) * 100);
+  await prisma.moduleQuizAttempt.create({ data: { userId: user.id, moduleId, questionIds: ids, answers: ids.map((_, i) => answers[i] ?? -1), scorePercent: score } });
+  revalidatePath(`/learn/${mod.course.slug}`, "layout");
+  return { score, correct };
+}
+
 export async function completeLesson(lessonId: string) {
   const { user, slug } = await openLesson(lessonId);
   const now = new Date();
@@ -79,4 +100,38 @@ export async function submitTask(fd: FormData) {
   });
   revalidatePath(`/learn/${slug}`, "layout");
   redirect(`${back}?task=sent#task`);
+}
+
+/** My Notes: one note per student per lesson; saving empty text deletes it. */
+export async function saveNote(lessonId: string, content: string) {
+  const { user } = await openLesson(lessonId);
+  const text = content.slice(0, 10_000);
+  const existing = await prisma.note.findFirst({ where: { userId: user.id, lessonId } });
+  if (!text.trim()) {
+    if (existing) await prisma.note.delete({ where: { id: existing.id } });
+    return { ok: true };
+  }
+  if (existing) await prisma.note.update({ where: { id: existing.id }, data: { content: text } });
+  else await prisma.note.create({ data: { userId: user.id, lessonId, content: text } });
+  return { ok: true };
+}
+
+/**
+ * Revision card review (O step, Leitner): right -> next box (1, 3, 7, 21, 60
+ * days); wrong -> back to box 1 (tomorrow).
+ */
+export async function reviewCard(questionId: string, answer: number) {
+  const user = await requireUser();
+  const card = await prisma.revisionCard.findUnique({
+    where: { userId_questionId: { userId: user.id, questionId } },
+    include: { question: true },
+  });
+  if (!card) throw new Error("not_found");
+  const right = answer === card.question.correct;
+  const box = right ? Math.min(card.box + 1, BOX_DAYS.length) : 1;
+  await prisma.revisionCard.update({
+    where: { userId_questionId: { userId: user.id, questionId } },
+    data: { box, dueAt: addDays(new Date(), BOX_DAYS[box - 1]), lastResult: right },
+  });
+  return { right, correct: card.question.correct, box, nextInDays: BOX_DAYS[box - 1] };
 }

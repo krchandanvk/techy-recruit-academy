@@ -26,6 +26,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     prisma.order.findMany({ where: { userId: user.id, status: "PAID" }, orderBy: { createdAt: "desc" }, include: { plan: true } }),
     pathUpgradeOffers(user.id),
   ]);
+  const dueCards = await prisma.revisionCard.count({ where: { userId: user.id, dueAt: { lte: now } } });
   // One card per course: renewals and upgrades stack extra entitlement rows, so
   // keep the row that runs longest. A course that is active is never "expired".
   const latestPerCourse = (rows: typeof entitlements) => {
@@ -76,6 +77,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-coral-tint px-5 py-4">
           <p className="text-sm"><strong className="font-display text-lg">{credits} course credits</strong> bache hain. Apni pasand ke courses unlock karo.</p>
           <Link href="/dashboard/choose" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white no-underline">Courses chuno</Link>
+        </div>
+      )}
+      {dueCards > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#EEF0F8] px-5 py-4">
+          <p className="text-sm"><strong className="font-display text-lg">{dueCards} revision cards</strong> aaj ke liye. 5 minute mein karo, yaad pakka hogi.</p>
+          <Link href="/dashboard/revision" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white no-underline">Revision karo</Link>
         </div>
       )}
       {offers.slice(0, 1).map((o) => (

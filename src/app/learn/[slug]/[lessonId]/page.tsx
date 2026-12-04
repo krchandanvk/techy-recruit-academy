@@ -8,6 +8,7 @@ import { renderLesson, readingMinutes, STEPS, type Section } from "@/lib/markdow
 import { PlayerShell } from "@/components/learn/PlayerShell";
 import { LessonFinish } from "@/components/learn/LessonFinish";
 import { Protect } from "@/components/learn/Protect";
+import { StudyTools } from "@/components/learn/StudyTools";
 import { SubmitButton } from "@/components/SubmitButton";
 import { T } from "@/components/T";
 import { submitTask } from "../../actions";
@@ -72,9 +73,10 @@ export default async function LessonPage({
     update: { lastViewedAt: now },
     create: { userId: user.id, lessonId, lastViewedAt: now },
   });
-  const [prog, submission] = await Promise.all([
+  const [prog, submission, note] = await Promise.all([
     courseProgress(user.id, lessons.map((l) => l.id)),
     lesson.type === "task" ? prisma.submission.findUnique({ where: { userId_lessonId: { userId: user.id, lessonId } } }) : null,
+    prisma.note.findFirst({ where: { userId: user.id, lessonId } }),
   ]);
   const mine = prog.byLesson.get(lessonId);
 
@@ -173,6 +175,7 @@ export default async function LessonPage({
         </aside>
       </div>
       <p className="print-blocked p-10 text-center">Printing is disabled for course content.</p>
+      <StudyTools lessonId={lessonId} initialNote={note?.content ?? ""} />
     </PlayerShell>
   );
 }
