@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/T";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CourseCard } from "@/components/CourseCard";
@@ -18,15 +19,15 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
     <>
       <SiteHeader active="/courses" />
       <main className="mx-auto max-w-6xl px-4">
-        <h1 className="mt-8 font-display text-3xl font-bold">{activeCat ? activeCat.name : "Saare 50 courses"}</h1>
+        <h1 className="mt-8 font-display text-3xl font-bold">{activeCat ? activeCat.name : <T hi="Saare 50 courses" en="All 50 courses" />}</h1>
         <form className="mt-4 flex flex-wrap gap-2" action="/courses">
           {category && <input type="hidden" name="category" value={category} />}
           <label htmlFor="q" className="sr-only">Search courses</label>
           <input id="q" name="q" defaultValue={q} placeholder="Search: Excel, AWS, SEO, Tally..." className="min-h-12 flex-1 rounded-2xl border-0 bg-white px-4 shadow-sm" />
-          <button className="min-h-12 rounded-2xl bg-navy px-6 font-bold text-white">Search</button>
+          <button className="min-h-12 rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Dhundho" en="Search" /></button>
         </form>
         <nav aria-label="Categories" className="mt-4 flex flex-wrap gap-2">
-          <Link href="/courses" className={`rounded-full px-4 py-2.5 text-sm font-semibold ${!category ? "bg-navy text-white" : "bg-white shadow-sm"}`}>All</Link>
+          <Link href="/courses" className={`rounded-full px-4 py-2.5 text-sm font-semibold ${!category ? "bg-navy text-white" : "bg-white shadow-sm"}`}><T hi="Sab" en="All" /></Link>
           {CATEGORIES.map((c) => (
             <Link key={c.id} href={`/courses?category=${c.id}`} className={`rounded-full px-4 py-2.5 text-sm font-semibold ${category === c.id ? "bg-navy text-white" : "bg-white shadow-sm"}`}>
               {c.name}
@@ -38,7 +39,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
           {list.map((c) => <CourseCard key={c.num} course={c} />)}
         </div>
         {list.length === 0 && (
-          <p className="card mt-4 p-6 text-center text-ink-2">Koi course nahi mila. Doosra keyword try karo.</p>
+          <p className="card mt-4 p-6 text-center text-ink-2"><T hi="Koi course nahi mila. Doosra keyword try karo." en="No courses found. Try another keyword." /></p>
         )}
       </main>
       <SiteFooter />

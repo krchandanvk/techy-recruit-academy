@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { T } from "@/components/T";
 
 export default function LoginForm({ next }: { next: string }) {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function LoginForm({ next }: { next: string }) {
     });
     setBusy(false);
     if (error) {
-      setMsg(error.status === 429 ? "Bahut zyada try ho gaye. Thodi der baad dobara karo." : error.message);
+      setMsg(error.status === 429 ? "rate" : error.message);
       return;
     }
     setStep("code");
@@ -39,7 +40,7 @@ export default function LoginForm({ next }: { next: string }) {
     const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
     setBusy(false);
     if (error) {
-      setMsg("Code galat hai ya expire ho gaya. Email wala link bhi use kar sakte ho.");
+      setMsg("code");
       return;
     }
     router.replace(next);
@@ -56,7 +57,7 @@ export default function LoginForm({ next }: { next: string }) {
     });
     if (error) {
       setBusy(false);
-      setMsg("Google login abhi set up nahi hua hai. Email se login karo.");
+      setMsg("google");
     }
   }
 
@@ -81,16 +82,18 @@ export default function LoginForm({ next }: { next: string }) {
             className={input}
           />
           <button type="submit" disabled={busy} className={primary}>
-            {busy ? "Bhej rahe hain..." : "Login link bhejo"}
+            {busy ? <T hi="Bhej rahe hain..." en="Sending..." /> : <T hi="Login link bhejo" en="Send login link" />}
           </button>
         </form>
       ) : (
         <form onSubmit={verifyCode}>
           <p className="rounded-xl bg-page px-4 py-3 text-sm text-ink-2">
-            <strong className="text-navy">{email}</strong> pe email bheja hai. Email mein diye link pe click karo,
-            ya email mein 6-digit code ho toh yahan daalo.
+            <T
+              hi={<><strong className="text-navy">{email}</strong> pe email bheja hai. Email mein diye link pe click karo, ya email mein 6-digit code ho toh yahan daalo.</>}
+              en={<>We sent an email to <strong className="text-navy">{email}</strong>. Click the link in it, or enter the 6-digit code if the email has one.</>}
+            />
           </p>
-          <label htmlFor="code" className="mt-4 block text-sm font-semibold">6-digit code</label>
+          <label htmlFor="code" className="mt-4 block text-sm font-semibold"><T hi="6-digit code" en="6-digit code" /></label>
           <input
             id="code"
             inputMode="numeric"
@@ -101,20 +104,20 @@ export default function LoginForm({ next }: { next: string }) {
             className={`${input} tracking-[0.4em]`}
           />
           <button type="submit" disabled={busy || code.length < 6} className={primary}>
-            {busy ? "Check ho raha hai..." : "Login karo"}
+            {busy ? <T hi="Check ho raha hai..." en="Checking..." /> : <T hi="Login karo" en="Log in" />}
           </button>
           <button
             type="button"
             onClick={() => { setStep("email"); setCode(""); setMsg(null); }}
             className="mt-3 w-full text-sm text-coral-text underline"
           >
-            Email badlo ya dobara bhejo
+            <T hi="Email badlo ya dobara bhejo" en="Change email or resend" />
           </button>
         </form>
       )}
 
       <div className="my-5 flex items-center gap-3 text-xs text-ink-3">
-        <span className="h-px flex-1 bg-slate-200" /> ya <span className="h-px flex-1 bg-slate-200" />
+        <span className="h-px flex-1 bg-slate-200" /> <T hi="ya" en="or" /> <span className="h-px flex-1 bg-slate-200" />
       </div>
       <button
         type="button"
@@ -128,9 +131,16 @@ export default function LoginForm({ next }: { next: string }) {
           <path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7H2.1a11 11 0 0 0 0 10z" />
           <path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z" />
         </svg>
-        Google se continue karo
+        <T hi="Google se continue karo" en="Continue with Google" />
       </button>
-      {msg && <p role="alert" className="mt-4 text-sm text-coral-text">{msg}</p>}
+      {msg && (
+        <p role="alert" className="mt-4 text-sm text-coral-text">
+          {msg === "rate" ? <T hi="Bahut zyada try ho gaye. Thodi der baad dobara karo." en="Too many attempts. Please try again in a while." />
+            : msg === "code" ? <T hi="Code galat hai ya expire ho gaya. Email wala link bhi use kar sakte ho." en="The code is wrong or has expired. You can also use the link in the email." />
+            : msg === "google" ? <T hi="Google login abhi set up nahi hua hai. Email se login karo." en="Google login is not set up yet. Please log in with email." />
+            : msg}
+        </p>
+      )}
     </div>
   );
 }

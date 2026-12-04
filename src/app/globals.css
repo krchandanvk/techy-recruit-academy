@@ -45,3 +45,14 @@ details > summary::-webkit-details-marker {
     scroll-behavior: auto;
   }
 }
+
+/* Language switch: Hinglish by default, English when <html data-lang="en">. */
+.t-en {
+  display: none;
+}
+html[data-lang="en"] .t-hi {
+  display: none;
+}
+html[data-lang="en"] .t-en {
+  display: revert;
+}

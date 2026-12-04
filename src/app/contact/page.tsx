@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/T";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COMPANY } from "@/lib/company";
@@ -14,7 +15,7 @@ export default function ContactPage() {
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-4">
         <h1 className="mt-8 font-display text-3xl font-bold">Contact Us</h1>
-        <p className="mt-2 text-ink-2">Course, payment ya certificate se juda koi bhi sawaal ho, humein likho. Hum 1-2 business days mein jawab dete hain.</p>
+        <p className="mt-2 text-ink-2"><T hi="Course, payment ya certificate se juda koi bhi sawaal ho, humein likho. Hum 1-2 business days mein jawab dete hain." en="Write to us with any question about courses, payments or certificates. We reply within 1-2 business days." /></p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <section className="card p-6">
             <h2 className="font-display text-lg font-bold">Support</h2>
@@ -33,7 +34,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <dt className="text-ink-3">Payment issues</dt>
-                <dd>Apna registered email aur Razorpay payment ID saath bhejo.</dd>
+                <dd><T hi="Apna registered email aur Razorpay payment ID saath bhejo." en="Include your registered email and Razorpay payment ID." /></dd>
               </div>
             </dl>
           </section>

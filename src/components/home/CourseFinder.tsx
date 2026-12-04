@@ -3,53 +3,54 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CAREER_PATHS, byNum } from "@/data/courses";
 import { PLANS, inr, type Duration } from "@/lib/pricing";
+import { T } from "@/components/T";
 
-type Opt = { id: string; label: string };
+type Opt = { id: string; label: string; en: string };
 
 const STAGES: Opt[] = [
-  { id: "student", label: "Student hoon" },
-  { id: "fresher", label: "Fresher, job dhundh raha hoon" },
-  { id: "working", label: "Job karta hoon" },
-  { id: "switch", label: "Career badalna hai" },
-  { id: "home", label: "Ghar se kaam karna hai" },
+  { id: "student", label: "Student hoon", en: "I am a student" },
+  { id: "fresher", label: "Fresher, job dhundh raha hoon", en: "Fresher, looking for a job" },
+  { id: "working", label: "Job karta hoon", en: "Working professional" },
+  { id: "switch", label: "Career badalna hai", en: "Want to switch careers" },
+  { id: "home", label: "Ghar se kaam karna hai", en: "Want to work from home" },
 ];
 
 // Each interest points at one or two career paths (first is the main pick).
 const INTERESTS: (Opt & { paths: string[] })[] = [
-  { id: "numbers", label: "Numbers aur Excel", paths: ["data-analyst"] },
-  { id: "ai", label: "Coding aur AI", paths: ["data-scientist-ai-engineer", "ai-automation-specialist"] },
-  { id: "automation", label: "AI tools, no-code", paths: ["ai-automation-specialist"] },
-  { id: "cloud", label: "Cloud aur servers", paths: ["cloud-devops-engineer"] },
-  { id: "security", label: "Cyber security", paths: ["cybersecurity-analyst"] },
-  { id: "web", label: "Website aur apps", paths: ["full-stack-developer"] },
-  { id: "design", label: "Design aur video", paths: ["ui-ux-visual-designer", "video-creator-editor"] },
-  { id: "marketing", label: "Marketing aur social media", paths: ["digital-marketer", "content-copywriter"] },
-  { id: "accounts", label: "Accounts aur finance", paths: ["accounts-tax-executive", "financial-analyst"] },
-  { id: "manage", label: "Management, operations", paths: ["project-operations-manager"] },
-  { id: "health", label: "Healthcare", paths: ["healthcare-it"] },
-  { id: "freelance", label: "Freelancing", paths: ["freelancer-remote-pro"] },
+  { id: "numbers", label: "Numbers aur Excel", en: "Numbers and Excel", paths: ["data-analyst"] },
+  { id: "ai", label: "Coding aur AI", en: "Coding and AI", paths: ["data-scientist-ai-engineer", "ai-automation-specialist"] },
+  { id: "automation", label: "AI tools, no-code", en: "AI tools, no-code", paths: ["ai-automation-specialist"] },
+  { id: "cloud", label: "Cloud aur servers", en: "Cloud and servers", paths: ["cloud-devops-engineer"] },
+  { id: "security", label: "Cyber security", en: "Cyber security", paths: ["cybersecurity-analyst"] },
+  { id: "web", label: "Website aur apps", en: "Websites and apps", paths: ["full-stack-developer"] },
+  { id: "design", label: "Design aur video", en: "Design and video", paths: ["ui-ux-visual-designer", "video-creator-editor"] },
+  { id: "marketing", label: "Marketing aur social media", en: "Marketing and social media", paths: ["digital-marketer", "content-copywriter"] },
+  { id: "accounts", label: "Accounts aur finance", en: "Accounts and finance", paths: ["accounts-tax-executive", "financial-analyst"] },
+  { id: "manage", label: "Management, operations", en: "Management, operations", paths: ["project-operations-manager"] },
+  { id: "health", label: "Healthcare", en: "Healthcare", paths: ["healthcare-it"] },
+  { id: "freelance", label: "Freelancing", en: "Freelancing", paths: ["freelancer-remote-pro"] },
 ];
 
 const GOALS: Opt[] = [
-  { id: "job", label: "Pehli job ya nayi job" },
-  { id: "grow", label: "Promotion, better salary" },
-  { id: "income", label: "Freelance income" },
-  { id: "skill", label: "Bas ek skill seekhni hai" },
+  { id: "job", label: "Pehli job ya nayi job", en: "First job or a new job" },
+  { id: "grow", label: "Promotion, better salary", en: "Promotion, better salary" },
+  { id: "income", label: "Freelance income", en: "Freelance income" },
+  { id: "skill", label: "Bas ek skill seekhni hai", en: "Just learn one skill" },
 ];
 
 const TIMES: Opt[] = [
-  { id: "15", label: "15 minute" },
-  { id: "30", label: "30 minute" },
-  { id: "60", label: "1 ghanta ya zyada" },
+  { id: "15", label: "15 minute", en: "15 minutes" },
+  { id: "30", label: "30 minute", en: "30 minutes" },
+  { id: "60", label: "1 ghanta ya zyada", en: "1 hour or more" },
 ];
 
 // A short, honest next step based on where the learner is today.
-const STAGE_TIP: Record<string, string> = {
-  student: "College ke saath roz thoda time do. Course ka project resume aur internship applications mein dikhana.",
-  fresher: "Project aur certificate ko resume aur LinkedIn pe sabse upar rakho. Interview guidance course ke saath milti hai.",
-  working: "Naukri ke saath chalne ke liye 15-30 minute roz kaafi hai. Seekhi hui cheez apne kaam mein turant use karo.",
-  switch: "Pehle path ka pehla course poora karo, phir project ke saath naye role ke liye apply karo.",
-  home: "Path ke saath Freelancing on Upwork & Fiverr course bhi dekho, taaki pehla client jaldi mile.",
+const STAGE_TIP: Record<string, { hi: string; en: string }> = {
+  student: { hi: "College ke saath roz thoda time do. Course ka project resume aur internship applications mein dikhana.", en: "Give it a little time daily alongside college. Show the course project on your resume and internship applications." },
+  fresher: { hi: "Project aur certificate ko resume aur LinkedIn pe sabse upar rakho. Interview guidance course ke saath milti hai.", en: "Put your project and certificate at the top of your resume and LinkedIn. Interview guidance comes with the course." },
+  working: { hi: "Naukri ke saath chalne ke liye 15-30 minute roz kaafi hai. Seekhi hui cheez apne kaam mein turant use karo.", en: "15 to 30 minutes a day fits around a job. Use what you learn at work straight away." },
+  switch: { hi: "Pehle path ka pehla course poora karo, phir project ke saath naye role ke liye apply karo.", en: "Finish the first course of the path, then apply for the new role with your project." },
+  home: { hi: "Path ke saath Freelancing on Upwork & Fiverr course bhi dekho, taaki pehla client jaldi mile.", en: "Also look at the Freelancing on Upwork & Fiverr course to land your first client sooner." },
 };
 
 const single = PLANS.find((p) => p.type === "single")!;
@@ -72,7 +73,7 @@ function Chips({ name, options, value, onChange }: { name: string; options: Opt[
               on ? "border-coral bg-coral text-navy" : "border-navy-3 text-[#E2E4F3] hover:border-coral hover:text-white"
             }`}
           >
-            {o.label}
+            <T hi={o.label} en={o.en} />
           </button>
         );
       })}
@@ -105,23 +106,23 @@ export function CourseFinder() {
     <section id="course-finder" aria-labelledby="finder-title" className="mt-16 scroll-mt-6 overflow-hidden rounded-3xl bg-navy text-white">
       <div className="grid lg:grid-cols-[1.1fr_1fr]">
         <div className="p-6 sm:p-10">
-          <h2 id="finder-title" className="font-display text-3xl font-bold leading-tight">Kaunsa course aapke liye sahi hai?</h2>
-          <p className="mt-2 max-w-xl text-[#C9CCE6]">4 chhote sawaal. Jawab do, hum aapke interest aur goal ke hisaab se course ya bundle suggest karenge.</p>
+          <h2 id="finder-title" className="font-display text-3xl font-bold leading-tight"><T hi="Kaunsa course aapke liye sahi hai?" en="Which course is right for you?" /></h2>
+          <p className="mt-2 max-w-xl text-[#C9CCE6]"><T hi="4 chhote sawaal. Jawab do, hum aapke interest aur goal ke hisaab se course ya bundle suggest karenge." en="4 quick questions. Answer them and we will suggest a course or bundle for your interest and goal." /></p>
 
           <fieldset className="mt-8">
-            <legend className="font-display text-lg font-semibold">1. Aap abhi kya karte ho?</legend>
+            <legend className="font-display text-lg font-semibold">1. <T hi="Aap abhi kya karte ho?" en="What do you do right now?" /></legend>
             <Chips name="Aap abhi kya karte ho" options={STAGES} value={stage} onChange={setStage} />
           </fieldset>
           <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">2. Aapko kya pasand hai?</legend>
+            <legend className="font-display text-lg font-semibold">2. <T hi="Aapko kya pasand hai?" en="What do you enjoy?" /></legend>
             <Chips name="Aapko kya pasand hai" options={INTERESTS} value={interest} onChange={setInterest} />
           </fieldset>
           <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">3. Course se kya chahiye?</legend>
+            <legend className="font-display text-lg font-semibold">3. <T hi="Course se kya chahiye?" en="What do you want from a course?" /></legend>
             <Chips name="Course se kya chahiye" options={GOALS} value={goal} onChange={setGoal} />
           </fieldset>
           <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">4. Roz kitna time de sakte ho?</legend>
+            <legend className="font-display text-lg font-semibold">4. <T hi="Roz kitna time de sakte ho?" en="How much time can you give daily?" /></legend>
             <Chips name="Roz kitna time" options={TIMES} value={time} onChange={setTime} />
           </fieldset>
         </div>
@@ -129,28 +130,31 @@ export function CourseFinder() {
         <div className="bg-navy-2 p-6 sm:p-10" aria-live="polite">
           {!result ? (
             <div className="flex h-full flex-col justify-center">
-              <p className="font-display text-xl font-semibold">Aapka recommendation yahan aayega</p>
-              <p className="mt-2 text-sm text-[#C9CCE6]">{answered} / 4 sawaal ho gaye. Sawaal 2, 3 aur 4 ke jawab zaroori hain.</p>
+              <p className="font-display text-xl font-semibold"><T hi="Aapka recommendation yahan aayega" en="Your recommendation will appear here" /></p>
+              <p className="mt-2 text-sm text-[#C9CCE6]">{answered} / 4 <T hi="sawaal ho gaye. Sawaal 2, 3 aur 4 ke jawab zaroori hain." en="answered. Questions 2, 3 and 4 are required." /></p>
               <div className="mt-6 h-2 w-full rounded-full bg-navy-3" aria-hidden="true">
                 <div className="h-2 rounded-full bg-coral transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(answered / 4) * 100}%` }} />
               </div>
             </div>
           ) : (
             <div>
-              <p className="text-sm text-[#C9CCE6]">Aapke liye sabse sahi</p>
+              <p className="text-sm text-[#C9CCE6]"><T hi="Aapke liye sabse sahi" en="Best for you" /></p>
               {result.skillOnly ? (
                 <>
                   <h3 className="mt-1 font-display text-2xl font-bold">{result.courses[0].title}</h3>
-                  <p className="mt-1 text-sm text-[#C9CCE6]">{result.courses[0].level} · {result.courses[0].weeks} hafte · {result.courses[0].outcome}</p>
+                  <p className="mt-1 text-sm text-[#C9CCE6]">{result.courses[0].level} · {result.courses[0].weeks} <T hi="hafte" en="weeks" /> · {result.courses[0].outcome}</p>
                   <div className="mt-5 rounded-2xl bg-white p-5 text-navy">
-                    <p className="text-sm text-ink-2">Single course, {result.duration === "6m" ? "7 mahine" : "15 mahine"} access</p>
+                    <p className="text-sm text-ink-2"><T hi={`Single course, ${result.duration === "6m" ? "7 mahine" : "15 mahine"} access`} en={`Single course, ${result.duration === "6m" ? "7 months" : "15 months"} of access`} /></p>
                     <p className="mt-1 font-display text-3xl font-bold">
                       {inr(single.price[result.duration])} <span className="text-base font-medium text-ink-2">+ GST</span>
                     </p>
-                    <p className="mt-1 text-sm text-ink-3"><s>{inr(result.duration === "6m" ? 1499 : 2499)}</s> MRP · free certificate</p>
+                    <p className="mt-1 text-sm text-ink-3"><s>{inr(result.duration === "6m" ? 1499 : 2499)}</s> MRP · <T hi="free certificate" en="free certificate" /></p>
                   </div>
                   <p className="mt-4 text-sm text-[#C9CCE6]">
-                    Baad mein poora <strong className="text-white">{result.main.name}</strong> path lena ho toh 30 din ke andar upgrade karo, jo pay kiya woh adjust ho jayega.
+                    <T
+                      hi={<>Baad mein poora <strong className="text-white">{result.main.name}</strong> path lena ho toh 30 din ke andar upgrade karo, jo pay kiya woh adjust ho jayega.</>}
+                      en={<>Want the full <strong className="text-white">{result.main.name}</strong> path later? Upgrade within 30 days and what you paid is adjusted.</>}
+                    />
                   </p>
                 </>
               ) : (
@@ -161,41 +165,43 @@ export function CourseFinder() {
                     {result.courses.map((c, i) => (
                       <li key={c.num} className="flex gap-3 text-sm">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral text-xs font-bold text-navy">{i + 1}</span>
-                        <span><Link href={`/courses/${c.slug}`} className="font-semibold text-white underline-offset-2 hover:underline">{c.title}</Link> <span className="text-[#C9CCE6]">· {c.weeks} hafte</span></span>
+                        <span><Link href={`/courses/${c.slug}`} className="font-semibold text-white underline-offset-2 hover:underline">{c.title}</Link> <span className="text-[#C9CCE6]">· {c.weeks} <T hi="hafte" en="weeks" /></span></span>
                       </li>
                     ))}
                   </ol>
                   <div className="mt-5 rounded-2xl bg-white p-5 text-navy">
-                    <p className="text-sm text-ink-2">Career Path bundle, {result.duration === "6m" ? "7 mahine" : "15 mahine"} access, {result.courses.length} courses + bonus path certificate</p>
+                    <p className="text-sm text-ink-2"><T hi={`Career Path bundle, ${result.duration === "6m" ? "7 mahine" : "15 mahine"} access, ${result.courses.length} courses + bonus path certificate`} en={`Career Path bundle, ${result.duration === "6m" ? "7 months" : "15 months"} of access, ${result.courses.length} courses + bonus path certificate`} /></p>
                     <p className="mt-1 font-display text-3xl font-bold">
                       {inr(path.price[result.duration])} <span className="text-base font-medium text-ink-2">+ GST</span>
                     </p>
                     <p className="mt-1 text-sm text-ink-2">
-                      Alag-alag lene pe {inr(result.separately)}. Bundle mein{" "}
-                      <strong className="text-[#166534]">{inr(result.separately - path.price[result.duration])} bachat</strong>.
+                      <T
+                        hi={<>Alag-alag lene pe {inr(result.separately)}. Bundle mein <strong className="text-[#166534]">{inr(result.separately - path.price[result.duration])} bachat</strong>.</>}
+                        en={<>{inr(result.separately)} if bought separately. You save <strong className="text-[#166534]">{inr(result.separately - path.price[result.duration])}</strong> with the bundle.</>}
+                      />
                     </p>
                   </div>
                   {result.alt && (
                     <p className="mt-4 text-sm text-[#C9CCE6]">
-                      Yeh bhi dekho: <Link href={`/career-paths#${result.alt.slug}`} className="font-semibold text-white underline">{result.alt.name}</Link>
+                      <T hi="Yeh bhi dekho:" en="Also consider:" /> <Link href={`/career-paths#${result.alt.slug}`} className="font-semibold text-white underline">{result.alt.name}</Link>
                     </p>
                   )}
                 </>
               )}
               {stage && (
                 <p className="mt-4 rounded-xl border border-navy-3 p-3 text-sm text-[#E2E4F3]">
-                  <strong className="text-white">Aapke liye tip:</strong> {STAGE_TIP[stage]}
+                  <strong className="text-white"><T hi="Aapke liye tip:" en="Tip for you:" /></strong> <T {...STAGE_TIP[stage]} />
                 </p>
               )}
               <p className="mt-3 text-xs text-[#C9CCE6]">
-                Sab kuch seekhna hai? All-Access mein saare 50 courses {inr(all.price["6m"])} + GST se.
+                <T hi={`Sab kuch seekhna hai? All-Access mein saare 50 courses ${inr(all.price["6m"])} + GST se.`} en={`Want to learn everything? All-Access gives all 50 courses from ${inr(all.price["6m"])} + GST.`} />
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`/career-paths#${result.main.slug}`} className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-5 font-bold text-white">
-                  Path ki details dekho
+                  <T hi="Path ki details dekho" en="See path details" />
                 </Link>
                 <Link href="/login" className="inline-flex min-h-12 items-center rounded-2xl border border-navy-3 px-5 font-semibold text-white hover:border-coral">
-                  Free account banao
+                  <T hi="Free account banao" en="Create free account" />
                 </Link>
               </div>
             </div>

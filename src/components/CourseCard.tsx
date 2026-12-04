@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { T } from "@/components/T";
 import type { Course } from "@/data/courses";
 import { getCategory } from "@/data/courses";
 import { inr, SINGLE_MRP } from "@/lib/pricing";
@@ -20,10 +21,10 @@ export function CourseCard({ course }: { course: Course }) {
       </h3>
       <div className="flex flex-wrap gap-1.5 text-xs text-ink-2">
         <span className="rounded-lg bg-page px-2 py-1">{course.level}</span>
-        <span className="rounded-lg bg-page px-2 py-1">{course.weeks} {course.weeks === 1 ? "hafta" : "hafte"}</span>
+        <span className="rounded-lg bg-page px-2 py-1">{course.weeks} <T hi={course.weeks === 1 ? "hafta" : "hafte"} en={course.weeks === 1 ? "week" : "weeks"} /></span>
         <span className="rounded-lg bg-page px-2 py-1">Hinglish + English</span>
       </div>
-      <p className="text-sm text-ink-2">Free certificate · projects · daily reminders</p>
+      <p className="text-sm text-ink-2"><T hi="Free certificate · projects · daily reminders" en="Free certificate · projects · daily reminders" /></p>
       <div className="mt-auto flex items-end justify-between gap-2">
         <div>
           <div className="text-xs text-ink-3">
@@ -37,7 +38,7 @@ export function CourseCard({ course }: { course: Course }) {
           href={`/courses/${course.slug}`}
           className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
         >
-          Details
+          <T hi="Details dekho" en="View details" />
         </Link>
       </div>
     </article>

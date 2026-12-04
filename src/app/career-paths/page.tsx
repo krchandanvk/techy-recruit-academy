@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/T";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CAREER_PATHS, byNum } from "@/data/courses";
@@ -10,14 +11,17 @@ export default function CareerPathsPage() {
     <>
       <SiteHeader active="/career-paths" />
       <main className="mx-auto max-w-6xl px-4">
-        <h1 className="mt-8 font-display text-3xl font-bold">Apni pasand se career path chuno</h1>
+        <h1 className="mt-8 font-display text-3xl font-bold"><T hi="Apni pasand se career path chuno" en="Choose a career path you will enjoy" /></h1>
         <p className="mt-2 max-w-3xl text-ink-2">
-          Har path mein 3-4 courses sahi order mein. Career Path plan: 12 mahine + 3 free ke liye ₹1,999 + GST (MRP ₹9,996), saare courses pass karne pe bonus Career Path Certificate.
+          <T
+            hi="Har path mein 3-4 courses sahi order mein. Career Path plan: 12 mahine + 3 free ke liye ₹1,999 + GST (MRP ₹9,996), saare courses pass karne pe bonus Career Path Certificate."
+            en="Each path has 3-4 courses in the right order. Career Path plan: ₹1,999 + GST for 12 months + 3 free (MRP ₹9,996), with a bonus Career Path Certificate when you pass all courses."
+          />
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {CAREER_PATHS.map((p) => (
             <section key={p.slug} id={p.slug} className="card scroll-mt-4 p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-coral-text">Agar pasand hai: {p.interest}</div>
+              <div className="text-sm font-semibold text-coral-text"><T hi="Agar pasand hai:" en="If you like:" /> {p.interest}</div>
               <h2 className="mt-1 font-display text-xl font-bold">{p.name}</h2>
               <ol className="mt-3 space-y-2">
                 {p.courseNums.map((n, i) => {
@@ -26,7 +30,7 @@ export default function CareerPathsPage() {
                     <li key={n} className="flex items-center gap-3 text-sm">
                       <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-coral-tint text-xs font-bold text-coral-text">{i + 1}</span>
                       <Link href={`/courses/${c.slug}`} className="hover:underline">{c.title}</Link>
-                      <span className="ml-auto text-xs text-ink-3">{c.weeks} hafte</span>
+                      <span className="ml-auto text-xs text-ink-3">{c.weeks} <T hi="hafte" en="weeks" /></span>
                     </li>
                   );
                 })}

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { COMPANY } from "@/lib/company";
+import { T } from "@/components/T";
+import { LangSwitch } from "@/components/LangSwitch";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -9,23 +11,23 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-const NAV = [
-  { href: "/courses", label: "Courses" },
-  { href: "/#course-finder", label: "Course Finder" },
-  { href: "/career-paths", label: "Career Paths" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/verify", label: "Verify Certificate" },
+const NAV: { href: string; hi: string; en: string }[] = [
+  { href: "/courses", hi: "Courses", en: "Courses" },
+  { href: "/#course-finder", hi: "Course Finder", en: "Course Finder" },
+  { href: "/career-paths", hi: "Career Paths", en: "Career Paths" },
+  { href: "/pricing", hi: "Pricing", en: "Pricing" },
+  { href: "/verify", hi: "Certificate Verify", en: "Verify Certificate" },
 ];
 
 export function SiteHeader({ active }: { active?: string }) {
   return (
     <header className="mx-auto max-w-6xl px-4 pt-4">
-      <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-navy px-5 py-3">
+      <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[22px] bg-navy px-5 py-3">
         <Link href="/" className="flex items-center gap-2 no-underline">
           <Logo />
           <span className="font-display text-lg font-bold text-coral">Techy Recruit Academy</span>
         </Link>
-        <div className="flex flex-wrap gap-1 text-sm">
+        <div className="flex flex-wrap text-sm">
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -33,24 +35,19 @@ export function SiteHeader({ active }: { active?: string }) {
               aria-current={active === n.href ? "page" : undefined}
               className={
                 active === n.href
-                  ? "rounded-full bg-page px-4 py-2.5 font-semibold text-navy"
-                  : "px-4 py-2.5 text-[#E2E4F3] hover:text-white"
+                  ? "rounded-full bg-page px-3 py-2.5 font-semibold text-navy"
+                  : "px-3 py-2.5 text-[#E2E4F3] hover:text-white"
               }
             >
-              {n.label}
+              <T hi={n.hi} en={n.en} />
             </Link>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <Link href="/login" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white">
-            Login
+        <div className="flex flex-wrap items-center gap-2">
+          <LangSwitch />
+          <Link href="/login" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+            <T hi="Login / Sign up" en="Log in / Sign up" />
           </Link>
-          <a
-            href={`mailto:${COMPANY.email}?subject=Techy%20Recruit%20Academy%20-%20Early%20access`}
-            className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
-          >
-            Early access
-          </a>
         </div>
       </nav>
     </header>
