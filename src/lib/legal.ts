@@ -6,7 +6,7 @@ export type LegalPage = { title: string; summary: string; sections: LegalSection
 export const LEGAL_UPDATED = "4 December 2026";
 
 const who = `${COMPANY.brand} ("we", "us", "the Academy") is operated by ${COMPANY.legalName}, GSTIN ${COMPANY.gstin}, registered at ${COMPANY.shortAddress}.`;
-const grievance = `Grievance Officer: ${COMPANY.director}, Director, ${COMPANY.legalName}. Email: ${COMPANY.email}. Address: ${COMPANY.shortAddress}. We acknowledge complaints within 48 hours and aim to resolve them within 30 days.`;
+const grievance = `Grievance Officer: ${COMPANY.director}, Director, ${COMPANY.legalName}. Email: ${COMPANY.email}. Phone: ${COMPANY.phone}. Address: ${COMPANY.shortAddress}. We acknowledge complaints within 48 hours and aim to resolve them within 30 days.`;
 
 export const LEGAL: Record<string, LegalPage> = {
   terms: {
@@ -166,7 +166,7 @@ export const LEGAL: Record<string, LegalPage> = {
       {
         h: "3. How to request",
         p: [
-          `Email ${COMPANY.email} within 7 days of the payment with your registered email, the Razorpay payment ID and a short description. We reply within 2 business days.`,
+          `Email ${COMPANY.email} (or call ${COMPANY.phone}) within 7 days of the payment with your registered email, the Razorpay payment ID and a short description. We reply within 2 business days.`,
           "Approved amounts are returned to the original payment method within 5 to 7 business days of approval. The time your bank takes to show it may vary.",
         ],
       },
@@ -194,7 +194,7 @@ export const LEGAL: Record<string, LegalPage> = {
         list: [
           "Access is delivered instantly after your payment is confirmed. The course appears under My courses in your dashboard at academy.techyrecruit.com.",
           "You also receive a payment confirmation and GST invoice by email.",
-          "If the course does not appear within 2 hours of a successful payment, email us with your payment ID and we will fix it.",
+          `If the course does not appear within 2 hours of a successful payment, email ${COMPANY.email} or call ${COMPANY.phone} with your payment ID and we will fix it.`,
         ],
       },
       {

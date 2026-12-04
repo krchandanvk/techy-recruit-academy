@@ -9,7 +9,10 @@ export const COMPANY = {
   shortAddress:
     "Ground Floor, No 100/D, Sy No 2, A Block, Tavarekere Main Road, BTM Layout Stage 1, Bengaluru, Karnataka 560029",
   director: "Chandan Kumar Sharma",
-  email: "chandan.k@techyrecruit.com",
+  email: "career@techyrecruit.com", // public support email
+  directorEmail: "chandan.k@techyrecruit.com",
+  phone: "+91 612 3109636",
+  phoneHref: "tel:+916123109636",
   mainSite: "https://www.techyrecruit.com/",
   academyUrl: "https://academy.techyrecruit.com",
 } as const;

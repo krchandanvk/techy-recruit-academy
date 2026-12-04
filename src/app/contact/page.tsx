@@ -24,6 +24,10 @@ export default function ContactPage() {
                 <dd><a href={`mailto:${COMPANY.email}`} className="font-semibold text-coral-text">{COMPANY.email}</a></dd>
               </div>
               <div>
+                <dt className="text-ink-3">Phone</dt>
+                <dd><a href={COMPANY.phoneHref} className="font-semibold text-coral-text">{COMPANY.phone}</a></dd>
+              </div>
+              <div>
                 <dt className="text-ink-3">Support hours</dt>
                 <dd>Monday to Saturday, 10:00 AM to 6:00 PM IST</dd>
               </div>
@@ -47,7 +51,8 @@ export default function ContactPage() {
         <section className="card mt-4 p-6 text-sm">
           <h2 className="font-display text-lg font-bold">Grievance Officer</h2>
           <p className="mt-2 text-ink-2">
-            {COMPANY.director}, Director · <a href={`mailto:${COMPANY.email}`} className="text-coral-text">{COMPANY.email}</a> · {COMPANY.shortAddress}.
+            {COMPANY.director}, Director · <a href={`mailto:${COMPANY.email}`} className="text-coral-text">{COMPANY.email}</a> ·{" "}
+            <a href={COMPANY.phoneHref} className="text-coral-text">{COMPANY.phone}</a> · {COMPANY.shortAddress}.
             Complaints are acknowledged within 48 hours and resolved within 30 days.
           </p>
           <p className="mt-3 text-ink-3">

@@ -69,7 +69,7 @@ export function SiteFooter() {
       </div>
       {COMPANY.brand} is a unit of {COMPANY.legalName} · GSTIN {COMPANY.gstin}
       <br />
-      {COMPANY.shortAddress} · {COMPANY.email}
+      {COMPANY.shortAddress} · {COMPANY.email} · {COMPANY.phone}
       <br />
       Course names may reference third-party technologies and certifications (AWS, Microsoft, Google, CompTIA, PMI, SAP, Tally, Adobe and others). Techy Recruit Academy is not affiliated with or endorsed by those vendors; courses are skill training and exam preparation only. Certificates are skill certificates issued by the company, not government or university qualifications.
     </footer>
