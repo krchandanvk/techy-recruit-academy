@@ -31,6 +31,8 @@ const COUPON_ERR: Record<string, { hi: string; en: string }> = {
   used_up: { hi: "Is code ki limit poori ho gayi.", en: "This code has reached its limit." },
   not_for_plan: { hi: "Yeh code is plan pe nahi chalta.", en: "This code does not apply to this plan." },
   already_used: { hi: "Aap yeh code pehle use kar chuke ho.", en: "You have already used this code." },
+  network: { hi: "Internet ki dikkat. Dobara try karo.", en: "Connection problem. Please try again." },
+  login_required: { hi: "Coupon lagane ke liye pehle login karo.", en: "Log in first to apply a coupon." },
 };
 
 const ERR: Record<string, { hi: string; en: string }> = {
@@ -63,6 +65,7 @@ export default function CheckoutForm({
   const [couponInput, setCouponInput] = useState("");
   const [coupon, setCoupon] = useState<{ code: string; price: number; extraMonths: number; note: { hi: string; en: string } } | null>(null);
   const [couponErr, setCouponErr] = useState<string | null>(null);
+  const [applying, setApplying] = useState(false);
 
   const opt = options.find((o) => o.d === d)!;
   const price = coupon ? coupon.price : opt.price;
@@ -71,14 +74,21 @@ export default function CheckoutForm({
   async function applyCoupon(code = couponInput, planCode = opt.code) {
     setCouponErr(null);
     if (!code.trim()) { setCoupon(null); return; }
-    const res = await fetch("/api/checkout/quote", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ planCode, coupon: code }),
-    });
-    const q = await res.json();
-    if (q.ok) setCoupon(q);
-    else { setCoupon(null); setCouponErr(q.reason ?? "invalid"); }
+    setApplying(true);
+    try {
+      const res = await fetch("/api/checkout/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planCode, coupon: code }),
+      });
+      const q = await res.json().catch(() => ({}));
+      if (q.ok) setCoupon(q);
+      else { setCoupon(null); setCouponErr(q.reason ?? (res.status === 401 ? "login_required" : "invalid")); }
+    } catch {
+      setCoupon(null); setCouponErr("network");
+    } finally {
+      setApplying(false);
+    }
   }
 
   async function pay() {
@@ -160,8 +170,10 @@ export default function CheckoutForm({
         <div className="mt-1 flex gap-2">
           <input id="coupon" value={couponInput} onChange={(e) => setCouponInput(e.target.value.toUpperCase())} autoComplete="off"
             className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 uppercase outline-none focus:border-navy" />
-          <button type="button" onClick={() => applyCoupon()} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">
-            <T hi="Lagao" en="Apply" />
+          <button type="button" onClick={() => applyCoupon()} disabled={applying || !couponInput.trim()} aria-busy={applying || undefined}
+            className="inline-flex min-h-11 min-w-24 items-center justify-center gap-2 rounded-xl bg-navy px-4 text-sm font-bold text-white disabled:opacity-60">
+            {applying && <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent" />}
+            {applying ? <T hi="Check ho raha…" en="Checking…" /> : <T hi="Lagao" en="Apply" />}
           </button>
         </div>
         {coupon && <p className="mt-2 text-sm text-[#166534]"><T {...coupon.note} /></p>}

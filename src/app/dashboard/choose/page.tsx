@@ -8,6 +8,8 @@ import { T } from "@/components/T";
 import { CATEGORIES, COURSES } from "@/data/courses";
 import { STUDENT_NAV } from "../nav";
 import { chooseCourse } from "./actions";
+import { fmtDate } from "@/lib/dates";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Choose courses", robots: { index: false } };
 
@@ -27,7 +29,7 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
     prisma.planCredit.findFirst({ where: { userId: user.id, expiryAt: { gt: now } }, orderBy: { expiryAt: "asc" } }),
   ]);
   const owned = new Set(active.map((a) => a.courseNum));
-  const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const fmt = fmtDate;
 
   return (
     <AppShell user={user} nav={STUDENT_NAV} active="/dashboard/choose" title="Courses chuno"
@@ -66,9 +68,9 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
                 ) : (
                   <form action={chooseCourse}>
                     <input type="hidden" name="num" value={c.num} />
-                    <button disabled={left === 0} className="min-h-10 shrink-0 rounded-xl bg-navy px-3 text-xs font-bold text-white disabled:opacity-40">
+                    <SubmitButton disabled={left === 0} className="min-h-10 shrink-0 rounded-xl bg-navy px-3 text-xs font-bold text-white disabled:opacity-40">
                       <T hi="Chuno (1 credit)" en="Pick (1 credit)" />
-                    </button>
+                    </SubmitButton>
                   </form>
                 )}
               </li>

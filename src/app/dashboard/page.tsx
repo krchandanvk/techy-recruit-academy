@@ -6,10 +6,11 @@ import { creditsLeft } from "@/lib/orders";
 import { AppShell, StatCard } from "@/components/AppShell";
 import { byNum, getCategory } from "@/data/courses";
 import { STUDENT_NAV } from "./nav";
+import { fmtDate } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "My dashboard", robots: { index: false } };
 
-const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const fmt = fmtDate;
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string; picked?: string }> }) {
   const user = await requireUser("/dashboard");
@@ -110,7 +111,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <ul className="card mt-3 divide-y divide-slate-100">
             {orders.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <span>{fmt(o.createdAt)} · {o.plan.name} · ₹{o.total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                <span>{fmt(o.invoiceDate ?? o.createdAt)} · {o.plan.name} · ₹{o.total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 {o.invoiceNo && <Link href={`/invoice/${o.id}`} className="font-semibold text-coral-text">Invoice {o.invoiceNo}</Link>}
               </li>
             ))}

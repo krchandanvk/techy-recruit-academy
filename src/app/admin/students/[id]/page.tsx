@@ -7,10 +7,12 @@ import { AppShell } from "@/components/AppShell";
 import { byNum } from "@/data/courses";
 import { ADMIN_NAV } from "../../nav";
 import { grantAccess, revokeAccess, changeRole } from "../actions";
+import { fmtDate } from "@/lib/dates";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Student | Admin", robots: { index: false } };
 const field = "min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm";
-const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const fmt = fmtDate;
 
 export default async function StudentDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -55,7 +57,7 @@ export default async function StudentDetail({ params }: { params: Promise<{ id: 
                       <form action={revokeAccess} className="flex justify-end gap-2">
                         <input type="hidden" name="entitlementId" value={e.id} />
                         <input name="reason" required placeholder="Wajah" className={`${field} w-40`} aria-label="Revoke reason" />
-                        <button className="min-h-10 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-coral-text">Revoke</button>
+                        <SubmitButton className="min-h-10 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-coral-text">Revoke</SubmitButton>
                       </form>
                     )}
                   </td>
@@ -81,7 +83,7 @@ export default async function StudentDetail({ params }: { params: Promise<{ id: 
           <label className="flex-1 text-xs font-semibold">Wajah (audit log mein jayegi)
             <input name="reason" required placeholder="jaise: scholarship, payment issue fix" className={`${field} mt-1 block w-full`} />
           </label>
-          <button className="min-h-10 rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Access do</button>
+          <SubmitButton className="min-h-10 rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Access do</SubmitButton>
         </form>
       )}
 
@@ -96,7 +98,7 @@ export default async function StudentDetail({ params }: { params: Promise<{ id: 
               <option value="SUPER_ADMIN">Super Admin</option>
             </select>
           </label>
-          <button className="min-h-10 rounded-xl bg-navy px-4 text-sm font-semibold text-white">Role badlo</button>
+          <SubmitButton className="min-h-10 rounded-xl bg-navy px-4 text-sm font-semibold text-white">Role badlo</SubmitButton>
         </form>
       )}
 

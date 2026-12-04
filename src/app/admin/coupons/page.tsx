@@ -5,6 +5,8 @@ import { AppShell } from "@/components/AppShell";
 import { COUPON_TYPES } from "@/lib/coupons";
 import { ADMIN_NAV } from "../nav";
 import { createCoupon, toggleCoupon } from "./actions";
+import { fmtDate } from "@/lib/dates";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Coupons | Admin", robots: { index: false } };
 const field = "mt-1 block min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm";
@@ -43,7 +45,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         <label className="text-xs font-semibold">Total limit<input name="maxUses" type="number" min="1" placeholder="No limit" className={field} /></label>
         <label className="text-xs font-semibold">Per student<input name="perUserLimit" type="number" min="0" defaultValue="1" className={field} /></label>
         <label className="text-xs font-semibold sm:col-span-2">Valid till (optional)<input name="validTill" type="date" className={field} /></label>
-        <div className="flex items-end sm:col-span-1"><button className="min-h-10 w-full rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Coupon banao</button></div>
+        <div className="flex items-end sm:col-span-1"><SubmitButton className="min-h-10 w-full rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Coupon banao</SubmitButton></div>
       </form>
 
       <div className="card mt-4 overflow-x-auto">
@@ -58,14 +60,14 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
                   <td className="p-3">{COUPON_TYPES[c.type as keyof typeof COUPON_TYPES] ?? c.type}: {c.value}</td>
                   <td className="p-3 text-xs">{c.appliesTo}</td>
                   <td className="p-3 text-xs">{c.maxUses ?? "∞"} total · {c.perUserLimit}/student</td>
-                  <td className="p-3 text-xs">{c.validTill ? c.validTill.toLocaleDateString("en-IN") : "—"}</td>
+                  <td className="p-3 text-xs">{c.validTill ? fmtDate(c.validTill) : "—"}</td>
                   <td className="p-3">{u?._count ?? 0}</td>
                   <td className="p-3">₹{Math.round(u?._sum.total ?? 0).toLocaleString("en-IN")}</td>
                   <td className="p-3 text-right">
                     <form action={toggleCoupon}>
                       <input type="hidden" name="id" value={c.id} />
                       <input type="hidden" name="active" value={String(!c.active)} />
-                      <button className="min-h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">{c.active ? "Band karo" : "Chalu karo"}</button>
+                      <SubmitButton className="min-h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">{c.active ? "Band karo" : "Chalu karo"}</SubmitButton>
                     </form>
                   </td>
                 </tr>

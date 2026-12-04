@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, STAFF_ROLES, MANAGER_ROLES } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { ADMIN_NAV, STATUS_STYLE } from "../../nav";
+import { SubmitButton } from "@/components/SubmitButton";
 import {
   setCourseStatus, addModule, renameModule, deleteModule, moveItem, addLesson, updateLesson, deleteLesson,
 } from "./actions";
@@ -20,8 +21,8 @@ function MoveButtons({ kind, id, first, last }: { kind: "module" | "lesson"; id:
     <form action={moveItem} className="flex gap-1">
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="id" value={id} />
-      <button name="dir" value="up" disabled={first} className={smallBtn} aria-label="Upar le jao">↑</button>
-      <button name="dir" value="down" disabled={last} className={smallBtn} aria-label="Neeche le jao">↓</button>
+      <SubmitButton name="dir" value="up" disabled={first} className={smallBtn} aria-label="Upar le jao">↑</SubmitButton>
+      <SubmitButton name="dir" value="down" disabled={last} className={smallBtn} aria-label="Neeche le jao">↓</SubmitButton>
     </form>
   );
 }
@@ -78,17 +79,17 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
             <form action={setCourseStatus} className="flex gap-2">
               <input type="hidden" name="num" value={course.num} />
               {course.status !== "PUBLISHED" && (
-                <button name="status" value="PUBLISHED" disabled={totalLessons === 0}
+                <SubmitButton name="status" value="PUBLISHED" disabled={totalLessons === 0}
                   title={totalLessons === 0 ? "Pehle lessons jodo" : undefined}
                   className="min-h-10 rounded-xl bg-coral-dark px-4 text-sm font-bold text-white disabled:opacity-50">
                   Publish
-                </button>
+                </SubmitButton>
               )}
               {course.status !== "DRAFT" && (
-                <button name="status" value="DRAFT" className="min-h-10 rounded-xl border border-slate-200 px-4 text-sm font-semibold">Draft karo</button>
+                <SubmitButton name="status" value="DRAFT" className="min-h-10 rounded-xl border border-slate-200 px-4 text-sm font-semibold">Draft karo</SubmitButton>
               )}
               {course.status !== "ARCHIVED" && (
-                <button name="status" value="ARCHIVED" className="min-h-10 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-ink-3">Archive</button>
+                <SubmitButton name="status" value="ARCHIVED" className="min-h-10 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-ink-3">Archive</SubmitButton>
               )}
             </form>
           ) : (
@@ -105,13 +106,13 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
               <form action={renameModule} className="flex min-w-0 flex-1 gap-2">
                 <input type="hidden" name="moduleId" value={m.id} />
                 <input name="title" defaultValue={m.title} className={`${field} font-semibold`} aria-label="Module title" />
-                <button className={smallBtn}>Save</button>
+                <SubmitButton className={smallBtn}>Save</SubmitButton>
               </form>
               <MoveButtons kind="module" id={m.id} first={mi === 0} last={mi === course.modules.length - 1} />
               {m.lessons.length === 0 && (
                 <form action={deleteModule}>
                   <input type="hidden" name="moduleId" value={m.id} />
-                  <button className={`${smallBtn} text-coral-text`}>Delete</button>
+                  <SubmitButton className={`${smallBtn} text-coral-text`}>Delete</SubmitButton>
                 </form>
               )}
             </div>
@@ -134,13 +135,13 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
                       <form action={updateLesson} className="space-y-2">
                         <input type="hidden" name="lessonId" value={l.id} />
                         <LessonFields l={l} />
-                        <button className="min-h-9 rounded-lg bg-navy px-3 text-xs font-semibold text-white">Lesson save karo</button>
+                        <SubmitButton className="min-h-9 rounded-lg bg-navy px-3 text-xs font-semibold text-white">Lesson save karo</SubmitButton>
                       </form>
                       <div className="mt-2 flex gap-2">
                         <MoveButtons kind="lesson" id={l.id} first={li === 0} last={li === m.lessons.length - 1} />
                         <form action={deleteLesson}>
                           <input type="hidden" name="lessonId" value={l.id} />
-                          <button className={`${smallBtn} text-coral-text`}>Delete</button>
+                          <SubmitButton className={`${smallBtn} text-coral-text`}>Delete</SubmitButton>
                         </form>
                       </div>
                     </div>
@@ -154,7 +155,7 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
               <form action={addLesson} className="mt-2 space-y-2 rounded-xl border border-dashed border-slate-300 p-3">
                 <input type="hidden" name="moduleId" value={m.id} />
                 <LessonFields />
-                <button className="min-h-9 rounded-lg bg-coral-dark px-3 text-xs font-bold text-white">Lesson add karo</button>
+                <SubmitButton className="min-h-9 rounded-lg bg-coral-dark px-3 text-xs font-bold text-white">Lesson add karo</SubmitButton>
               </form>
             </details>
           </section>
@@ -163,7 +164,7 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
         <form action={addModule} className="card flex flex-wrap gap-2 p-5">
           <input type="hidden" name="num" value={course.num} />
           <input name="title" required placeholder="Naye module ka naam" className={`${field} flex-1`} aria-label="New module title" />
-          <button className="min-h-10 rounded-xl bg-navy px-4 text-sm font-semibold text-white">+ Module jodo</button>
+          <SubmitButton className="min-h-10 rounded-xl bg-navy px-4 text-sm font-semibold text-white">+ Module jodo</SubmitButton>
         </form>
       </div>
     </AppShell>

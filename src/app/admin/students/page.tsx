@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { ADMIN_NAV } from "../nav";
+import { fmtDate } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Students | Admin", robots: { index: false } };
 
@@ -41,7 +42,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                 <td className="p-3 text-ink-2">{u.mobile ?? "—"}</td>
                 <td className="p-3 text-xs">{u.role.replace("_", " ")}</td>
                 <td className="p-3">{u.entitlements.length}</td>
-                <td className="p-3 text-ink-3">{u.createdAt.toLocaleDateString("en-IN")}</td>
+                <td className="p-3 text-ink-3">{fmtDate(u.createdAt)}</td>
               </tr>
             ))}
           </tbody>

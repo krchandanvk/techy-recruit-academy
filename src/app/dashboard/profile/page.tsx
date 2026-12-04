@@ -4,6 +4,7 @@ import { AppShell } from "@/components/AppShell";
 import { INDIAN_STATES } from "@/lib/states";
 import { STUDENT_NAV } from "../nav";
 import { updateProfile } from "./actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Profile", robots: { index: false } };
 
@@ -58,7 +59,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           </label>
         </div>
         <div className="sm:col-span-2">
-          <button className="inline-flex min-h-12 items-center rounded-xl bg-coral-dark px-6 font-bold text-white">Save karo</button>
+          <SubmitButton className="inline-flex min-h-12 items-center rounded-xl bg-coral-dark px-6 font-bold text-white">Save karo</SubmitButton>
         </div>
       </form>
     </AppShell>

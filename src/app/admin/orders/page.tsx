@@ -7,6 +7,7 @@ import { AppShell, StatCard } from "@/components/AppShell";
 import { inr } from "@/lib/pricing";
 import { byNum, CAREER_PATHS } from "@/data/courses";
 import { ADMIN_NAV } from "../nav";
+import { fmtDateTime } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Orders | Admin", robots: { index: false } };
 
@@ -62,7 +63,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
           <tbody>
             {orders.map((o) => (
               <tr key={o.id} className="border-t border-slate-100">
-                <td className="p-3 text-ink-3">{o.createdAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
+                <td className="p-3 text-ink-3">{fmtDateTime(o.createdAt)}</td>
                 <td className="p-3"><Link href={`/admin/students/${o.user.id}`} className="font-semibold text-navy hover:text-coral-text">{o.user.name}</Link><br /><span className="text-xs text-ink-3">{o.user.email}</span></td>
                 <td className="p-3">{item(o)}</td>
                 <td className="p-3 text-xs">{o.plan.code}</td>
