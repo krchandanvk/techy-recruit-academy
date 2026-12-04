@@ -40,12 +40,17 @@ export function SiteHeader({ active }: { active?: string }) {
             </Link>
           ))}
         </div>
-        <a
-          href={`mailto:${COMPANY.email}?subject=Techy%20Recruit%20Academy%20-%20Early%20access`}
-          className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
-        >
-          Early access
-        </a>
+        <div className="flex items-center gap-2">
+          <Link href="/login" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-white">
+            Login
+          </Link>
+          <a
+            href={`mailto:${COMPANY.email}?subject=Techy%20Recruit%20Academy%20-%20Early%20access`}
+            className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
+          >
+            Early access
+          </a>
+        </div>
       </nav>
     </header>
   );
