@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  const isProtected = path.startsWith("/dashboard") || path.startsWith("/admin");
+  const isProtected = path.startsWith("/dashboard") || path.startsWith("/admin") || path.startsWith("/learn");
 
   if (!user && isProtected) {
     const url = request.nextUrl.clone();
@@ -55,5 +55,5 @@ export async function middleware(request: NextRequest) {
 
 // Account pages run the middleware; on the homepage it only catches stray login links.
 export const config = {
-  matcher: ["/", "/dashboard/:path*", "/admin/:path*", "/login", "/auth/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/admin/:path*", "/learn/:path*", "/login", "/auth/:path*"],
 };

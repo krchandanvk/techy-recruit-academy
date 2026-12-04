@@ -1,0 +1,55 @@
+import "server-only";
+import { prisma } from "@/lib/db";
+import { isStaff } from "@/lib/auth";
+import type { User } from "@prisma/client";
+
+/** Leitner boxes (O step): days until the next review after a correct answer. */
+export const BOX_DAYS = [1, 3, 7, 21, 60] as const;
+export const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
+
+export type Access = "full" | "preview" | "expired" | "none";
+
+/** What this user may open in a course: staff see everything; students need an active entitlement. */
+export async function courseAccess(user: User, courseNum: number): Promise<{ access: Access; expiryAt: Date | null }> {
+  if (isStaff(user)) return { access: "full", expiryAt: null };
+  const now = new Date();
+  const ents = await prisma.entitlement.findMany({ where: { userId: user.id, courseNum }, orderBy: { expiryAt: "desc" } });
+  const active = ents.find((e) => e.status === "ACTIVE" && e.expiryAt > now);
+  if (active) return { access: "full", expiryAt: active.expiryAt };
+  return { access: ents.length > 0 ? "expired" : "preview", expiryAt: ents[0]?.expiryAt ?? null };
+}
+
+export const canOpenLesson = (access: Access, isFreePreview: boolean) => access === "full" || isFreePreview;
+
+/** Course with its modules and lessons in order, for the player. */
+export async function loadCourse(slug: string) {
+  return prisma.course.findUnique({
+    where: { slug },
+    include: {
+      modules: {
+        orderBy: { order: "asc" },
+        include: {
+          lessons: {
+            orderBy: { order: "asc" },
+            select: { id: true, title: true, type: true, isFreePreview: true, durationSec: true, bodyHi: true, _count: { select: { questions: true } } },
+          },
+        },
+      },
+    },
+  });
+}
+
+export type LoadedCourse = NonNullable<Awaited<ReturnType<typeof loadCourse>>>;
+
+/** Lesson ids in reading order. */
+export const flatLessons = (course: LoadedCourse) => course.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleId: m.id, moduleTitle: m.title })));
+
+export async function courseProgress(userId: string, lessonIds: string[]) {
+  const rows = lessonIds.length
+    ? await prisma.progress.findMany({ where: { userId, lessonId: { in: lessonIds } } })
+    : [];
+  const byLesson = new Map(rows.map((r) => [r.lessonId, r]));
+  const done = rows.filter((r) => r.completedAt).length;
+  const lastViewed = rows.filter((r) => r.lastViewedAt).sort((a, b) => b.lastViewedAt!.getTime() - a.lastViewedAt!.getTime())[0];
+  return { byLesson, done, total: lessonIds.length, percent: lessonIds.length ? Math.round((done / lessonIds.length) * 100) : 0, lastViewedId: lastViewed?.lessonId ?? null };
+}

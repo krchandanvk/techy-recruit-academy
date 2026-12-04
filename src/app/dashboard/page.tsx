@@ -35,6 +35,25 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   };
   const active = latestPerCourse(entitlements.filter((e) => e.status === "ACTIVE" && e.expiryAt > now));
   const activeNums = new Set(active.map((e) => e.courseNum));
+  // Lesson progress per course, and the lesson to resume.
+  const nums = active.map((e) => e.courseNum);
+  const lessonRows = nums.length
+    ? await prisma.lesson.findMany({ where: { module: { course: { num: { in: nums } } } }, select: { id: true, title: true, module: { select: { course: { select: { num: true, slug: true } } } } } })
+    : [];
+  const progRows = lessonRows.length
+    ? await prisma.progress.findMany({ where: { userId: user.id, lessonId: { in: lessonRows.map((l) => l.id) } } })
+    : [];
+  const lessonById = new Map(lessonRows.map((l) => [l.id, l]));
+  const perCourse = new Map<number, { total: number; done: number }>();
+  for (const l of lessonRows) {
+    const p = perCourse.get(l.module.course.num) ?? { total: 0, done: 0 };
+    p.total += 1;
+    perCourse.set(l.module.course.num, p);
+  }
+  for (const p of progRows) if (p.completedAt) perCourse.get(lessonById.get(p.lessonId)!.module.course.num)!.done += 1;
+  const lastSeen = progRows.filter((p) => p.lastViewedAt).sort((a, b) => b.lastViewedAt!.getTime() - a.lastViewedAt!.getTime())[0];
+  const resume = lastSeen ? lessonById.get(lastSeen.lessonId) : undefined;
+  const slugOf = (n: number) => byNum(n)?.slug;
   const expired = latestPerCourse(entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now) && !activeNums.has(e.courseNum)));
 
   return (
@@ -79,6 +98,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <StatCard label="Expired / locked" value={expired.length} hint="Renew karke wapas unlock karo" />
       </div>
 
+      {resume && (
+        <Link href={`/learn/${resume.module.course.slug}/${resume.id}`} className="card mt-6 flex flex-wrap items-center justify-between gap-3 p-5 no-underline">
+          <div>
+            <p className="text-xs font-semibold text-ink-3">Wahin se continue karo</p>
+            <p className="mt-1 font-display text-lg font-bold text-navy">{resume.title}</p>
+            <p className="text-sm text-ink-2">{byNum(resume.module.course.num)?.title}</p>
+          </div>
+          <span className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-5 text-sm font-bold text-white">Continue</span>
+        </Link>
+      )}
+
       <h2 className="mt-8 font-display text-lg font-bold">My courses</h2>
       {active.length === 0 ? (
         <div className="card mt-3 p-6">
@@ -101,12 +131,22 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             const c = byNum(e.courseNum);
             const cat = c ? getCategory(c.category) : undefined;
             return (
-              <div key={e.id} className="card p-5">
+              <Link key={e.id} href={`/learn/${slugOf(e.courseNum)}`} className="card block p-5 text-navy no-underline transition-shadow hover:shadow-md">
                 {cat && <span className="text-xs font-semibold" style={{ color: cat.text }}>{cat.name}</span>}
                 <h3 className="mt-1 font-display text-lg font-bold">{c?.title ?? `Course ${e.courseNum}`}</h3>
                 <p className="mt-1 text-sm text-ink-2">Access {fmt(e.expiryAt)} tak</p>
-                <p className="mt-3 text-xs text-ink-3">Lessons Phase 3 (learning player) ke saath yahan khulenge.</p>
-              </div>
+                {(() => {
+                  const p = perCourse.get(e.courseNum);
+                  if (!p) return <p className="mt-3 text-xs text-ink-3">Lessons jald aa rahe hain.</p>;
+                  const pct = Math.round((p.done / p.total) * 100);
+                  return (
+                    <div className="mt-3">
+                      <div className="h-2 overflow-hidden rounded-full bg-page"><div className="h-full bg-coral-dark" style={{ width: `${pct}%` }} /></div>
+                      <p className="mt-1 text-xs text-ink-3">{p.done} / {p.total} lessons · {pct}%</p>
+                    </div>
+                  );
+                })()}
+              </Link>
             );
           })}
         </div>
