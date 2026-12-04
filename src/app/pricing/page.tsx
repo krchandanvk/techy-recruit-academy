@@ -11,6 +11,8 @@ const COURSES_EN: Record<string, string> = {
   all: "All 50 courses + new courses",
 };
 
+const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+
 export const metadata: Metadata = { title: "Pricing" };
 
 export default function PricingPage() {
@@ -49,6 +51,15 @@ export default function PricingPage() {
             </tbody>
           </table>
         </div>
+        {PAYMENTS && (
+          <div className="card mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
+            <div>
+              <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>
+              <p className="mt-1 text-sm text-ink-2"><T hi="Single course: course page pe 'Abhi enroll karo'. Career Path: Career Paths page pe 'Yeh path lo'. Pick Any 3/5 jaldi aa raha hai." en="Single course: 'Enroll now' on the course page. Career Path: 'Get this path' on the Career Paths page. Pick Any 3/5 is coming soon." /></p>
+            </div>
+            <a href="/checkout?plan=all&d=12m" className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-6 font-bold text-white"><T hi="All-Access lo" en="Get All-Access" /></a>
+          </div>
+        )}
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <section className="card p-6">
             <h2 className="font-display text-lg font-bold"><T hi="GST kaise lagta hai" en="How GST is charged" /></h2>

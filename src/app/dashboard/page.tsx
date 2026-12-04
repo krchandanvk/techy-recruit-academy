@@ -10,9 +10,9 @@ export const metadata: Metadata = { title: "My dashboard", robots: { index: fals
 
 const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string }> }) {
   const user = await requireUser("/dashboard");
-  const { denied } = await searchParams;
+  const { denied, paid } = await searchParams;
   const now = new Date();
 
   const [entitlements, certificates] = await Promise.all([
@@ -30,6 +30,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       title={`Namaste, ${user.name.split(" ")[0]}`}
       extraLink={isStaff(user) ? { href: "/admin", label: "Admin panel" } : undefined}
     >
+      {paid && (
+        <p role="status" className="mb-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">
+          Payment ho gaya! Aapka course neeche unlock ho gaya hai. GST invoice email pe aayega.
+        </p>
+      )}
       {denied && (
         <p role="alert" className="mb-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">
           Us page ka access aapke account ke paas nahi hai.

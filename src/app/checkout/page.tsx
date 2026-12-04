@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import { resolvePurchase } from "@/lib/orders";
+import { paymentsEnabled } from "@/lib/razorpay";
+import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { T } from "@/components/T";
+import { byNum } from "@/data/courses";
+import CheckoutForm from "./CheckoutForm";
+
+export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
+
+const TYPE: Record<string, string> = { single: "single", path: "path", all: "all" };
+
+export default async function CheckoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ plan?: string; course?: string; path?: string; d?: string }>;
+}) {
+  const sp = await searchParams;
+  const type = TYPE[sp.plan ?? ""];
+  if (!type) notFound();
+  const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();
+  const user = await requireUser(`/checkout?${qs}`);
+
+  if (!paymentsEnabled()) {
+    return (
+      <>
+        <SiteHeader />
+        <main className="mx-auto max-w-2xl px-4">
+          <div className="card mt-10 p-8 text-center">
+            <h1 className="font-display text-2xl font-bold"><T hi="Enrollment launch pe khulega" en="Enrollment opens at launch" /></h1>
+            <p className="mt-2 text-ink-2"><T hi="Aapka account ban gaya hai. Launch hote hi hum aapko email karenge." en="Your account is ready. We will email you as soon as we launch." /></p>
+            <Link href="/dashboard" className="mt-5 inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white">
+              <T hi="Dashboard pe jao" en="Go to dashboard" />
+            </Link>
+          </div>
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
+
+  const options = await Promise.all(
+    (["6m", "12m"] as const).map(async (d) => {
+      const r = await resolvePurchase({ planCode: `${type}-${d}`, courseSlug: sp.course, pathSlug: sp.path });
+      return r ? { d, code: r.plan.code, mrp: r.plan.mrp, price: r.plan.floorPrice, paid: r.plan.durationMonths, bonus: r.plan.bonusMonths, label: r.label, courseNums: r.courseNums } : null;
+    }),
+  );
+  const valid = options.filter((o): o is NonNullable<typeof o> => o !== null);
+  if (valid.length === 0) notFound();
+  const first = valid[0];
+
+  const now = new Date();
+  const owned = await prisma.entitlement.findMany({
+    where: { userId: user.id, courseNum: { in: first.courseNums }, status: "ACTIVE", expiryAt: { gt: now } },
+    select: { courseNum: true },
+  });
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-4">
+        <h1 className="mt-8 font-display text-3xl font-bold"><T hi="Checkout" en="Checkout" /></h1>
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+          <section className="card p-6">
+            <p className="text-sm text-ink-3"><T hi="Aap kharid rahe ho" en="You are buying" /></p>
+            <h2 className="mt-1 font-display text-2xl font-bold">{first.label}</h2>
+            {first.courseNums.length > 1 && first.courseNums.length <= 6 && (
+              <ol className="mt-4 space-y-2 text-sm">
+                {first.courseNums.map((n, i) => (
+                  <li key={n} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral-tint text-xs font-bold text-coral-text">{i + 1}</span>
+                    {byNum(n).title}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {owned.length > 0 && (
+              <p className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
+                <T
+                  hi={`Aapke paas inme se ${owned.length} course pehle se active hai. Naya plan purane access ke khatam hone ke baad se shuru hoga.`}
+                  en={`You already have ${owned.length} of these courses active. The new plan starts when your current access ends.`}
+                />
+              </p>
+            )}
+            <ul className="mt-5 space-y-2 text-sm text-ink-2">
+              <li><T hi="✓ Hinglish aur English videos, quiz aur project" en="✓ Hinglish and English videos, quizzes and project" /></li>
+              <li><T hi="✓ Free certificate (final test 60%+)" en="✓ Free certificate (60%+ on the final test)" /></li>
+              <li><T hi="✓ Payment ke turant baad dashboard mein access" en="✓ Access in your dashboard right after payment" /></li>
+              <li><T hi="✓ GST invoice email pe" en="✓ GST invoice by email" /></li>
+            </ul>
+          </section>
+          <CheckoutForm
+            options={valid.map(({ courseNums, label, ...o }) => o)}
+            initialDuration={sp.d === "6m" ? "6m" : "12m"}
+            initialState={user.state ?? ""}
+            courseSlug={sp.course ?? null}
+            pathSlug={sp.path ?? null}
+          />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -197,8 +197,13 @@ model Order {
   razorpayOrderId String?     @unique
   status          OrderStatus @default(PENDING)
   noRefundAccepted Boolean    @default(false)
+  courseNums      Int[]       // courses this order unlocks
+  pathSlug        String?     // career path, for PATH plans
+  fulfilledAt     DateTime?   // set once access has been granted (idempotency)
   createdAt       DateTime    @default(now())
   payments        Payment[]
+
+  @@index([userId])
 }
 
 model Payment {

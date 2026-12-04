@@ -4,6 +4,8 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CAREER_PATHS, byNum } from "@/data/courses";
 
+const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+
 export const metadata: Metadata = { title: "Career Paths" };
 
 export default function CareerPathsPage() {
@@ -36,6 +38,11 @@ export default function CareerPathsPage() {
                 })}
               </ol>
               <p className="mt-3 text-sm text-ink-2">Roles: {p.roles}</p>
+              {PAYMENTS && (
+                <Link href={`/checkout?plan=path&path=${p.slug}&d=12m`} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+                  <T hi="Yeh path lo" en="Get this path" />
+                </Link>
+              )}
             </section>
           ))}
         </div>

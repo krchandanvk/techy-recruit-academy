@@ -6,6 +6,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
 import { DURATIONS, SINGLE_MRP, PLANS, inr, totalMonths, type Duration } from "@/lib/pricing";
 
+const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+
 export function generateStaticParams() {
   return COURSES.map((c) => ({ slug: c.slug }));
 }
@@ -88,9 +90,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <div className="text-xs text-ink-2"><T hi={`Total ${totalMonths(d)} mahine access`} en={`${totalMonths(d)} months of access in total`} /></div>
                 </div>
               ))}
-              <button disabled className="mt-4 min-h-12 w-full cursor-not-allowed rounded-2xl bg-coral-dark font-bold text-white opacity-80">
-                <T hi="Enrollment launch pe khulega" en="Enrollment opens at launch" />
-              </button>
+              {PAYMENTS ? (
+                <Link href={`/checkout?plan=single&course=${course.slug}&d=12m`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark font-bold text-white">
+                  <T hi="Abhi enroll karo" en="Enroll now" />
+                </Link>
+              ) : (
+                <button disabled className="mt-4 min-h-12 w-full cursor-not-allowed rounded-2xl bg-coral-dark font-bold text-white opacity-80">
+                  <T hi="Enrollment launch pe khulega" en="Enrollment opens at launch" />
+                </button>
+              )}
               <p className="mt-2 text-center text-xs text-ink-3"><T hi="No-refund policy · pehle free preview lessons dekh lo" en="No-refund policy · watch the free preview lessons first" /></p>
             </div>
             {paths.length > 0 && (
