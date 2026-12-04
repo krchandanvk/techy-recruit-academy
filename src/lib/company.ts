@@ -8,6 +8,10 @@ export const COMPANY = {
     "Ground Floor, No 100/D, Sy No 2, A Block, Tavarekere Main Road, near Chocolate Factory / near Vrishabh Residency, BTM Layout Stage 1, Bengaluru, Bengaluru Urban, Karnataka 560029",
   shortAddress:
     "Ground Floor, No 100/D, Sy No 2, A Block, Tavarekere Main Road, BTM Layout Stage 1, Bengaluru, Karnataka 560029",
+  cin: "U74999BR2019OPC043809",
+  incorporatedOn: "2019-10-24",
+  registeredOffice:
+    "Circle No-79, Holding No- A./9, Pitambra Mandir Colony, P.O. Gulzar Bagh, P.S. Alamganj, Patna, Bihar 800001",
   director: "Chandan Kumar Sharma",
   email: "career@techyrecruit.com", // public support email
   directorEmail: "chandan.k@techyrecruit.com",

@@ -43,8 +43,10 @@ export default function ContactPage() {
             <dl className="mt-3 space-y-3 text-sm">
               <div><dt className="text-ink-3">Legal name</dt><dd className="font-semibold">{COMPANY.legalName}</dd></div>
               <div><dt className="text-ink-3">Brand</dt><dd>{COMPANY.brand}</dd></div>
+              <div><dt className="text-ink-3">CIN</dt><dd>{COMPANY.cin}</dd></div>
               <div><dt className="text-ink-3">GSTIN</dt><dd>{COMPANY.gstin}</dd></div>
-              <div><dt className="text-ink-3">Registered address</dt><dd>{COMPANY.shortAddress}</dd></div>
+              <div><dt className="text-ink-3">Registered office</dt><dd>{COMPANY.registeredOffice}</dd></div>
+              <div><dt className="text-ink-3">Principal place of business (operations)</dt><dd>{COMPANY.shortAddress}</dd></div>
               <div><dt className="text-ink-3">Website</dt><dd><a href={COMPANY.mainSite} className="text-coral-text">{COMPANY.mainSite.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></dd></div>
             </dl>
           </section>

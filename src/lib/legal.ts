@@ -5,7 +5,7 @@ export type LegalPage = { title: string; summary: string; sections: LegalSection
 
 export const LEGAL_UPDATED = "4 December 2026";
 
-const who = `${COMPANY.brand} ("we", "us", "the Academy") is operated by ${COMPANY.legalName}, GSTIN ${COMPANY.gstin}, registered at ${COMPANY.shortAddress}.`;
+const who = `${COMPANY.brand} ("we", "us", "the Academy") is operated by ${COMPANY.legalName} (CIN ${COMPANY.cin}, GSTIN ${COMPANY.gstin}). Registered office: ${COMPANY.registeredOffice}. Principal place of business: ${COMPANY.shortAddress}.`;
 const grievance = `Grievance Officer: ${COMPANY.director}, Director, ${COMPANY.legalName}. Email: ${COMPANY.email}. Phone: ${COMPANY.phone}. Address: ${COMPANY.shortAddress}. We acknowledge complaints within 48 hours and aim to resolve them within 30 days.`;
 
 export const LEGAL: Record<string, LegalPage> = {
