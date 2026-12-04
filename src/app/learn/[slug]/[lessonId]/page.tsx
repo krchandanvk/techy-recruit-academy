@@ -9,6 +9,7 @@ import { PlayerShell } from "@/components/learn/PlayerShell";
 import { LessonFinish } from "@/components/learn/LessonFinish";
 import { Protect } from "@/components/learn/Protect";
 import { StudyTools } from "@/components/learn/StudyTools";
+import { ScrollTo } from "@/components/learn/ScrollTo";
 import { SubmitButton } from "@/components/SubmitButton";
 import { T } from "@/components/T";
 import { submitTask } from "../../actions";
@@ -92,6 +93,7 @@ export default async function LessonPage({
   return (
     <PlayerShell user={user} course={course} access={access} progress={prog.byLesson} activeLessonId={lessonId} percent={prog.percent}>
       <Protect />
+      {task && <ScrollTo id="task" />}
       <div className="grid gap-6 xl:grid-cols-[1fr_15rem]">
         <article className="protected min-w-0">
           <p className="text-xs font-semibold text-ink-3">
