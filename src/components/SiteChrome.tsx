@@ -2,6 +2,7 @@ import Link from "next/link";
 import { COMPANY } from "@/lib/company";
 import { T } from "@/components/T";
 import { LangSwitch } from "@/components/LangSwitch";
+import { AccountButton } from "@/components/AccountButton";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -45,9 +46,7 @@ export function SiteHeader({ active }: { active?: string }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <LangSwitch />
-          <Link href="/login" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
-            <T hi="Login / Sign up" en="Log in / Sign up" />
-          </Link>
+          <AccountButton />
         </div>
       </nav>
     </header>
