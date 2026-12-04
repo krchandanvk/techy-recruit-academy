@@ -82,6 +82,12 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
     });
 
     const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { plan: true } });
+
+    // Upgrade: mark the earlier order as used so its credit can't be spent twice.
+    // If a parallel upgrade already used it, access is still granted (they paid).
+    if (order.upgradeFromId) {
+      await tx.order.updateMany({ where: { id: order.upgradeFromId, upgradedToId: null }, data: { upgradedToId: order.id } });
+    }
     const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
     const now = new Date();
 
@@ -99,7 +105,7 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
       });
       const startAt = current ? current.expiryAt : now;
       await tx.entitlement.create({
-        data: { userId: order.userId, courseNum, source: "ORDER", orderId: order.id, startAt, expiryAt: addMonths(startAt, months) },
+        data: { userId: order.userId, courseNum, source: order.upgradeFromId ? "UPGRADE" : "ORDER", orderId: order.id, startAt, expiryAt: addMonths(startAt, months) },
       });
     }
     return { granted: true };

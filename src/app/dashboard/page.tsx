@@ -7,6 +7,8 @@ import { AppShell, StatCard } from "@/components/AppShell";
 import { byNum, getCategory } from "@/data/courses";
 import { STUDENT_NAV } from "./nav";
 import { fmtDate } from "@/lib/dates";
+import { inr } from "@/lib/pricing";
+import { pathUpgradeOffers } from "@/lib/upgrade";
 
 export const metadata: Metadata = { title: "My dashboard", robots: { index: false } };
 
@@ -17,11 +19,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const { denied, paid, picked } = await searchParams;
   const now = new Date();
 
-  const [entitlements, certificates, credits, orders] = await Promise.all([
+  const [entitlements, certificates, credits, orders, offers] = await Promise.all([
     prisma.entitlement.findMany({ where: { userId: user.id }, orderBy: { expiryAt: "desc" } }),
     prisma.certificate.count({ where: { userId: user.id, status: "valid" } }),
     creditsLeft(user.id),
     prisma.order.findMany({ where: { userId: user.id, status: "PAID" }, orderBy: { createdAt: "desc" }, include: { plan: true } }),
+    pathUpgradeOffers(user.id),
   ]);
   const active = entitlements.filter((e) => e.status === "ACTIVE" && e.expiryAt > now);
   const expired = entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now));
@@ -48,6 +51,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <Link href="/dashboard/choose" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white no-underline">Courses chuno</Link>
         </div>
       )}
+      {offers.map((o) => (
+        <div key={o.pathSlug} className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-5 py-4">
+          <p className="text-sm text-[#14532D]">
+            <strong>Poora {o.pathName} path lo.</strong> {o.fromLabel} ka paisa adjust ho jayega, sirf <strong>{inr(o.payable)} + GST</strong> aur do (12 mahine + 3 FREE).
+            <span className="block text-xs text-ink-3">Offer {fmt(o.validTill)} tak</span>
+          </p>
+          <Link href={`/checkout?plan=path&path=${o.pathSlug}&d=12m`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white no-underline">Path upgrade karo</Link>
+        </div>
+      ))}
       {denied && (
         <p role="alert" className="mb-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">
           Us page ka access aapke account ke paas nahi hai.

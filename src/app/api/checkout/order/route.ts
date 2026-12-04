@@ -6,6 +6,7 @@ import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstBreakup } from "@/lib/pricing";
 import { quoteCoupon, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
+import { quoteUpgrade } from "@/lib/upgrade";
 
 export async function POST(req: NextRequest) {
   if (!paymentsEnabled()) return NextResponse.json({ error: "payments_off" }, { status: 403 });
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; noRefundAccepted?: boolean; coupon?: string;
+    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
   };
   if (body.noRefundAccepted !== true) return NextResponse.json({ error: "accept_policy" }, { status: 400 });
   const state = String(body.state ?? "");
@@ -34,6 +35,18 @@ export async function POST(req: NextRequest) {
     extraMonths = q.extraMonths;
   }
   taxable = Math.max(purchase.plan.floorPrice, taxable);
+
+  // Upgrade credit: pay only the difference over a recent earlier order.
+  let upgradeCredit = 0;
+  let upgradeFromId: string | null = null;
+  if (body.upgrade) {
+    if (couponCode) return NextResponse.json({ error: "upgrade_no_coupon" }, { status: 400 });
+    const up = await quoteUpgrade(user.id, purchase.plan, purchase.courseNums);
+    if (!up) return NextResponse.json({ error: "upgrade_unavailable" }, { status: 400 });
+    taxable = up.price;
+    upgradeCredit = up.credit;
+    upgradeFromId = up.fromOrderId;
+  }
   const affiliateCode = await validAffiliate(req.cookies.get("tra_ref")?.value);
   const gst = gstBreakup(taxable, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
@@ -56,6 +69,8 @@ export async function POST(req: NextRequest) {
       couponCode,
       affiliateCode,
       extraMonths,
+      upgradeCredit,
+      upgradeFromId,
     },
   });
 

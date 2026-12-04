@@ -10,6 +10,8 @@ import { STUDENT_NAV } from "../nav";
 import { chooseCourse } from "./actions";
 import { fmtDate } from "@/lib/dates";
 import { SubmitButton } from "@/components/SubmitButton";
+import { quoteUpgrade } from "@/lib/upgrade";
+import { inr } from "@/lib/pricing";
 
 export const metadata: Metadata = { title: "Choose courses", robots: { index: false } };
 
@@ -29,6 +31,8 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
     prisma.planCredit.findFirst({ where: { userId: user.id, expiryAt: { gt: now } }, orderBy: { expiryAt: "asc" } }),
   ]);
   const owned = new Set(active.map((a) => a.courseNum));
+  const allPlan = left === 0 ? await prisma.plan.findUnique({ where: { code: "all-12m" } }) : null;
+  const allUp = allPlan ? await quoteUpgrade(user.id, allPlan, COURSES.map((c) => c.num)) : null;
   const fmt = fmtDate;
 
   return (
@@ -45,7 +49,18 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
                en={`Courses you pick stay open until ${fmt(nextCredit.expiryAt)}. A picked course cannot be swapped later.`} />
           </p>
         )}
-        {left === 0 && (
+        {left === 0 && allUp && (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="max-w-sm text-sm text-ink-2">
+              <T hi={`Credits khatam. Saare 50 courses lo: "${allUp.fromLabel}" ka paisa adjust hoga, sirf ${inr(allUp.price)} + GST aur.`}
+                 en={`Out of credits. Get all 50 courses: what you paid for "${allUp.fromLabel}" is adjusted, just ${inr(allUp.price)} + GST more.`} />
+            </p>
+            <Link href="/checkout?plan=all&d=12m" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+              <T hi="All-Access upgrade" en="Upgrade to All-Access" />
+            </Link>
+          </div>
+        )}
+        {left === 0 && !allUp && (
           <Link href="/pricing" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
             <T hi="Aur courses lo" en="Get more courses" />
           </Link>

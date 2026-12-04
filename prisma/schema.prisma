@@ -203,6 +203,9 @@ model Order {
   extraMonths     Int         @default(0) // bonus months from an extra_month coupon
   invoiceNo       String?     @unique // TRA/26-27/000001, from invoice_seq at payment
   invoiceDate     DateTime?
+  upgradeCredit   Float       @default(0) // earlier order's taxable amount taken off this price
+  upgradeFromId   String?     // the earlier order this upgrade adjusts
+  upgradedToId    String?     @unique // set on the earlier order once an upgrade has used it
   createdAt       DateTime    @default(now())
   payments        Payment[]
 

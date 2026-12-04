@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
 import { paymentsEnabled } from "@/lib/razorpay";
+import { quoteUpgrade } from "@/lib/upgrade";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { T } from "@/components/T";
 import { byNum } from "@/data/courses";
@@ -46,7 +47,12 @@ export default async function CheckoutPage({
   const options = await Promise.all(
     (["6m", "12m"] as const).map(async (d) => {
       const r = await resolvePurchase({ planCode: `${type}-${d}`, courseSlug: sp.course, pathSlug: sp.path });
-      return r ? { d, code: r.plan.code, mrp: r.plan.mrp, price: r.plan.floorPrice, paid: r.plan.durationMonths, bonus: r.plan.bonusMonths, label: r.label, courseNums: r.courseNums } : null;
+      if (!r) return null;
+      const up = await quoteUpgrade(user.id, r.plan, r.courseNums);
+      return {
+        d, code: r.plan.code, mrp: r.plan.mrp, price: r.plan.floorPrice, paid: r.plan.durationMonths, bonus: r.plan.bonusMonths, label: r.label, courseNums: r.courseNums,
+        upgrade: up ? { credit: up.credit, price: up.price, fromLabel: up.fromLabel, validTill: up.validTill.toISOString() } : null,
+      };
     }),
   );
   const valid = options.filter((o): o is NonNullable<typeof o> => o !== null);

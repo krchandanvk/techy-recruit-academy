@@ -6,7 +6,8 @@ import { T } from "@/components/T";
 import { gstBreakup, inr } from "@/lib/pricing";
 import { INDIAN_STATES } from "@/lib/states";
 
-type Option = { d: "6m" | "12m"; code: string; mrp: number; price: number; paid: number; bonus: number };
+type Upgrade = { credit: number; price: number; fromLabel: string; validTill: string };
+type Option = { d: "6m" | "12m"; code: string; mrp: number; price: number; paid: number; bonus: number; upgrade: Upgrade | null };
 
 declare global {
   interface Window {
@@ -48,6 +49,8 @@ const ERR: Record<string, { hi: string; en: string }> = {
   script: { hi: "Razorpay load nahi hua. Internet check karke dobara try karo.", en: "Razorpay did not load. Check your internet and try again." },
   verify: { hi: "Payment hua par confirm nahi ho paya. Ghabraiye nahi, 2 ghante mein access na mile toh payment ID ke saath career@techyrecruit.com pe likho.", en: "Payment went through but could not be confirmed. If access does not appear within 2 hours, email career@techyrecruit.com with your payment ID." },
   failed: { hi: "Payment fail ho gaya. Paise kate hon toh bank 5-7 din mein wapas kar deta hai.", en: "Payment failed. If money was debited, your bank reverses it in 5-7 days." },
+  upgrade_unavailable: { hi: "Upgrade credit ab nahi mil sakta (30 din nikal gaye ya pehle use ho chuka). Page refresh karo.", en: "Upgrade credit is no longer available (30 days passed or already used). Please refresh the page." },
+  upgrade_no_coupon: { hi: "Upgrade credit ke saath coupon nahi lagta.", en: "Coupons cannot be combined with upgrade credit." },
   generic: { hi: "Kuch gadbad ho gayi. Dobara try karo.", en: "Something went wrong. Please try again." },
 };
 
@@ -68,7 +71,8 @@ export default function CheckoutForm({
   const [applying, setApplying] = useState(false);
 
   const opt = options.find((o) => o.d === d)!;
-  const price = coupon ? coupon.price : opt.price;
+  const up = opt.upgrade;
+  const price = up ? up.price : coupon ? coupon.price : opt.price;
   const gst = useMemo(() => (state ? gstBreakup(price, state) : null), [price, state]);
 
   async function applyCoupon(code = couponInput, planCode = opt.code) {
@@ -100,7 +104,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, noRefundAccepted: true, coupon: coupon?.code }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -150,8 +154,9 @@ export default function CheckoutForm({
                 <T hi={`${o.paid} mahine + ${o.bonus} FREE`} en={`${o.paid} months + ${o.bonus} FREE`} />
                 {o.d === "12m" && <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] text-white">Best value</span>}
               </span>
-              <span className="mt-1 block text-sm text-ink-3"><s>{inr(o.mrp)}</s></span>
-              <span className="block font-display text-2xl font-bold">{inr(o.price)} <span className="text-sm font-medium text-ink-2">+ GST</span></span>
+              <span className="mt-1 block text-sm text-ink-3"><s>{inr(o.upgrade ? o.price : o.mrp)}</s></span>
+              <span className="block font-display text-2xl font-bold">{inr(o.upgrade ? o.upgrade.price : o.price, o.upgrade && o.upgrade.price % 1 ? 2 : 0)} <span className="text-sm font-medium text-ink-2">+ GST</span></span>
+              {!o.upgrade && options.some((x) => x.upgrade) && <span className="mt-1 block text-xs text-ink-3"><T hi="Upgrade credit 12 mahine wale pe hi" en="Upgrade credit applies to the longer plan only" /></span>}
             </label>
           ))}
         </div>
@@ -165,6 +170,18 @@ export default function CheckoutForm({
         </select>
       </label>
 
+      {up ? (
+        <div className="mt-5 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#166534]">
+          <p className="font-bold"><T hi="Upgrade credit laga" en="Upgrade credit applied" /></p>
+          <p className="mt-1">
+            <T
+              hi={`Aapne "${up.fromLabel}" ke liye jo diya (${inr(up.credit, 2)}), woh is plan se kat gaya. Sirf farak dena hai. Offer ${new Date(up.validTill).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })} tak.`}
+              en={`What you paid for "${up.fromLabel}" (${inr(up.credit, 2)}) is taken off this plan. You pay only the difference. Offer valid till ${new Date(up.validTill).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}.`}
+            />
+          </p>
+          <p className="mt-1 text-xs text-ink-3"><T hi="Upgrade ke saath coupon nahi lagta." en="Coupons can't be combined with an upgrade." /></p>
+        </div>
+      ) : (
       <div className="mt-5">
         <label htmlFor="coupon" className="text-sm font-semibold"><T hi="Coupon ya referral code (agar hai)" en="Coupon or referral code (if any)" /></label>
         <div className="mt-1 flex gap-2">
@@ -179,10 +196,12 @@ export default function CheckoutForm({
         {coupon && <p className="mt-2 text-sm text-[#166534]"><T {...coupon.note} /></p>}
         {couponErr && <p className="mt-2 text-sm text-coral-text"><T {...(COUPON_ERR[couponErr] ?? COUPON_ERR.invalid)} /></p>}
       </div>
+      )}
 
       <dl className="mt-5 space-y-2 rounded-2xl bg-page p-4 text-sm">
         <div className="flex justify-between"><dt>MRP</dt><dd className="text-ink-3"><s>{inr(opt.mrp)}</s></dd></div>
-        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - price)}</dd></div>
+        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - (up ? opt.price : price))}</dd></div>
+        {up && <div className="flex justify-between"><dt><T hi="Upgrade credit" en="Upgrade credit" /></dt><dd className="text-[#166534]">− {inr(up.credit, 2)}</dd></div>}
         {coupon && coupon.extraMonths > 0 && (
           <div className="flex justify-between"><dt><T hi="Extra free months" en="Extra free months" /></dt><dd className="text-[#166534]">+ {coupon.extraMonths}</dd></div>
         )}
