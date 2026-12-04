@@ -14,11 +14,11 @@ export async function GET() {
     return NextResponse.json({ ok: true, db: "connected", categories, courses, plans });
   } catch (e) {
     const err = e as { name?: string; errorCode?: string; code?: string; message?: string };
-    // First line only, with any URL credentials masked, so no secret can leak.
+    // Message with any URL credentials masked, so no secret can leak.
     const reason = String(err.message ?? "")
-      .split("\n").map((l) => l.trim()).filter(Boolean).slice(-1)[0]
-      ?.replace(/\/\/[^@\s]*@/g, "//***@")
-      .slice(0, 200);
+      .split("\n").map((l) => l.trim()).filter(Boolean).join(" | ")
+      .replace(/\/\/[^@\s]*@/g, "//***@")
+      .slice(0, 400);
     console.error("health db error", err.name, err.errorCode ?? err.code, reason);
     return NextResponse.json(
       { ok: false, db: "error", type: err.name, code: err.errorCode ?? err.code ?? "unknown", reason },
