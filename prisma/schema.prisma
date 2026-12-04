@@ -79,6 +79,9 @@ model User {
   attempts       TestAttempt[]
   certificates   Certificate[]
   credits        PlanCredit[]
+  quizAttempts   ModuleQuizAttempt[]
+  submissions    Submission[]
+  revisionCards  RevisionCard[]
 }
 
 model Session {
@@ -120,6 +123,7 @@ model Module {
   title    String
   order    Int
   lessons  Lesson[]
+  quizAttempts ModuleQuizAttempt[]
 }
 
 model Lesson {
@@ -133,8 +137,78 @@ model Lesson {
   videoEnglishId  String?
   durationSec     Int?
   isFreePreview   Boolean @default(false)
+  bodyHi          String? // markdown; "## S ..." style SAMJHO headings build the steps rail
+  bodyEn          String?
+  cheatHi         String? // one-page cheat sheet (in-app view only)
+  cheatEn         String?
   progress        Progress[]
   notes           Note[]
+  questions       LessonQuestion[]
+  submissions     Submission[]
+}
+
+/// Quick-check (J step) question on a lesson; also feeds module quizzes and revision cards.
+model LessonQuestion {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  order     Int      @default(0)
+  textHi    String
+  textEn    String?
+  optionsHi String[]
+  optionsEn String[] @default([])
+  correct   Int
+  explainHi String?
+  explainEn String?
+  cards     RevisionCard[]
+
+  @@index([lessonId])
+}
+
+model ModuleQuizAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  moduleId     String
+  module       Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questionIds  String[]
+  answers      Int[]
+  scorePercent Float
+  createdAt    DateTime @default(now())
+
+  @@index([userId, moduleId])
+}
+
+/// Project / practice task submission (one per student per task lesson; resubmitting updates it).
+model Submission {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  lessonId   String
+  lesson     Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  link       String?
+  text       String?
+  status     String    @default("submitted") // submitted | approved | redo
+  feedback   String?
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @default(now()) @updatedAt
+
+  @@unique([userId, lessonId])
+}
+
+/// Spaced revision (O step): Leitner box 1-5 = due after 1, 3, 7, 21, 60 days.
+model RevisionCard {
+  userId     String
+  user       User           @relation(fields: [userId], references: [id])
+  questionId String
+  question   LessonQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  box        Int            @default(1)
+  dueAt      DateTime
+  lastResult Boolean?
+
+  @@id([userId, questionId])
+  @@index([userId, dueAt])
 }
 
 model Plan {
@@ -253,6 +327,8 @@ model Progress {
   lesson       Lesson   @relation(fields: [lessonId], references: [id])
   watchPercent Int      @default(0)
   completedAt  DateTime?
+  checkScore   Float? // last quick-check score, 0-100
+  lastViewedAt DateTime?
   @@id([userId, lessonId])
 }
 

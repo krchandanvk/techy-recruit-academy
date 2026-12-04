@@ -89,14 +89,12 @@ export async function moveItem(fd: FormData) {
 }
 
 function lessonData(fd: FormData) {
-  const type = LESSON_TYPES.includes(s(fd, "type")) ? s(fd, "type") : "video";
+  const type = LESSON_TYPES.includes(s(fd, "type")) ? s(fd, "type") : "text";
   const minutes = Number.parseFloat(s(fd, "minutes"));
   return {
     title: s(fd, "title").slice(0, 160),
     type,
     durationSec: Number.isFinite(minutes) && minutes > 0 ? Math.round(minutes * 60) : null,
-    videoHinglishId: s(fd, "videoHinglishId") || null,
-    videoEnglishId: s(fd, "videoEnglishId") || null,
     isFreePreview: fd.get("isFreePreview") === "on",
   };
 }

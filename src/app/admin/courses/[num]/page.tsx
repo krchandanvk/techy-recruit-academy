@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Course builder | Admin", robots: { i
 
 const field = "min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-navy";
 const smallBtn = "min-h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-navy disabled:opacity-40";
-const TYPE_LABEL: Record<string, string> = { video: "Video", text: "Reading", quiz: "Quiz", task: "Task / project" };
+const TYPE_LABEL: Record<string, string> = { text: "Reading", task: "Task / project", video: "Video (baad mein)" };
 
 function MoveButtons({ kind, id, first, last }: { kind: "module" | "lesson"; id: string; first: boolean; last: boolean }) {
   return (
@@ -27,16 +27,14 @@ function MoveButtons({ kind, id, first, last }: { kind: "module" | "lesson"; id:
   );
 }
 
-function LessonFields({ l }: { l?: { title: string; type: string; durationSec: number | null; videoHinglishId: string | null; videoEnglishId: string | null; isFreePreview: boolean } }) {
+function LessonFields({ l }: { l?: { title: string; type: string; durationSec: number | null; isFreePreview: boolean } }) {
   return (
     <div className="grid gap-2 sm:grid-cols-6">
       <input name="title" required defaultValue={l?.title} placeholder="Lesson ka title" className={`${field} sm:col-span-3`} aria-label="Lesson title" />
-      <select name="type" defaultValue={l?.type ?? "video"} className={`${field} sm:col-span-2`} aria-label="Lesson type">
+      <select name="type" defaultValue={l?.type ?? "text"} className={`${field} sm:col-span-2`} aria-label="Lesson type">
         {Object.entries(TYPE_LABEL).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
       </select>
       <input name="minutes" type="number" min="0" step="0.5" defaultValue={l?.durationSec ? l.durationSec / 60 : ""} placeholder="Min" className={field} aria-label="Duration in minutes" />
-      <input name="videoHinglishId" defaultValue={l?.videoHinglishId ?? ""} placeholder="Hinglish video ID" className={`${field} sm:col-span-2`} aria-label="Hinglish video ID" />
-      <input name="videoEnglishId" defaultValue={l?.videoEnglishId ?? ""} placeholder="English video ID" className={`${field} sm:col-span-2`} aria-label="English video ID" />
       <label className="flex items-center gap-2 text-xs sm:col-span-2">
         <input type="checkbox" name="isFreePreview" defaultChecked={l?.isFreePreview} className="h-4 w-4" /> Free preview
       </label>
@@ -127,11 +125,13 @@ export default async function CourseBuilder({ params }: { params: Promise<{ num:
                       <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-ink-2">{TYPE_LABEL[l.type] ?? l.type}</span>
                       {l.durationSec ? <span className="text-xs text-ink-3">{Math.round(l.durationSec / 60)} min</span> : null}
                       {l.isFreePreview && <span className="rounded-full bg-coral-tint px-2 py-0.5 text-[11px] text-coral-text">Free preview</span>}
-                      {l.type === "video" && !l.videoHinglishId && !l.videoEnglishId && (
-                        <span className="text-[11px] text-[#92400E]">Video baaki</span>
-                      )}
+                      {!l.bodyHi && <span className="text-[11px] text-[#92400E]">Content baaki</span>}
+                      {l.bodyHi && !l.bodyEn && <span className="text-[11px] text-ink-3">English baaki</span>}
                     </summary>
                     <div className="border-t border-slate-200 p-3">
+                      <Link href={`/admin/courses/${course.num}/lessons/${l.id}`} className="mb-3 inline-flex min-h-9 items-center rounded-lg bg-coral-dark px-3 text-xs font-bold text-white no-underline">
+                        Content aur sawaal likho →
+                      </Link>
                       <form action={updateLesson} className="space-y-2">
                         <input type="hidden" name="lessonId" value={l.id} />
                         <LessonFields l={l} />
