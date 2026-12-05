@@ -48,7 +48,7 @@ const ERR: Record<string, { hi: string; en: string }> = {
   not_configured: { hi: "Payment abhi set up ho raha hai. Thodi der baad try karo.", en: "Payments are still being set up. Please try again later." },
   gateway_error: { hi: "Payment gateway se connect nahi ho paya. Dobara try karo.", en: "Could not reach the payment gateway. Please try again." },
   script: { hi: "Razorpay load nahi hua. Internet check karke dobara try karo.", en: "Razorpay did not load. Check your internet and try again." },
-  verify: { hi: "Payment hua par confirm nahi ho paya. Ghabraiye nahi, 2 ghante mein access na mile toh payment ID ke saath career@techyrecruit.com pe likho.", en: "Payment went through but could not be confirmed. If access does not appear within 2 hours, email career@techyrecruit.com with your payment ID." },
+  verify: { hi: "Payment hua par confirm nahi ho paya. Ghabraiye nahi, 2 ghante mein access na mile toh payment ID ke saath academy@techyrecruit.com pe likho.", en: "Payment went through but could not be confirmed. If access does not appear within 2 hours, email academy@techyrecruit.com with your payment ID." },
   failed: { hi: "Payment fail ho gaya. Paise kate hon toh bank 5-7 din mein wapas kar deta hai.", en: "Payment failed. If money was debited, your bank reverses it in 5-7 days." },
   upgrade_unavailable: { hi: "Upgrade credit ab nahi mil sakta (30 din nikal gaye ya pehle use ho chuka). Page refresh karo.", en: "Upgrade credit is no longer available (30 days passed or already used). Please refresh the page." },
   upgrade_no_coupon: { hi: "Upgrade credit ke saath coupon nahi lagta.", en: "Coupons cannot be combined with upgrade credit." },

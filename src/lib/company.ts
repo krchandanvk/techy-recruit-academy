@@ -16,7 +16,7 @@ export const COMPANY = {
   // SAC for online training courses (CA cleared selling on this basis, Dec 2026).
   sac: "999293",
   director: "Chandan Kumar Sharma",
-  email: "career@techyrecruit.com", // public support email
+  email: "academy@techyrecruit.com", // public support email (also the sender, via SES)
   directorEmail: "chandan.k@techyrecruit.com",
   phone: "+91 612 3109636",
   phoneHref: "tel:+916123109636",
