@@ -22,9 +22,10 @@ export async function startTest(fd: FormData) {
 /** Submit answers (indexes in the order shown). Marking happens on the server. */
 export async function submitTest(attemptId: string, answers: number[], blurCount: number): Promise<TestResult> {
   const user = await requireUser();
-  const r = await submitAttempt(user, attemptId, Array.isArray(answers) ? answers.slice(0, 100) : [], blurCount);
-  revalidatePath("/dashboard/certificates");
-  return r;
+  // No revalidatePath here: refreshing the attempt page mid-action would hit
+  // its "already submitted" redirect and the result would never show. The
+  // certificate pages are dynamic, so they read fresh data anyway.
+  return submitAttempt(user, attemptId, Array.isArray(answers) ? answers.slice(0, 100) : [], blurCount);
 }
 
 /** The learner picks a certificate design; only the look changes, the ID stays. */
