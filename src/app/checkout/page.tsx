@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { requireUser } from "@/lib/auth";
+import { requireUser, isStaff } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
 import { paymentsEnabled } from "@/lib/razorpay";
 import { quoteUpgrade } from "@/lib/upgrade";
@@ -33,7 +33,7 @@ export default async function CheckoutPage({
   const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();
   const user = await requireUser(`/checkout?${qs}`);
 
-  if (!paymentsEnabled()) {
+  if (!paymentsEnabled() && !isStaff(user)) {
     return (
       <>
         <SiteHeader />

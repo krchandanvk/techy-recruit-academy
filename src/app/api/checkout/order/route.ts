@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isStaff } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
@@ -10,8 +10,9 @@ import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
 
 export async function POST(req: NextRequest) {
-  if (!paymentsEnabled()) return NextResponse.json({ error: "payments_off" }, { status: 403 });
   const user = await getCurrentUser();
+  // While public payments are off, staff can still run a real checkout to test it.
+  if (!paymentsEnabled() && !(user && isStaff(user))) return NextResponse.json({ error: "payments_off" }, { status: 403 });
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
