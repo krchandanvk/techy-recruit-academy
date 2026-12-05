@@ -56,6 +56,13 @@ export function FinalTest({ attemptId, slug, questions, endsAt }: { attemptId: s
   }, [attemptId, answers]);
 
 
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!pending) { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), 20000);
+    return () => clearTimeout(t);
+  }, [pending]);
+
   useEffect(() => {
     if (result) return;
     const t = setInterval(() => {
@@ -210,9 +217,15 @@ export function FinalTest({ attemptId, slug, questions, endsAt }: { attemptId: s
         </div>
       )}
       {pending && !confirm && <p className="mt-4 text-sm text-ink-2"><T hi="Time khatam, test submit ho raha hai..." en="Time's up, submitting your test..." /></p>}
+      {slow && !result && !err && (
+        <p role="status" className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
+          <T hi="Thoda zyada time lag raha hai. Aapke jawab save ho chuke hain." en="This is taking longer than usual. Your answers are saved." />{" "}
+          <Link href={`/test/${slug}`} className="font-bold underline"><T hi="Result yahan dekho" en="See your result here" /></Link>
+        </p>
+      )}
       {err && (
         <p role="alert" className="mt-4 rounded-xl bg-[#FEE2E2] px-4 py-3 text-sm text-[#991B1B]">
-          {err === "already" ? <T hi="Yeh test pehle hi submit ho chuka hai." en="This test was already submitted." /> : <T hi="Network dikkat. Dobara submit karo." en="Network problem. Please submit again." />}
+          {err === "already" ? <><T hi="Yeh test pehle hi submit ho chuka hai." en="This test was already submitted." />{" "}<Link href={`/test/${slug}`} className="font-bold underline"><T hi="Result dekho" en="See result" /></Link></> : <T hi="Network dikkat. Dobara submit karo." en="Network problem. Please submit again." />}
         </p>
       )}
     </div>
