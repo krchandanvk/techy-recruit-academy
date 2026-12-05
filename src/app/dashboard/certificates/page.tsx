@@ -21,7 +21,11 @@ export default async function CertificatesPage() {
     prisma.testAttempt.findMany({ where: { userId: user.id, submittedAt: { not: null } }, orderBy: { submittedAt: "desc" } }),
   ]);
   const certByCourse = new Map(certs.filter((c) => c.type === "COURSE" && c.status === "valid").map((c) => [c.courseNum, c]));
-  const activeNums = [...new Set(ents.map((e) => e.courseNum))].filter((n) => !certByCourse.has(n));
+  // Staff can take any course's test (courses that have lessons), without buying it.
+  const staffNums = isStaff(user)
+    ? (await prisma.course.findMany({ where: { modules: { some: { lessons: { some: {} } } } }, select: { num: true } })).map((c) => c.num)
+    : [];
+  const activeNums = [...new Set([...ents.map((e) => e.courseNum), ...staffNums])].sort((a, b) => a - b).filter((n) => !certByCourse.has(n));
   const lastByCourse = new Map<number, (typeof attempts)[number]>();
   for (const a of attempts) if (!lastByCourse.has(a.courseNum)) lastByCourse.set(a.courseNum, a);
 

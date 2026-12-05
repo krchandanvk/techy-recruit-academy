@@ -55,6 +55,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const lastSeen = progRows.filter((p) => p.lastViewedAt).sort((a, b) => b.lastViewedAt!.getTime() - a.lastViewedAt!.getTime())[0];
   const resume = lastSeen ? lessonById.get(lastSeen.lessonId) : undefined;
   const slugOf = (n: number) => byNum(n)?.slug;
+  // Admins and staff can open every course that has lessons, without paying.
+  const staffCourses = isStaff(user)
+    ? await prisma.course.findMany({
+        where: { modules: { some: { lessons: { some: {} } } } },
+        orderBy: { num: "asc" },
+        select: { num: true, slug: true, title: true, status: true, modules: { select: { _count: { select: { lessons: true } } } } },
+      })
+    : [];
   const expired = latestPerCourse(entitlements.filter((e) => !(e.status === "ACTIVE" && e.expiryAt > now) && !activeNums.has(e.courseNum)));
 
   return (
@@ -114,6 +122,29 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
           <span className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-5 text-sm font-bold text-white">Continue</span>
         </Link>
+      )}
+
+      {staffCourses.length > 0 && (
+        <section className="card mt-6 p-5">
+          <h2 className="font-display text-lg font-bold">Saare courses (admin access, bina payment)</h2>
+          <p className="mt-1 text-sm text-ink-2">Admin aur staff har course khol sakte hain, chahe Draft ho. Yeh students ko nahi dikhta.</p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {staffCourses.map((c) => (
+              <li key={c.num} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">#{c.num} {c.title}</p>
+                  <p className="text-xs text-ink-3">
+                    {c.modules.reduce((n, m) => n + m._count.lessons, 0)} lessons · {c.status === "PUBLISHED" ? "Published" : c.status === "DRAFT" ? "Draft" : "Archived"}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Link href={`/learn/${c.slug}`} className="inline-flex min-h-10 items-center rounded-lg bg-navy px-3 text-sm font-bold text-white">Kholo</Link>
+                  <Link href={`/test/${c.slug}`} className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 px-3 text-sm font-semibold">Test</Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <h2 className="mt-8 font-display text-lg font-bold">My courses</h2>

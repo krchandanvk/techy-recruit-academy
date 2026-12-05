@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { T } from "@/components/T";
 import Link from "next/link";
+import { StaffCourseLink } from "@/components/StaffCourseLink";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
@@ -98,6 +99,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <T hi="Enrollment launch pe khulega" en="Enrollment opens at launch" />
                 </button>
               )}
+              <StaffCourseLink slug={course.slug} />
               <p className="mt-2 text-center text-xs text-ink-3"><T hi="No-refund policy · pehle free preview lessons dekh lo" en="No-refund policy · watch the free preview lessons first" /></p>
             </div>
             {paths.length > 0 && (
