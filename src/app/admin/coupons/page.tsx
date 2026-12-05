@@ -38,7 +38,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
             <option value="all">Saare plans</option>
             <option value="SINGLE">Single course</option>
             <option value="PATH">Career Path</option>
-            <option value="PICK_N">Pick Any 3 / 5</option>
+            <option value="PICK_N">Pick Any 10</option>
             <option value="ALL_ACCESS">All-Access</option>
           </select>
         </label>

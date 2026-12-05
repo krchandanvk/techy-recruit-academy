@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
@@ -13,7 +13,11 @@ import CheckoutForm from "./CheckoutForm";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
-const TYPE: Record<string, string> = { single: "single", path: "path", all: "all", pick3: "pick3", pick5: "pick5" };
+// Plan codes (pricing v2). Old links (path, all, pick3, pick5) still land on the matching new plan.
+const PLAN_CODE: Record<string, string> = {
+  single: "single", career_path: "career_path", path: "career_path",
+  pick_10: "pick_10", pick3: "pick_10", pick5: "pick_10", all_access: "all_access", all: "all_access",
+};
 
 export default async function CheckoutPage({
   searchParams,
@@ -21,8 +25,11 @@ export default async function CheckoutPage({
   searchParams: Promise<{ plan?: string; course?: string; path?: string; d?: string }>;
 }) {
   const sp = await searchParams;
-  const type = TYPE[sp.plan ?? ""];
-  if (!type) notFound();
+  const code = PLAN_CODE[sp.plan ?? ""];
+  if (!code) notFound();
+  // Plans that need a choice first send the buyer to pick it.
+  if (code === "career_path" && !sp.path) redirect("/career-paths");
+  if (code === "single" && !sp.course) redirect("/courses");
   const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();
   const user = await requireUser(`/checkout?${qs}`);
 
@@ -44,20 +51,15 @@ export default async function CheckoutPage({
     );
   }
 
-  const options = await Promise.all(
-    (["6m", "12m"] as const).map(async (d) => {
-      const r = await resolvePurchase({ planCode: `${type}-${d}`, courseSlug: sp.course, pathSlug: sp.path });
-      if (!r) return null;
-      const up = await quoteUpgrade(user.id, r.plan, r.courseNums);
-      return {
-        d, code: r.plan.code, mrp: r.plan.mrp, price: r.plan.floorPrice, paid: r.plan.durationMonths, bonus: r.plan.bonusMonths, label: r.label, courseNums: r.courseNums,
-        upgrade: up ? { credit: up.credit, price: up.price, fromLabel: up.fromLabel, validTill: up.validTill.toISOString() } : null,
-      };
-    }),
-  );
-  const valid = options.filter((o): o is NonNullable<typeof o> => o !== null);
-  if (valid.length === 0) notFound();
-  const first = valid[0];
+  const r = await resolvePurchase({ planCode: code, courseSlug: sp.course, pathSlug: sp.path });
+  if (!r) notFound();
+  const up = await quoteUpgrade(user.id, r.plan, r.courseNums);
+  const first = { label: r.label, courseNums: r.courseNums };
+  const option = {
+    code: r.plan.code, name: r.plan.name, months: r.plan.durationMonths + r.plan.bonusMonths, mrp: r.plan.mrp, price: r.plan.floorPrice,
+    priceUsd: r.plan.priceUsd ?? null,
+    upgrade: up ? { credit: up.credit, price: up.price, fromLabel: up.fromLabel, validTill: up.validTill.toISOString() } : null,
+  };
 
   const now = new Date();
   const owned = await prisma.entitlement.findMany({
@@ -101,15 +103,14 @@ export default async function CheckoutPage({
               </p>
             )}
             <ul className="mt-5 space-y-2 text-sm text-ink-2">
-              <li><T hi="✓ Hinglish aur English videos, quiz aur project" en="✓ Hinglish and English videos, quizzes and project" /></li>
+              <li><T hi="✓ Hinglish aur English lessons, quiz aur project" en="✓ Hinglish and English lessons, quizzes and project" /></li>
               <li><T hi="✓ Free certificate (final test 60%+)" en="✓ Free certificate (60%+ on the final test)" /></li>
               <li><T hi="✓ Payment ke turant baad dashboard mein access" en="✓ Access in your dashboard right after payment" /></li>
               <li><T hi="✓ GST invoice turant dashboard mein" en="✓ GST invoice instantly in your dashboard" /></li>
             </ul>
           </section>
           <CheckoutForm
-            options={valid.map(({ courseNums, label, ...o }) => o)}
-            initialDuration={sp.d === "6m" ? "6m" : "12m"}
+            option={option}
             initialState={user.state ?? ""}
             courseSlug={sp.course ?? null}
             pathSlug={sp.path ?? null}

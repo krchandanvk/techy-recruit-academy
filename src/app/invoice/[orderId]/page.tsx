@@ -70,7 +70,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
           <tr>
             <td className={cell}>1</td>
             <td className={cell}>{item}<br /><span className="text-ink-3">Access period: {months} months (plan {order.plan.code}){order.couponCode ? ` · Coupon ${order.couponCode}` : ""}</span>
-              {order.upgradeCredit > 0 && <><br /><span className="text-ink-3">Upgrade: {inr(order.upgradeCredit, 2)} paid earlier{upgradeFrom?.invoiceNo ? ` (invoice ${upgradeFrom.invoiceNo})` : ""} adjusted; taxable value is the difference.</span></>}</td>
+              {order.upgradeCredit > 0 && <><br /><span className="text-ink-3">Upgrade: {inr(order.upgradeCredit, 2)} paid earlier{upgradeFrom?.invoiceNo ? ` (invoice ${upgradeFrom.invoiceNo})` : ""} adjusted.</span></>}</td>
             <td className={cell}>{COMPANY.sac}</td>
             <td className={`${cell} text-right`}>{inr(order.taxable, 2)}</td>
           </tr>
@@ -88,11 +88,12 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
           ) : (
             <tr><td className={cell}>IGST @ 18%</td><td className={`${cell} text-right`}>{inr(order.igst, 2)}</td></tr>
           )}
-          <tr className="font-bold"><td className={cell}>Total</td><td className={`${cell} text-right`}>{inr(order.total, 2)}</td></tr>
+          <tr className="font-bold"><td className={cell}>Total (INR){order.plan.gstInclusive ? " — price inclusive of GST" : ""}</td><td className={`${cell} text-right`}>{inr(order.total, 2)}</td></tr>
         </tbody>
       </table>
 
       <p className="mt-6 text-ink-3">
+        {order.plan.gstInclusive && <>The amount paid is inclusive of GST; taxable value = amount ÷ 1.18. </>}
         Tax payable on reverse charge: No. This is a computer-generated invoice and does not require a signature.
         Purchases are non-refundable as per our Refund and Cancellation Policy ({COMPANY.academyUrl}/legal/refund).
         Registered office: {COMPANY.registeredOffice}.

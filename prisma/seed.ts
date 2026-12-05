@@ -2,17 +2,16 @@
 // Runs on every Vercel build (see "vercel-build" in package.json). Safe to re-run.
 import { PrismaClient, PlanType } from "@prisma/client";
 import { CATEGORIES, COURSES } from "../src/data/courses";
-import { PLANS, DURATIONS, type Duration } from "../src/lib/pricing";
 
 const prisma = new PrismaClient();
 
-const TYPE_MAP: Record<string, PlanType> = {
-  single: PlanType.SINGLE,
-  pick3: PlanType.PICK_N,
-  pick5: PlanType.PICK_N,
-  path: PlanType.PATH,
-  all: PlanType.ALL_ACCESS,
-};
+// Pricing v2: FINAL prices, inclusive of 18% GST (must match src/lib/pricing.ts TIERS).
+const PLANS_V2 = [
+  { code: "single", name: "Single course", type: PlanType.SINGLE, credits: null, mrp: 1499, price: 699, months: 6, priceUsd: 8.99, mrpUsd: 19 },
+  { code: "career_path", name: "Career Path", type: PlanType.PATH, credits: null, mrp: 5996, price: 2396, months: 12, priceUsd: 29.99, mrpUsd: 75 },
+  { code: "pick_10", name: "Pick Any 10", type: PlanType.PICK_N, credits: 10, mrp: 14990, price: 4990, months: 12, priceUsd: 59.99, mrpUsd: 179 },
+  { code: "all_access", name: "All-Access", type: PlanType.ALL_ACCESS, credits: null, mrp: 74950, price: 19950, months: 24, priceUsd: 239.99, mrpUsd: 899 },
+];
 
 async function main() {
   for (const [i, c] of CATEGORIES.entries()) {
@@ -40,21 +39,14 @@ async function main() {
     }
   }
 
-  for (const p of PLANS) {
-    for (const d of Object.keys(DURATIONS) as Duration[]) {
-      const code = `${p.type}-${d}`;
-      const data = {
-        name: `${p.name} (${DURATIONS[d].label})`,
-        type: TYPE_MAP[p.type],
-        credits: p.credits ?? null,
-        mrp: p.type === "single" ? (d === "6m" ? 1499 : 2499) : p.mrp,
-        price: p.price[d],
-        floorPrice: p.price[d],
-        durationMonths: DURATIONS[d].paidMonths,
-        bonusMonths: DURATIONS[d].bonusMonths,
-      };
-      await prisma.plan.upsert({ where: { code }, update: data, create: { code, ...data } });
-    }
+  const v2Codes = PLANS_V2.map((p) => p.code);
+  await prisma.plan.updateMany({ where: { code: { notIn: v2Codes } }, data: { isActive: false } });
+  for (const p of PLANS_V2) {
+    const data = {
+      name: p.name, type: p.type, credits: p.credits, mrp: p.mrp, price: p.price, floorPrice: p.price,
+      durationMonths: p.months, bonusMonths: 0, priceUsd: p.priceUsd, mrpUsd: p.mrpUsd, gstInclusive: true, isActive: true,
+    };
+    await prisma.plan.upsert({ where: { code: p.code }, update: data, create: { code: p.code, ...data } });
   }
 
   const counts = await Promise.all([prisma.category.count(), prisma.course.count(), prisma.plan.count()]);

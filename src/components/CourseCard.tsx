@@ -2,7 +2,8 @@ import Link from "next/link";
 import { T } from "@/components/T";
 import type { Course } from "@/data/courses";
 import { getCategory } from "@/data/courses";
-import { inr, SINGLE_MRP } from "@/lib/pricing";
+import { SINGLE } from "@/lib/pricing";
+import { Money } from "@/components/Money";
 
 export function CourseCard({ course }: { course: Course }) {
   const cat = getCategory(course.category);
@@ -28,10 +29,10 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="mt-auto flex items-end justify-between gap-2">
         <div>
           <div className="text-xs text-ink-3">
-            <s>{inr(SINGLE_MRP["6m"])}</s> <span className="font-bold text-green-700">53% off</span>
+            <s><Money inr={SINGLE.inr.original} usd={SINGLE.usd.original} /></s> <span className="font-bold text-green-700">{SINGLE.discountLabel}</span>
           </div>
           <div className="font-display text-lg font-bold">
-            ₹699 <span className="text-xs font-medium text-ink-2">+ GST</span>
+            <Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /> <span className="text-xs font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span>
           </div>
         </div>
         <Link

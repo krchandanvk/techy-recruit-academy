@@ -1,31 +1,84 @@
-export type Duration = "6m" | "12m";
+/**
+ * Pricing v2 (Dec 2026): four plans, every price FINAL and inclusive of 18% GST.
+ * GST is never added on top; the invoice reverse-calculates it from the price.
+ *
+ * The amounts charged come from the Plan rows in the database (server side).
+ * This file is the display copy of the same numbers for the public pages.
+ */
+export type TierId = "single" | "career_path" | "pick_10" | "all_access";
+export type Currency = "INR" | "USD";
 
-export type PlanType = "single" | "pick3" | "path" | "pick5" | "all";
-
-export interface Plan {
-  type: PlanType;
-  name: string;
-  courses: string;
-  credits?: number;
-  mrp: number;
-  price: Record<Duration, number>;
-  highlight?: string;
+export interface TierMoney {
+  original: string;
+  final: string;
+  perCourse: string;
+  perMonth: string; // per course, per month
+  emiNote: string | null;
 }
 
-export const DURATIONS: Record<Duration, { label: string; paidMonths: number; bonusMonths: number }> = {
-  "6m": { label: "6 months + 1 month FREE", paidMonths: 6, bonusMonths: 1 },
-  "12m": { label: "12 months + 3 months FREE", paidMonths: 12, bonusMonths: 3 },
+export interface Tier {
+  id: TierId;
+  name: { hi: string; en: string };
+  isFeatured: boolean;
+  badge: string | null;
+  requiredCourses: number;
+  headlinePerk: { hi: string; en: string };
+  perks: { hi: string; en: string }[];
+  validity: { hi: string; en: string };
+  validityMonths: number;
+  discountLabel: string;
+  ctaText: { hi: string; en: string };
+  href: string; // where "choose" goes
+  inr: TierMoney;
+  usd: TierMoney;
+}
+
+const P = {
+  cert: { hi: "Certificate", en: "Certificate" },
+  guide: { hi: "Expert se career guidance", en: "Career guidance by expert" },
+  jobs: { hi: "Job insights", en: "Job insights" },
+  ref: { hi: "Company referral (eligible students)", en: "Company referral (eligible students)" },
 };
 
-export const SINGLE_MRP: Record<Duration, number> = { "6m": 1499, "12m": 2499 };
-
-export const PLANS: Plan[] = [
-  { type: "single", name: "Single course", courses: "1 course, Hinglish + English", mrp: 2499, price: { "6m": 699, "12m": 999 } },
-  { type: "pick3", name: "Pick Any 3", courses: "3 course credits, apni pasand ke courses chuno", credits: 3, mrp: 7497, price: { "6m": 1299, "12m": 1799 } },
-  { type: "path", name: "Career Path", courses: "Ek career path ke 3-4 courses + bonus path certificate", mrp: 9996, price: { "6m": 1499, "12m": 1999 }, highlight: "Best value" },
-  { type: "pick5", name: "Pick Any 5", courses: "5 course credits", credits: 5, mrp: 12495, price: { "6m": 1999, "12m": 2499 } },
-  { type: "all", name: "All-Access", courses: "Saare 50 courses + naye courses", mrp: 49999, price: { "6m": 2499, "12m": 3999 } },
+export const TIERS: Tier[] = [
+  {
+    id: "single", name: { hi: "Single course", en: "Single course" }, isFeatured: false, badge: null, requiredCourses: 1,
+    headlinePerk: { hi: "1 course", en: "1 course" }, perks: [P.cert],
+    validity: { hi: "6 mahine", en: "6 Months" }, validityMonths: 6, discountLabel: "53% OFF",
+    ctaText: { hi: "Enroll karo", en: "Enroll" }, href: "/courses",
+    inr: { original: "₹1,499", final: "₹699", perCourse: "₹699", perMonth: "₹116.50/mo", emiNote: null },
+    usd: { original: "$19", final: "$8.99", perCourse: "$8.99", perMonth: "$1.50/mo", emiNote: null },
+  },
+  {
+    id: "career_path", name: { hi: "Career Path", en: "Career Path" }, isFeatured: true, badge: "Best value", requiredCourses: 4,
+    headlinePerk: { hi: "4 courses tak", en: "Up to 4 courses" }, perks: [P.cert, P.guide],
+    validity: { hi: "1 saal", en: "1 Year" }, validityMonths: 12, discountLabel: "60% OFF",
+    ctaText: { hi: "Plan chuno", en: "Choose Plan" }, href: "/career-paths",
+    inr: { original: "₹5,996", final: "₹2,396", perCourse: "₹599", perMonth: "₹49.92/mo", emiNote: null },
+    usd: { original: "$75", final: "$29.99", perCourse: "$7.50", perMonth: "$0.62/mo", emiNote: null },
+  },
+  {
+    id: "pick_10", name: { hi: "Pick Any 10", en: "Pick Any 10" }, isFeatured: false, badge: null, requiredCourses: 10,
+    headlinePerk: { hi: "Koi bhi 10 courses", en: "Any 10 courses" }, perks: [P.cert, P.guide, P.jobs],
+    validity: { hi: "1 saal", en: "1 Year" }, validityMonths: 12, discountLabel: "67% OFF",
+    ctaText: { hi: "Plan chuno", en: "Choose Plan" }, href: "/checkout?plan=pick_10",
+    inr: { original: "₹14,990", final: "₹4,990", perCourse: "₹499", perMonth: "₹41.58/mo", emiNote: null },
+    usd: { original: "$179", final: "$59.99", perCourse: "$6.00", perMonth: "$0.50/mo", emiNote: null },
+  },
+  {
+    id: "all_access", name: { hi: "All-Access", en: "All-Access" }, isFeatured: false, badge: null, requiredCourses: 50,
+    headlinePerk: { hi: "Saare 50 courses", en: "All 50 courses" }, perks: [P.cert, P.guide, P.jobs, P.ref],
+    validity: { hi: "2 saal", en: "2 Years" }, validityMonths: 24, discountLabel: "73% OFF",
+    ctaText: { hi: "All-Access lo", en: "Get All-Access" }, href: "/checkout?plan=all_access",
+    inr: { original: "₹74,950", final: "₹19,950", perCourse: "₹399", perMonth: "₹16.63/mo", emiNote: "or ₹831/mo EMI" },
+    usd: { original: "$899", final: "$239.99", perCourse: "$4.80", perMonth: "$0.20/mo", emiNote: null },
+  },
 ];
+
+export const tier = (id: TierId) => TIERS.find((t) => t.id === id)!;
+
+/** Single course prices, used on course cards. */
+export const SINGLE = tier("single");
 
 export const GST_RATE = 0.18;
 
@@ -39,17 +92,24 @@ export interface GstBreakup {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function gstBreakup(taxable: number, buyerState: string): GstBreakup {
-  const intraState = buyerState.trim().toLowerCase() === "karnataka";
-  if (intraState) {
-    const half = round2(taxable * 0.09);
-    return { taxable, cgst: half, sgst: half, igst: 0, total: round2(taxable + half * 2) };
+/**
+ * Split a GST-inclusive amount: taxable = total / 1.18, GST = total - taxable.
+ * Karnataka buyers (same state as our GSTIN) pay CGST 9% + SGST 9%, everyone
+ * else IGST 18%. CGST + SGST always add up to the exact GST (no paisa lost to
+ * rounding), and taxable + GST always equals the total paid.
+ */
+export function gstFromInclusive(total: number, buyerState: string): GstBreakup {
+  const t = round2(total);
+  const taxable = round2(t / (1 + GST_RATE));
+  const gst = round2(t - taxable);
+  if (buyerState.trim().toLowerCase() === "karnataka") {
+    const cgst = round2(gst / 2);
+    return { taxable, cgst, sgst: round2(gst - cgst), igst: 0, total: t };
   }
-  const igst = round2(taxable * GST_RATE);
-  return { taxable, cgst: 0, sgst: 0, igst, total: round2(taxable + igst) };
+  return { taxable, cgst: 0, sgst: 0, igst: gst, total: t };
 }
 
 export const inr = (n: number, decimals = 0) =>
   "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
-export const totalMonths = (d: Duration) => DURATIONS[d].paidMonths + DURATIONS[d].bonusMonths;
+export const usd = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });

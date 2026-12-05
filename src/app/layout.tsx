@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           // Apply the saved language before first paint (default: Hinglish).
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("tra-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en"}}catch(e){}`,
+            __html: `try{if(localStorage.getItem("tra-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en"}if(localStorage.getItem("tra-cur")==="USD"){document.documentElement.dataset.cur="usd"}}catch(e){}`,
           }}
         />
         <link

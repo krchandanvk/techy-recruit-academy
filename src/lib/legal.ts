@@ -27,7 +27,7 @@ export const LEGAL: Record<string, LegalPage> = {
         h: "3. Courses, plans and access",
         list: [
           "Courses are self-paced, pre-recorded online courses in Hinglish and English with quizzes, practice tasks and projects.",
-          "Single course plans: 6 months + 1 month free (7 months) or 12 months + 3 months free (15 months) of access. Bundle plans give access to several courses for the same periods, as described on the Pricing page.",
+          "Access periods: Single course 6 months; Career Path and Pick Any 10 one year; All-Access two years, as described on the Pricing page.",
           "Access starts when your payment is confirmed and ends automatically at the end of the plan period. After expiry the course is locked until you renew; your progress and notes are kept.",
           "We may update, reorder or improve course content during your access period to keep it current.",
         ],
@@ -35,7 +35,7 @@ export const LEGAL: Record<string, LegalPage> = {
       {
         h: "4. Prices, taxes and payment",
         list: [
-          "Prices are shown in Indian Rupees on the Pricing and course pages. GST at 18% is added at checkout (CGST + SGST for buyers in Karnataka, IGST for buyers in other states).",
+          "Prices are shown on the Pricing and course pages and are final: they already include GST at 18%, and no tax is added at checkout. Payments are charged in Indian Rupees. The GST invoice shows the taxable value and the GST contained in the price (CGST + SGST for buyers in Karnataka, IGST for buyers in other states). Prices shown in US Dollars are indicative for international buyers until international payments are enabled.",
           "Coupon and affiliate discounts apply only as stated and cannot reduce the price below the plan's final price.",
           "Payments are processed securely by Razorpay. We do not see or store your card, UPI or bank login details.",
           "A GST invoice is issued for every successful payment.",

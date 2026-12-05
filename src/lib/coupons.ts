@@ -16,7 +16,7 @@ export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-
 
 function appliesToPlan(c: Coupon, plan: Plan) {
   if (!c.appliesTo || c.appliesTo === "all") return true;
-  // Comma list of plan types (SINGLE, PATH, PICK_N, ALL_ACCESS) or plan codes (single-12m)
+  // Comma list of plan types (SINGLE, PATH, PICK_N, ALL_ACCESS) or plan codes (single, career_path, pick_10, all_access)
   return c.appliesTo.split(",").map((x) => x.trim()).some((x) => x === plan.type || x === plan.code);
 }
 

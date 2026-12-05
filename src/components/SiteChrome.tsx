@@ -2,6 +2,7 @@ import Link from "next/link";
 import { COMPANY } from "@/lib/company";
 import { T } from "@/components/T";
 import { LangSwitch } from "@/components/LangSwitch";
+import { CurrencySwitch } from "@/components/Currency";
 import { AccountButton } from "@/components/AccountButton";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -46,6 +47,7 @@ export function SiteHeader({ active }: { active?: string }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <LangSwitch />
+          <CurrencySwitch />
           <AccountButton />
         </div>
       </nav>

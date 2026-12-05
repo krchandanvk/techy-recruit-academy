@@ -16,7 +16,7 @@ import { inr } from "@/lib/pricing";
 export const metadata: Metadata = { title: "Choose courses", robots: { index: false } };
 
 const ERR: Record<string, { hi: string; en: string }> = {
-  none: { hi: "Aapke credits khatam ho gaye. Aur courses ke liye naya plan lo ya Pick Any 5 / All-Access pe upgrade karo.", en: "You have no credits left. Buy another plan or upgrade to Pick Any 5 / All-Access for more courses." },
+  none: { hi: "Aapke credits khatam ho gaye. Aur courses ke liye naya plan lo ya All-Access pe upgrade karo.", en: "You have no credits left. Buy another plan or upgrade to All-Access for more courses." },
   already: { hi: "Yeh course aapke paas pehle se active hai.", en: "You already have this course." },
   retry: { hi: "Dobara try karo.", en: "Please try again." },
 };
@@ -31,7 +31,7 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
     prisma.planCredit.findFirst({ where: { userId: user.id, expiryAt: { gt: now } }, orderBy: { expiryAt: "asc" } }),
   ]);
   const owned = new Set(active.map((a) => a.courseNum));
-  const allPlan = left === 0 ? await prisma.plan.findUnique({ where: { code: "all-12m" } }) : null;
+  const allPlan = left === 0 ? await prisma.plan.findUnique({ where: { code: "all_access" } }) : null;
   const allUp = allPlan ? await quoteUpgrade(user.id, allPlan, COURSES.map((c) => c.num)) : null;
   const fmt = fmtDate;
 
@@ -52,10 +52,10 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
         {left === 0 && allUp && (
           <div className="flex flex-wrap items-center gap-3">
             <p className="max-w-sm text-sm text-ink-2">
-              <T hi={`Credits khatam. Saare 50 courses lo: "${allUp.fromLabel}" ka paisa adjust hoga, sirf ${inr(allUp.price)} + GST aur.`}
-                 en={`Out of credits. Get all 50 courses: what you paid for "${allUp.fromLabel}" is adjusted, just ${inr(allUp.price)} + GST more.`} />
+              <T hi={`Credits khatam. Saare 50 courses lo: "${allUp.fromLabel}" ka paisa adjust hoga, sirf ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} aur (GST shamil, 2 saal).`}
+                 en={`Out of credits. Get all 50 courses: what you paid for "${allUp.fromLabel}" is adjusted, just ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} more (incl. GST, 2 years).`} />
             </p>
-            <Link href="/checkout?plan=all&d=12m" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+            <Link href="/checkout?plan=all_access" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
               <T hi="All-Access upgrade" en="Upgrade to All-Access" />
             </Link>
           </div>

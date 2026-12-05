@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { resolvePurchase } from "@/lib/orders";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
-import { gstBreakup } from "@/lib/pricing";
+import { gstFromInclusive } from "@/lib/pricing";
+import { COMPANY } from "@/lib/company";
 import { quoteCoupon, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
@@ -14,8 +15,12 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
+    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
   };
+  // USD (international cards) stays off until GST treatment is confirmed and
+  // Razorpay international payments are enabled.
+  const currency = body.currency === "USD" ? "USD" : "INR";
+  if (currency === "USD" && process.env.USD_CHECKOUT_ENABLED !== "true") return NextResponse.json({ error: "usd_not_available" }, { status: 400 });
   if (body.noRefundAccepted !== true) return NextResponse.json({ error: "accept_policy" }, { status: 400 });
   const state = String(body.state ?? "");
   if (!INDIAN_STATES.includes(state)) return NextResponse.json({ error: "state_required" }, { status: 400 });
@@ -23,18 +28,19 @@ export async function POST(req: NextRequest) {
   const purchase = await resolvePurchase({ planCode: String(body.planCode ?? ""), courseSlug: body.courseSlug, pathSlug: body.pathSlug });
   if (!purchase) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
 
-  // Price always comes from the database, never from the browser.
-  let taxable = purchase.plan.price;
+  // Price always comes from the database, never from the browser. v2 prices
+  // are FINAL and already include 18% GST; nothing is added on top.
+  let price = purchase.plan.price;
   let couponCode: string | null = null;
   let extraMonths = 0;
   if (body.coupon) {
     const q = await quoteCoupon(body.coupon, purchase.plan, user.id);
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
-    taxable = q.price;
+    price = q.price;
     couponCode = q.code;
     extraMonths = q.extraMonths;
   }
-  taxable = Math.max(purchase.plan.floorPrice, taxable);
+  price = Math.max(purchase.plan.floorPrice, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
@@ -43,12 +49,12 @@ export async function POST(req: NextRequest) {
     if (couponCode) return NextResponse.json({ error: "upgrade_no_coupon" }, { status: 400 });
     const up = await quoteUpgrade(user.id, purchase.plan, purchase.courseNums);
     if (!up) return NextResponse.json({ error: "upgrade_unavailable" }, { status: 400 });
-    taxable = up.price;
+    price = up.price;
     upgradeCredit = up.credit;
     upgradeFromId = up.fromOrderId;
   }
   const affiliateCode = await validAffiliate(req.cookies.get("tra_ref")?.value);
-  const gst = gstBreakup(taxable, state);
+  const gst = gstFromInclusive(price, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
   const order = await prisma.order.create({
@@ -56,13 +62,14 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       planId: purchase.plan.id,
       mrp: purchase.plan.mrp,
-      discount: purchase.plan.mrp - taxable,
-      taxable,
+      discount: Math.max(0, Math.round(purchase.plan.mrp - gst.total)),
+      taxable: gst.taxable,
       cgst: gst.cgst,
       sgst: gst.sgst,
       igst: gst.igst,
       total: gst.total,
       buyerState: state,
+      currency,
       noRefundAccepted: true,
       courseNums: purchase.courseNums,
       pathSlug: purchase.pathSlug,
@@ -78,7 +85,16 @@ export async function POST(req: NextRequest) {
     const rzp = await createRazorpayOrder({
       amountPaise: Math.round(gst.total * 100),
       receipt: order.id,
-      notes: { orderId: order.id, plan: purchase.plan.code, item: purchase.label.slice(0, 200) },
+      notes: {
+        order_id: order.id,
+        plan_id: purchase.plan.code,
+        plan_name: purchase.plan.name,
+        item: purchase.label.slice(0, 200),
+        validity_months: String(purchase.plan.durationMonths + purchase.plan.bonusMonths + extraMonths),
+        tax_mode: "GST_INCLUSIVE_18",
+        legal_entity: COMPANY.legalName,
+        gstin: COMPANY.gstin,
+      },
     });
     await prisma.order.update({ where: { id: order.id }, data: { razorpayOrderId: rzp.id } });
     return NextResponse.json({
@@ -87,7 +103,7 @@ export async function POST(req: NextRequest) {
       amount: rzp.amount,
       currency: rzp.currency,
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-      description: purchase.label,
+      description: `${purchase.label} (Inclusive of GST)`.slice(0, 250),
       prefill: { name: user.name, email: user.email, contact: user.mobile ?? "" },
     });
   } catch (e) {

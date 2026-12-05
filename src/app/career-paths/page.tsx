@@ -3,6 +3,7 @@ import { T } from "@/components/T";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CAREER_PATHS, byNum } from "@/data/courses";
+import { Money } from "@/components/Money";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
@@ -16,8 +17,8 @@ export default function CareerPathsPage() {
         <h1 className="mt-8 font-display text-3xl font-bold"><T hi="Apni pasand se career path chuno" en="Choose a career path you will enjoy" /></h1>
         <p className="mt-2 max-w-3xl text-ink-2">
           <T
-            hi="Har path mein 3-4 courses sahi order mein. Career Path plan: 12 mahine + 3 free ke liye ₹1,999 + GST (MRP ₹9,996), saare courses pass karne pe bonus Career Path Certificate."
-            en="Each path has 3-4 courses in the right order. Career Path plan: ₹1,999 + GST for 12 months + 3 free (MRP ₹9,996), with a bonus Career Path Certificate when you pass all courses."
+            hi={<>Har path mein 3-4 courses sahi order mein. Career Path plan: <Money inr="₹2,396" usd="$29.99" /> (GST shamil, MRP <Money inr="₹5,996" usd="$75" />), 1 saal access, expert career guidance, aur saare courses pass karne pe bonus Career Path Certificate.</>}
+            en={<>Each path has 3-4 courses in the right order. Career Path plan: <Money inr="₹2,396" usd="$29.99" /> incl. GST (MRP <Money inr="₹5,996" usd="$75" />), 1 year of access, expert career guidance, and a bonus Career Path Certificate when you pass every course.</>}
           />
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -39,7 +40,7 @@ export default function CareerPathsPage() {
               </ol>
               <p className="mt-3 text-sm text-ink-2">Roles: {p.roles}</p>
               {PAYMENTS && (
-                <Link href={`/checkout?plan=path&path=${p.slug}&d=12m`} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+                <Link href={`/checkout?plan=career_path&path=${p.slug}`} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
                   <T hi="Yeh path lo" en="Get this path" />
                 </Link>
               )}

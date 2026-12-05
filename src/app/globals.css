@@ -85,3 +85,11 @@ html[data-lang="en"] .t-en {
 .protected img { pointer-events: none; }
 @media print { .protected { display: none !important; } .print-blocked { display: block !important; } }
 .print-blocked { display: none; }
+
+/* Currency switch: INR by default, USD when <html data-cur="usd">. */
+.c-usd { display: none; }
+html[data-cur="usd"] .c-inr { display: none; }
+html[data-cur="usd"] .c-usd { display: revert; }
+.usd-only { display: none; }
+html[data-cur="usd"] .usd-only { display: revert; }
+html[data-cur="usd"] .inr-only { display: none; }

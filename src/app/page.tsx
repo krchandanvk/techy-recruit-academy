@@ -4,7 +4,9 @@ import { CourseCard } from "@/components/CourseCard";
 import { CourseFinder } from "@/components/home/CourseFinder";
 import { CATEGORIES, COURSES, PHASE1_NUMS, byNum } from "@/data/courses";
 import { COMPANY } from "@/lib/company";
-import { PLANS, inr } from "@/lib/pricing";
+import { SINGLE } from "@/lib/pricing";
+import { Money } from "@/components/Money";
+import { PricingTable } from "@/components/PricingTable";
 import { T } from "@/components/T";
 
 type B = { hi: string; en: string };
@@ -13,60 +15,50 @@ type B = { hi: string; en: string };
 const SAMJHO: { letter: string; t: B; d: B }[] = [
   { letter: "S", t: { hi: "Story", en: "Story" }, d: { hi: "Ek asli kaam ki situation se shuru, taaki pata chale yeh kyun seekh rahe ho.", en: "Every lesson opens with a real work situation, so you know why it matters." } },
   { letter: "A", t: { hi: "Analogy", en: "Analogy" }, d: { hi: "Mushkil concept ko roz ki zindagi ki misaal se samjhaate hain.", en: "Hard ideas are explained through everyday examples." } },
-  { letter: "M", t: { hi: "Mini chunks", en: "Mini chunks" }, d: { hi: "5 se 12 minute ke chhote videos. Roz 15 minute kaafi hai.", en: "Short 5 to 12 minute videos. 15 minutes a day is enough." } },
+  { letter: "M", t: { hi: "Mini chunks", en: "Mini chunks" }, d: { hi: "10-12 minute ke chhote lessons. Roz 15 minute kaafi hai.", en: "Short 10 to 12 minute lessons. 15 minutes a day is enough." } },
   { letter: "J", t: { hi: "Jaanch", en: "Check (Jaanch)" }, d: { hi: "Har lesson ke baad 3-5 sawaal ka quick quiz.", en: "A quick 3 to 5 question quiz after every lesson." } },
   { letter: "H", t: { hi: "Haath se apply", en: "Hands-on" }, d: { hi: "Practice task aur har course mein ek asli project.", en: "Practice tasks and a real project in every course." } },
   { letter: "O", t: { hi: "Over-time revision", en: "Over-time revision" }, d: { hi: "Din 1, 3, 7, 21 aur 60 pe revision reminder, taaki yaad rahe.", en: "Revision reminders on day 1, 3, 7, 21 and 60, so it sticks." } },
 ];
 
 const INCLUDED: B[] = [
-  { hi: "Hinglish aur English, dono mein videos", en: "Videos in both Hinglish and English" },
+  { hi: "Har lesson Hinglish aur English, dono mein", en: "Every lesson in both Hinglish and English" },
   { hi: "Quiz, practice tasks aur portfolio project", en: "Quizzes, practice tasks and a portfolio project" },
   { hi: "Apne notes, sirf aapke liye", en: "Private notes, just for you" },
   { hi: "Daily study reminder (email, WhatsApp opt-in)", en: "Daily study reminders (email, WhatsApp if you opt in)" },
   { hi: "Free certificate, QR code se verify hone wala", en: "Free certificate you can verify with a QR code" },
   { hi: "Resume, LinkedIn aur interview guidance", en: "Resume, LinkedIn and interview guidance" },
-  { hi: "7 ya 15 mahine ka access, apni speed se", en: "7 or 15 months of access, at your own pace" },
+  { hi: "6 mahine se 2 saal tak ka access (plan ke hisaab se), apni speed se", en: "6 months to 2 years of access (depending on your plan), at your own pace" },
 ];
 
 const JOURNEY: { t: B; d: B }[] = [
-  { t: { hi: "Course ya path chuno", en: "Pick a course or path" }, d: { hi: "Course Finder se ya category se. Price GST ke saath checkout se pehle dikhega.", en: "Use the Course Finder or browse by category. You see the full price with GST before you pay." } },
-  { t: { hi: "Roz 15 minute seekho", en: "Learn 15 minutes a day" }, d: { hi: "Chhote videos, phone ya laptop pe. Reminder aapko track pe rakhega.", en: "Short videos on phone or laptop. Reminders keep you on track." } },
+  { t: { hi: "Course ya path chuno", en: "Pick a course or path" }, d: { hi: "Course Finder se ya category se. Saare prices mein GST pehle se shamil hai, checkout pe koi extra tax nahi.", en: "Use the Course Finder or browse by category. All prices include GST, with zero extra tax at checkout." } },
+  { t: { hi: "Roz 15 minute seekho", en: "Learn 15 minutes a day" }, d: { hi: "Chhote lessons, phone ya laptop pe. Reminder aapko track pe rakhega.", en: "Short lessons on phone or laptop. Reminders keep you on track." } },
   { t: { hi: "Project banao", en: "Build a project" }, d: { hi: "Har course ka ek project, jo aap resume aur interview mein dikha sakte ho.", en: "Every course has a project you can show on your resume and in interviews." } },
-  { t: { hi: "Test do, certificate lo", en: "Pass the test, get certified" }, d: { hi: "Final test 60%+ pe certificate. Fir career guidance ke saath job ki taiyari.", en: "Score 60%+ on the final test to get your certificate, then prepare for jobs with career guidance." } },
+  { t: { hi: "Test do, certificate lo", en: "Pass the test, get certified" }, d: { hi: "Final test 60%+ pe certificate. Phir career guidance ke saath job ki taiyari.", en: "Score 60%+ on the final test to get your certificate. Then prepare for interviews with expert career guidance." } },
 ];
 
 const FAQ: { q: B; a: B }[] = [
   { q: { hi: "Kya mujhe course samajh aayega? Mera background alag hai.", en: "Will I understand the course if my background is different?" }, a: { hi: "Beginner courses zero se shuru hote hain. Har concept story aur misaal se samjhaaya jaata hai, aur Hinglish ya English, jo aapko aasaan lage.", en: "Beginner courses start from zero. Every concept is explained with a story and an example, in Hinglish or English, whichever is easier for you." } },
   { q: { hi: "Kya job ki guarantee hai?", en: "Do you guarantee a job?" }, a: { hi: "Nahi, koi bhi honest institute job guarantee nahi de sakta. Hum wahi skills sikhaate hain jo companies maangti hain, project aur certificate dete hain, aur recruiter ki nazar se resume aur interview guidance dete hain. Aap chaho toh apna profile Techy Recruit ke recruiters ke saath share kar sakte ho.", en: "No. No honest institute can guarantee a job. We teach the skills companies ask for, give you a project and a certificate, and guide your resume and interviews from a recruiter's view. You can also choose to share your profile with Techy Recruit's recruiters." } },
-  { q: { hi: "Course kitne din chalega?", en: "How long does a course take?" }, a: { hi: "Har course ki avadhi course page pe likhi hai (2 se 20 hafte). Plan 7 mahine (6 + 1 free) ya 15 mahine (12 + 3 free) ka hota hai, toh aaram se apni speed pe poora kar sakte ho.", en: "Each course page shows its length (2 to 20 weeks). Plans last 7 months (6 + 1 free) or 15 months (12 + 3 free), so you can finish at your own pace." } },
+  { q: { hi: "Course kitne din chalega?", en: "How long does a course take?" }, a: { hi: "Har course ki avadhi course page pe likhi hai (2 se 20 hafte). Access plan ke hisaab se: Single course 6 mahine, Career Path aur Pick Any 10 1 saal, All-Access 2 saal. Aaram se apni speed pe poora karo.", en: "Each course page shows its length (2 to 20 weeks). Access depends on your plan: Single course 6 months, Career Path and Pick Any 10 one year, All-Access two years. Finish at your own pace." } },
   { q: { hi: "Refund milega?", en: "Can I get a refund?" }, a: { hi: "Price market se bahut kam hai, isliye purchase final hai. Isliye kharidne se pehle free preview lessons dekho aur course page padho. Agar payment do baar kat jaye ya payment ke baad access na mile, toh paise poore wapas milte hain.", en: "Prices are far below market rates, so purchases are final. Please watch the free preview lessons and read the course page before buying. If you are charged twice, or pay and do not get access, you get the full amount back." } },
   { q: { hi: "Certificate ki value kya hai?", en: "What is the certificate worth?" }, a: { hi: "Yeh Techy Recruit ka skill certificate hai, jo final test pass karne pe milta hai. Har certificate pe QR code hota hai, jisse koi bhi employer hamari website pe verify kar sakta hai. Yeh government ya university degree nahi hai.", en: "It is a Techy Recruit skill certificate, issued when you pass the final test. Each certificate has a QR code any employer can verify on our website. It is not a government or university degree." } },
-  { q: { hi: "Payment safe hai? GST bill milega?", en: "Is payment safe? Do I get a GST invoice?" }, a: { hi: "Payment Razorpay se hota hai: UPI, card, net banking. Hum card ya UPI details store nahi karte. Har payment ka GST invoice milta hai.", en: "Payments go through Razorpay: UPI, cards and net banking. We never store your card or UPI details. You get a GST invoice for every payment." } },
-  { q: { hi: "Plan khatam hone ke baad kya hoga?", en: "What happens when my plan ends?" }, a: { hi: "Course lock ho jayega, lekin aapki progress, notes aur certificate safe rahenge. Renew karte hi wahin se shuru kar sakte ho.", en: "The course locks, but your progress, notes and certificate stay safe. Renew and continue where you left off." } },
+  { q: { hi: "Payment safe hai? GST bill milega?", en: "Is payment safe? Do I get a GST invoice?" }, a: { hi: "Payment Razorpay se hota hai: UPI, card, net banking. Hum card ya UPI details store nahi karte. Listed price mein 18% GST pehle se shamil hai, checkout pe koi extra tax nahi lagta. Har payment ka valid GST invoice milta hai.", en: "Payments go through Razorpay: UPI, cards and net banking. We never store your card or UPI details. The listed price already includes 18% GST, so nothing is added at checkout. You get a valid GST invoice for every payment." } },
+  { q: { hi: "Plan khatam hone ke baad kya hoga?", en: "What happens when my plan ends?" }, a: { hi: "Plan ki avadhi (Single course 6 mahine, Career Path aur Pick Any 10 1 saal, All-Access 2 saal) poori hone pe course lock ho jayega, lekin aapki progress, notes aur certificate safe rahenge. Renew karte hi wahin se shuru kar sakte ho.", en: "When your plan ends (Single course 6 months, Career Path and Pick Any 10 one year, All-Access two years) the course locks, but your progress, notes and certificate stay safe. Renew and continue where you left off." } },
 ];
 
 const TRUST: { t: B; d: B; href: string; label: B }[] = [
   { t: { hi: "Registered company", en: "Registered company" }, d: { hi: `${COMPANY.legalName}, GSTIN ${COMPANY.gstin}, 2022 se GST registered.`, en: `${COMPANY.legalName}, GSTIN ${COMPANY.gstin}, GST registered since 2022.` }, href: "/contact", label: { hi: "Company details", en: "Company details" } },
-  { t: { hi: "Recruiters ne banaya", en: "Built by recruiters" }, d: { hi: "Techy Recruit IT aur non-IT hiring karti hai. Syllabus asli job descriptions se banta hai.", en: "Techy Recruit hires for IT and non-IT roles. The syllabus comes from real job descriptions." }, href: COMPANY.mainSite, label: { hi: "Techy Recruit dekho", en: "Visit Techy Recruit" } },
+  { t: { hi: "Wahi recruiters ne banaya jo resume shortlist karte hain", en: "Built by the recruiters who shortlist resumes" }, d: { hi: "Techy Recruit 2019 se IT aur non-IT hiring karti hai. Har syllabus recruiters ki screening checklists aur asli job descriptions se banaya gaya hai.", en: "Techy Recruit has hired for IT and non-IT roles since 2019. Every syllabus is built from recruiters' screening checklists and real job descriptions." }, href: COMPANY.mainSite, label: { hi: "Techy Recruit dekho", en: "Visit Techy Recruit" } },
   { t: { hi: "Certificate verify hota hai", en: "Verifiable certificates" }, d: { hi: "Har certificate pe QR code. Employer ek click mein check kar sakta hai.", en: "Every certificate has a QR code employers can check in one click." }, href: "/verify", label: { hi: "Verify page", en: "Verify page" } },
-  { t: { hi: "Saaf price, koi chhupa charge nahi", en: "Clear prices, no hidden charges" }, d: { hi: "GST ke saath poori rakam payment se pehle dikhti hai. Har payment ka GST invoice.", en: "You see the full amount with GST before paying, and get a GST invoice." }, href: "/pricing", label: { hi: "Pricing", en: "Pricing" } },
+  { t: { hi: "Saaf price, koi chhupa charge nahi", en: "Clear prices, no hidden charges" }, d: { hi: "Saare prices mein GST pehle se shamil hai: jo price dikhta hai, wahi final payment hai. Har payment ka GST invoice.", en: "All prices already include GST: the price you see is the final amount you pay. A valid GST invoice on every payment." }, href: "/pricing", label: { hi: "Pricing", en: "Pricing" } },
   { t: { hi: "Safe payment", en: "Secure payments" }, d: { hi: "Razorpay se UPI, card aur net banking. Card ya UPI details hum store nahi karte.", en: "UPI, cards and net banking through Razorpay. We never store card or UPI details." }, href: "/legal/privacy", label: { hi: "Privacy policy", en: "Privacy policy" } },
   { t: { hi: "Likhi hui policies", en: "Written policies" }, d: { hi: "Refund, delivery aur privacy ke saaf niyam, aur shikayat ke liye Grievance Officer.", en: "Clear refund, delivery and privacy rules, and a Grievance Officer for complaints." }, href: "/legal/refund", label: { hi: "Refund policy", en: "Refund policy" } },
 ];
 
 export default function Home() {
   const launch = PHASE1_NUMS.map(byNum);
-  const single = PLANS.find((p) => p.type === "single")!;
-  const path = PLANS.find((p) => p.type === "path")!;
-  const pick5 = PLANS.find((p) => p.type === "pick5")!;
-  const all = PLANS.find((p) => p.type === "all")!;
-  const perCourse = [
-    { name: "Single course", note: { hi: "1 course", en: "1 course" }, price: single.price["6m"], each: single.price["6m"] },
-    { name: "Career Path", note: { hi: "4 courses tak + bonus path certificate", en: "Up to 4 courses + bonus path certificate" }, price: path.price["6m"], each: Math.round(path.price["6m"] / 4), best: true },
-    { name: "Pick Any 5", note: { hi: "koi bhi 5 courses", en: "any 5 courses" }, price: pick5.price["6m"], each: Math.round(pick5.price["6m"] / 5) },
-    { name: "All-Access", note: { hi: "saare 50 courses", en: "all 50 courses" }, price: all.price["6m"], each: Math.round(all.price["6m"] / 50) },
-  ];
 
   return (
     <>
@@ -75,20 +67,24 @@ export default function Home() {
         {/* Hero */}
         <section className="relative mt-6 overflow-hidden rounded-3xl bg-coral px-6 py-12 sm:px-10">
           <div aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#F4897E]" />
-          <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white"><T hi="Jaldi launch ho raha hai" en="Launching soon" /></span>
+          <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white">Built by Techy Recruit&apos;s Hiring Team • Launching Soon</span>
           <h1 className="relative mt-4 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">
-            <T hi="50 career courses. Job-ready skills, apni language mein." en="50 career courses. Job-ready skills, in the language you think in." />
+            <T hi="Seekho woh skills jo recruiters actually hire karte hain." en="Learn the exact skills recruiters actually hire for." />
           </h1>
           <p className="relative mt-3 max-w-2xl text-lg leading-relaxed">
             <T
-              hi={`Recruiters ke banaye courses, Hinglish aur English mein. Roz 15 minute, har course ke saath project aur free certificate. Shuruaat ${inr(single.price["6m"])} + GST se.`}
-              en={`Courses built by recruiters, in Hinglish and English. 15 minutes a day, a project and a free certificate with every course. From ${inr(single.price["6m"])} + GST.`}
-            />
+              hi="Real hiring managers aur recruiters ke banaye 50 job-ready courses, Hinglish aur English mein. Roz 15 minute, portfolio project, QR-verified certificate, aur All-Access pe eligible students ko company referral."
+              en="50 job-ready courses built by real hiring managers and recruiters, in Hinglish and English. 15 minutes a day, a portfolio project, a QR-verified certificate, and company referrals for eligible All-Access students."
+            />{" "}
+            <T hi="Shuruaat" en="Starting at" /> <strong><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /></strong> <T hi="(GST shamil) se." en="(incl. GST)." />
           </p>
           <div className="relative mt-6 flex flex-wrap gap-3">
             <a href="#course-finder" className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Mera course dhundho" en="Find my course" /></a>
             <Link href="/courses" className="inline-flex min-h-12 items-center rounded-2xl bg-white px-6 font-bold text-navy"><T hi="Saare courses dekho" en="Browse all courses" /></Link>
           </div>
+          <p className="relative mt-5 text-sm font-semibold text-navy">
+            <T hi="Topgallant Techyrecruit (est. 2019) ka backing • Har syllabus recruiters ki screening checklists se banaya gaya" en="Backed by Topgallant Techyrecruit (est. 2019) • Every syllabus built from recruiter screening checklists" />
+          </p>
         </section>
 
         {/* How a course works */}
@@ -155,29 +151,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Value: per-course cost */}
-        <section aria-labelledby="value-title" className="mt-16">
-          <h2 id="value-title" className="font-display text-2xl font-bold sm:text-3xl"><T hi="Jitne zyada courses, utna sasta" en="More courses, lower cost per course" /></h2>
-          <p className="mt-1 text-ink-2"><T hi="6 + 1 mahine ke plan pe ek course ki asli keemat. Saare prices + GST." en="Real cost per course on the 6 + 1 month plan. All prices + GST." /></p>
-          <div className="card mt-5 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="text-xs text-ink-3">
-                <tr><th className="p-4">Plan</th><th className="p-4"><T hi="Kya milega" en="What you get" /></th><th className="p-4">Price</th><th className="p-4"><T hi="Ek course ka padta hai" en="Cost per course" /></th></tr>
-              </thead>
-              <tbody>
-                {perCourse.map((r) => (
-                  <tr key={r.name} className={`border-t border-slate-100 ${r.best ? "bg-coral-tint" : ""}`}>
-                    <td className="p-4 font-bold">{r.name}{r.best && <span className="ml-2 rounded-full bg-navy px-2 py-0.5 text-[11px] font-semibold text-white">Best value</span>}</td>
-                    <td className="p-4 text-ink-2"><T {...r.note} /></td>
-                    <td className="p-4 font-semibold">{inr(r.price)}</td>
-                    <td className="p-4 font-display text-lg font-bold">{inr(r.each)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-ink-3"><T hi="Career Path mein 3 ya 4 courses hote hain; upar 4 courses ke hisaab se." en="A Career Path has 3 or 4 courses; the table assumes 4." /> <Link href="/pricing" className="underline"><T hi="Poori pricing" en="Full pricing" /></Link></p>
-        </section>
+        <PricingTable id="pricing" />
 
         {/* Trust */}
         <section aria-labelledby="trust-title" className="mt-16 grid gap-8 rounded-3xl bg-white p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr]">

@@ -3,11 +3,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { T } from "@/components/T";
-import { gstBreakup, inr } from "@/lib/pricing";
+import { gstFromInclusive, inr } from "@/lib/pricing";
+import { useCurrency } from "@/components/Currency";
 import { INDIAN_STATES } from "@/lib/states";
 
 type Upgrade = { credit: number; price: number; fromLabel: string; validTill: string };
-type Option = { d: "6m" | "12m"; code: string; mrp: number; price: number; paid: number; bonus: number; upgrade: Upgrade | null };
+type Option = { code: string; name: string; months: number; mrp: number; price: number; priceUsd: number | null; upgrade: Upgrade | null };
 
 declare global {
   interface Window {
@@ -51,16 +52,19 @@ const ERR: Record<string, { hi: string; en: string }> = {
   failed: { hi: "Payment fail ho gaya. Paise kate hon toh bank 5-7 din mein wapas kar deta hai.", en: "Payment failed. If money was debited, your bank reverses it in 5-7 days." },
   upgrade_unavailable: { hi: "Upgrade credit ab nahi mil sakta (30 din nikal gaye ya pehle use ho chuka). Page refresh karo.", en: "Upgrade credit is no longer available (30 days passed or already used). Please refresh the page." },
   upgrade_no_coupon: { hi: "Upgrade credit ke saath coupon nahi lagta.", en: "Coupons cannot be combined with upgrade credit." },
+  usd_not_available: { hi: "USD payment abhi chalu nahi hai. INR mein pay karo.", en: "USD payments aren't available yet. Please pay in INR." },
   generic: { hi: "Kuch gadbad ho gayi. Dobara try karo.", en: "Something went wrong. Please try again." },
 };
 
+const validity = (m: number) => (m % 12 === 0 ? { hi: `${m / 12} saal`, en: m === 12 ? "1 year" : `${m / 12} years` } : { hi: `${m} mahine`, en: `${m} months` });
+
 export default function CheckoutForm({
-  options, initialDuration, initialState, courseSlug, pathSlug,
+  option: opt, initialState, courseSlug, pathSlug,
 }: {
-  options: Option[]; initialDuration: "6m" | "12m"; initialState: string; courseSlug: string | null; pathSlug: string | null;
+  option: Option; initialState: string; courseSlug: string | null; pathSlug: string | null;
 }) {
   const router = useRouter();
-  const [d, setD] = useState<"6m" | "12m">(options.some((o) => o.d === initialDuration) ? initialDuration : options[0].d);
+  const currency = useCurrency();
   const [state, setState] = useState(initialState);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -70,10 +74,10 @@ export default function CheckoutForm({
   const [couponErr, setCouponErr] = useState<string | null>(null);
   const [applying, setApplying] = useState(false);
 
-  const opt = options.find((o) => o.d === d)!;
   const up = opt.upgrade;
+  // Every price is FINAL and includes 18% GST; the breakup is shown for the invoice.
   const price = up ? up.price : coupon ? coupon.price : opt.price;
-  const gst = useMemo(() => (state ? gstBreakup(price, state) : null), [price, state]);
+  const gst = useMemo(() => gstFromInclusive(price, state || "Other"), [price, state]);
 
   async function applyCoupon(code = couponInput, planCode = opt.code) {
     setCouponErr(null);
@@ -104,7 +108,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -144,23 +148,24 @@ export default function CheckoutForm({
 
   return (
     <section className="card p-6">
-      <fieldset>
-        <legend className="font-display text-lg font-bold"><T hi="Plan ki avadhi chuno" en="Choose plan length" /></legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {options.map((o) => (
-            <label key={o.d} className={`cursor-pointer rounded-2xl border-2 p-4 ${d === o.d ? "border-coral-dark bg-coral-tint" : "border-slate-200"}`}>
-              <input type="radio" name="duration" value={o.d} checked={d === o.d} onChange={() => { setD(o.d); if (coupon) applyCoupon(coupon.code, o.code); }} className="sr-only" />
-              <span className="flex items-center justify-between font-bold">
-                <T hi={`${o.paid} mahine + ${o.bonus} FREE`} en={`${o.paid} months + ${o.bonus} FREE`} />
-                {o.d === "12m" && <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] text-white">Best value</span>}
-              </span>
-              <span className="mt-1 block text-sm text-ink-3"><s>{inr(o.upgrade ? o.price : o.mrp)}</s></span>
-              <span className="block font-display text-2xl font-bold">{inr(o.upgrade ? o.upgrade.price : o.price, o.upgrade && o.upgrade.price % 1 ? 2 : 0)} <span className="text-sm font-medium text-ink-2">+ GST</span></span>
-              {!o.upgrade && options.some((x) => x.upgrade) && <span className="mt-1 block text-xs text-ink-3"><T hi="Upgrade credit is avadhi pe nahi lagta" en="Upgrade credit does not apply to this duration" /></span>}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="rounded-2xl border-2 border-coral-dark bg-coral-tint p-4">
+        <p className="flex items-center justify-between font-bold">
+          <span>{opt.name}</span>
+          <span className="text-sm font-semibold text-ink-2"><T {...validity(opt.months)} /> <T hi="access" en="access" /></span>
+        </p>
+        <p className="mt-1 text-sm text-ink-3"><s>{inr(up ? opt.price : opt.mrp)}</s></p>
+        <p className="font-display text-3xl font-bold tabular-nums">{inr(price, price % 1 ? 2 : 0)} <span className="text-sm font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span></p>
+        {opt.priceUsd !== null && !up && <p className="usd-only text-xs text-ink-3">≈ ${opt.priceUsd} <T hi="(international price)" en="(international price)" /></p>}
+      </div>
+
+      {currency === "USD" && (
+        <p role="note" className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
+          <T
+            hi="USD checkout (international cards) jald aa raha hai. Abhi payment INR mein hoga: UPI, net banking aur Indian cards chalte hain."
+            en="USD checkout (international cards) is coming soon. For now payment is in INR: UPI, net banking and Indian cards work."
+          />
+        </p>
+      )}
 
       <label className="mt-5 block text-sm font-semibold">
         <T hi="Aapka state (GST ke liye)" en="Your state (for GST)" />
@@ -205,18 +210,17 @@ export default function CheckoutForm({
         {coupon && coupon.extraMonths > 0 && (
           <div className="flex justify-between"><dt><T hi="Extra free months" en="Extra free months" /></dt><dd className="text-[#166534]">+ {coupon.extraMonths}</dd></div>
         )}
-        <div className="flex justify-between"><dt><T hi="Price (GST se pehle)" en="Price (before GST)" /></dt><dd>{inr(price, 2)}</dd></div>
-        {gst && gst.cgst > 0 && (
-          <>
-            <div className="flex justify-between"><dt>CGST 9%</dt><dd>{inr(gst.cgst, 2)}</dd></div>
-            <div className="flex justify-between"><dt>SGST 9%</dt><dd>{inr(gst.sgst, 2)}</dd></div>
-          </>
-        )}
-        {gst && gst.igst > 0 && <div className="flex justify-between"><dt>IGST 18%</dt><dd>{inr(gst.igst, 2)}</dd></div>}
         <div className="flex justify-between border-t border-slate-200 pt-2 font-display text-lg font-bold">
-          <dt><T hi="Kul rakam" en="Total" /></dt>
-          <dd>{gst ? inr(gst.total, 2) : <span className="text-sm font-medium text-ink-3"><T hi="State chuno" en="Select state" /></span>}</dd>
+          <dt><T hi="Kul rakam (GST shamil)" en="Total (incl. GST)" /></dt>
+          <dd className="tabular-nums">{inr(gst.total, 2)}</dd>
         </div>
+        <div className="flex justify-between text-xs text-ink-3"><dt><T hi="Isme taxable value" en="Of which taxable value" /></dt><dd className="tabular-nums">{inr(gst.taxable, 2)}</dd></div>
+        {state && gst.cgst > 0 ? (
+          <div className="flex justify-between text-xs text-ink-3"><dt>CGST 9% + SGST 9%</dt><dd className="tabular-nums">{inr(gst.cgst, 2)} + {inr(gst.sgst, 2)}</dd></div>
+        ) : (
+          <div className="flex justify-between text-xs text-ink-3"><dt>{state ? "IGST 18%" : "GST 18%"}</dt><dd className="tabular-nums">{inr(gst.igst, 2)}</dd></div>
+        )}
+        <p className="text-xs text-ink-3"><T hi="Checkout pe koi extra tax nahi lagta." en="No extra tax is added at checkout." /></p>
       </dl>
 
       <label className="mt-5 flex items-start gap-3 text-sm">
@@ -232,7 +236,7 @@ export default function CheckoutForm({
       {err && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text"><T {...ERR[err]} /></p>}
 
       <button type="button" onClick={pay} disabled={busy} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark px-6 font-bold text-white disabled:opacity-60">
-        {busy ? <T hi="Payment khul raha hai..." en="Opening payment..." /> : gst ? <T hi={`${inr(gst.total, 2)} pay karo`} en={`Pay ${inr(gst.total, 2)}`} /> : <T hi="Pay karo" en="Pay now" />}
+        {busy ? <T hi="Payment khul raha hai..." en="Opening payment..." /> : <T hi={`${inr(gst.total, gst.total % 1 ? 2 : 0)} pay karo`} en={`Pay ${inr(gst.total, gst.total % 1 ? 2 : 0)}`} />}
       </button>
       <p className="mt-3 text-center text-xs text-ink-3"><T hi="Secure payment Razorpay se: UPI, card, net banking" en="Secure payment via Razorpay: UPI, cards, net banking" /></p>
     </section>

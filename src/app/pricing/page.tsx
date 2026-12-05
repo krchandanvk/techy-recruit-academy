@@ -1,84 +1,68 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { PLANS, inr, gstBreakup } from "@/lib/pricing";
+import { PricingTable } from "@/components/PricingTable";
+import { gstFromInclusive, inr, TIERS } from "@/lib/pricing";
 import { T } from "@/components/T";
-
-const COURSES_EN: Record<string, string> = {
-  single: "1 course, Hinglish + English",
-  pick3: "3 course credits, choose any courses",
-  path: "3-4 courses of one career path + bonus path certificate",
-  pick5: "5 course credits",
-  all: "All 50 courses + new courses",
-};
-
-const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
 export const metadata: Metadata = { title: "Pricing" };
 
+const PRICE_INR: Record<string, number> = { single: 699, career_path: 2396, pick_10: 4990, all_access: 19950 };
+
 export default function PricingPage() {
-  const ka = gstBreakup(999, "Karnataka");
-  const other = gstBreakup(999, "Maharashtra");
   return (
     <>
       <SiteHeader active="/pricing" />
       <main className="mx-auto max-w-6xl px-4">
-        <h1 className="mt-8 font-display text-3xl font-bold"><T hi="Seedhi, sasti pricing" en="Simple, low-cost pricing" /></h1>
-        <p className="mt-2 text-ink-2"><T hi="Har plan mein free certificate. Prices GST se pehle ke hain." en="Every plan includes a free certificate. Prices are before GST." /></p>
-        <div className="card mt-6 overflow-x-auto p-2">
-          <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="text-xs text-ink-3">
-              <tr>
-                <th className="p-3">Plan</th>
-                <th className="p-3"><T hi="Kya milega" en="What you get" /></th>
-                <th className="p-3">MRP</th>
-                <th className="p-3">6 months + 1 FREE</th>
-                <th className="p-3">12 months + 3 FREE</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PLANS.map((p) => (
-                <tr key={p.type} className={`border-t border-slate-100 ${p.highlight ? "bg-coral-tint" : ""}`}>
-                  <td className="p-3 font-bold">
-                    {p.name}
-                    {p.highlight && <span className="ml-2 rounded-full bg-navy px-2 py-0.5 text-[11px] text-white">{p.highlight}</span>}
-                  </td>
-                  <td className="p-3 text-ink-2"><T hi={p.courses} en={COURSES_EN[p.type]} /></td>
-                  <td className="p-3 text-ink-3"><s>{inr(p.mrp)}</s></td>
-                  <td className="p-3 font-semibold">{inr(p.price["6m"])} + GST</td>
-                  <td className="p-3 font-semibold">{inr(p.price["12m"])} + GST</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {PAYMENTS && (
-          <div className="card mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
-            <div>
-              <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>
-              <p className="mt-1 text-sm text-ink-2"><T hi="Single course: course page pe 'Abhi enroll karo'. Career Path: Career Paths page pe 'Yeh path lo'. Pick Any 3/5: payment ke baad apni pasand ke courses chuno." en="Single course: 'Enroll now' on the course page. Career Path: 'Get this path' on the Career Paths page. Pick Any 3/5: choose your courses after payment." /></p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <a href="/checkout?plan=pick3&d=12m" className="inline-flex min-h-12 items-center rounded-2xl border border-slate-200 bg-white px-5 font-bold text-navy">Pick Any 3</a>
-              <a href="/checkout?plan=pick5&d=12m" className="inline-flex min-h-12 items-center rounded-2xl border border-slate-200 bg-white px-5 font-bold text-navy">Pick Any 5</a>
-              <a href="/checkout?plan=all&d=12m" className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-6 font-bold text-white"><T hi="All-Access lo" en="Get All-Access" /></a>
-            </div>
-          </div>
-        )}
+        <h1 className="mt-8 font-display text-3xl font-bold"><T hi="Seedhi, saaf pricing" en="Simple, clear pricing" /></h1>
+        <p className="mt-2 max-w-2xl text-ink-2">
+          <T hi="Har plan mein free certificate. Jo price dikhta hai wahi final payment hai: 18% GST pehle se shamil hai, checkout pe kuch extra nahi." en="Every plan includes a free certificate. The price you see is what you pay: 18% GST is already included, nothing is added at checkout." />
+        </p>
+
+        <PricingTable heading={false} />
+
+        <section className="card mt-6 p-6">
+          <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
+            <li><T hi="Single course: course page pe 'Abhi enroll karo'." en="Single course: 'Enroll now' on the course page." /> <Link href="/courses" className="underline">Courses</Link></li>
+            <li><T hi="Career Path: Career Paths page pe apna path chuno." en="Career Path: choose your path on the Career Paths page." /> <Link href="/career-paths" className="underline">Career Paths</Link></li>
+            <li><T hi="Pick Any 10: payment ke baad dashboard mein 'Courses chuno' se apni pasand ke 10 courses ek-ek karke unlock karo." en="Pick Any 10: after payment, unlock any 10 courses one by one from 'Choose courses' in your dashboard." /></li>
+            <li><T hi="All-Access: payment hote hi saare 50 courses khul jaate hain." en="All-Access: all 50 courses unlock as soon as you pay." /></li>
+          </ul>
+        </section>
+
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <section className="card p-6">
-            <h2 className="font-display text-lg font-bold"><T hi="GST kaise lagta hai" en="How GST is charged" /></h2>
-            <p className="mt-2 text-sm text-ink-2"><T hi="Seller Karnataka mein registered hai. Example: ₹999 plan." en="The seller is registered in Karnataka. Example: ₹999 plan." /></p>
-            <ul className="mt-2 space-y-1 text-sm">
-              <li>Karnataka: CGST {inr(ka.cgst, 2)} + SGST {inr(ka.sgst, 2)} = <strong>{inr(ka.total, 2)}</strong></li>
-              <li><T hi="Doosre states" en="Other states" />: IGST {inr(other.igst, 2)} = <strong>{inr(other.total, 2)}</strong></li>
-            </ul>
+            <h2 className="font-display text-lg font-bold"><T hi="Price mein GST kitna hai" en="How much of the price is GST" /></h2>
+            <p className="mt-2 text-sm text-ink-2">
+              <T hi="Seller Karnataka mein registered hai (SAC 999293). Invoice pe price ko taxable value + GST mein toda jaata hai:" en="The seller is registered in Karnataka (SAC 999293). The invoice splits the price into taxable value + GST:" />
+            </p>
+            <table className="mt-3 w-full text-sm tabular-nums">
+              <thead className="text-xs text-ink-3"><tr><th className="py-1 text-left">Plan</th><th className="py-1 text-right"><T hi="Taxable" en="Taxable" /></th><th className="py-1 text-right">GST 18%</th><th className="py-1 text-right">Total</th></tr></thead>
+              <tbody>
+                {TIERS.map((t) => {
+                  const g = gstFromInclusive(PRICE_INR[t.id], "Maharashtra");
+                  return (
+                    <tr key={t.id} className="border-t border-slate-100">
+                      <td className="py-1.5"><T {...t.name} /></td>
+                      <td className="py-1.5 text-right">{inr(g.taxable, 2)}</td>
+                      <td className="py-1.5 text-right">{inr(g.igst, 2)}</td>
+                      <td className="py-1.5 text-right font-semibold">{inr(g.total)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p className="mt-2 text-xs text-ink-3"><T hi="Karnataka ke buyers ke liye GST CGST 9% + SGST 9% mein, baaki states mein IGST 18%. Total wahi rehta hai." en="For Karnataka buyers GST is split into CGST 9% + SGST 9%; other states pay IGST 18%. The total stays the same." /></p>
           </section>
           <section className="card p-6">
             <h2 className="font-display text-lg font-bold">Important</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
-              <li><T hi="No-refund policy: price market se bahut kam hai. Pehle free preview lessons dekh lo." en="No-refund policy: prices are far below market rates. Watch the free preview lessons first." /></li>
+              <li><T hi="No-refund policy: price market se bahut kam hai. Pehle free preview lessons dekh lo." en="No-refund policy: prices are far below market rates. Try the free preview lessons first." /></li>
               <li><T hi="Coupon / affiliate code se price upar ke final price se neeche nahi jaata." en="Coupon and affiliate codes never take the price below the final price shown above." /></li>
               <li><T hi="Plan expire hone pe course lock; renew karte hi progress wahin se." en="When a plan expires the course locks; renew to continue where you left off." /></li>
+              <li><T hi="Company referral sirf All-Access ke eligible students ke liye hai: course poora, certificate aur profile recruiter ki screening mein fit. Referral job ki guarantee nahi hai." en="Company referrals are for eligible All-Access students: course completed, certified, and a profile that fits a recruiter's screening. A referral is not a job guarantee." /></li>
+              <li><T hi="USD prices international cards ke liye hain. India se pay kar rahe ho toh INR chuno (UPI, net banking, Indian cards)." en="USD prices are for international cards. Paying from India? Choose INR for UPI, net banking and Indian cards." /></li>
             </ul>
           </section>
         </div>

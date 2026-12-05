@@ -13,8 +13,8 @@ import { CAREER_PATHS, byNum } from "@/data/courses";
  * - All-Access: the earlier order can be a single course, a path or Pick-N.
  * - The new plan must be at least as long as the earlier one (so a 12-month
  *   single never turns a 6-month All-Access into ~₹0).
- * - One earlier order per upgrade, used once. Credit = its taxable amount
- *   (before GST). Not combined with coupons.
+ * - One earlier order per upgrade, used once. Credit = what was paid for it
+ *   (GST-inclusive, like v2 prices). Not combined with coupons.
  */
 export const UPGRADE_DAYS = 30;
 const MIN_PAYABLE = 1; // Razorpay needs at least ₹1
@@ -22,7 +22,7 @@ const MIN_PAYABLE = 1; // Razorpay needs at least ₹1
 export type UpgradeQuote = {
   fromOrderId: string;
   credit: number;
-  price: number; // taxable after credit
+  price: number; // GST-inclusive price after credit
   fromLabel: string;
   validTill: Date;
 };
@@ -51,13 +51,13 @@ export async function quoteUpgrade(userId: string, target: Plan, targetCourseNum
       plan: { type: { in: types as never }, durationMonths: { lte: target.durationMonths } },
     },
     include: { plan: true },
-    orderBy: { taxable: "desc" },
+    orderBy: { total: "desc" },
   });
 
   const eligible = candidates.find((o) => target.type !== "PATH" || (o.courseNums.length > 0 && o.courseNums.every((n) => targetCourseNums.includes(n))));
   if (!eligible || !eligible.fulfilledAt) return null;
 
-  const credit = Math.min(eligible.taxable, target.price - MIN_PAYABLE);
+  const credit = Math.min(eligible.total, target.price - MIN_PAYABLE);
   if (credit <= 0) return null;
   return {
     fromOrderId: eligible.id,
@@ -79,7 +79,7 @@ export async function pathUpgradeOffers(userId: string): Promise<UpgradeOffer[]>
     orderBy: { fulfilledAt: "desc" },
   });
   if (singles.length === 0) return [];
-  const pathPlan = await prisma.plan.findUnique({ where: { code: "path-12m" } });
+  const pathPlan = await prisma.plan.findUnique({ where: { code: "career_path" } });
   if (!pathPlan?.isActive) return [];
 
   const owned = new Set(

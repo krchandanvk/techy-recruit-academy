@@ -54,7 +54,7 @@ export default async function CourseHome({ params }: { params: Promise<{ slug: s
           <div className="mt-5 rounded-2xl bg-coral-tint p-4">
             <p className="font-semibold text-coral-text"><T hi="Is course ka access khatam ho gaya hai." en="Your access to this course has ended." /></p>
             <p className="mt-1 text-sm text-ink-2"><T hi="Aapka progress aur notes safe hain. Renew karte hi wahin se continue kar paoge." en="Your progress and notes are safe. Renew to pick up where you left off." /></p>
-            <Link href={`/checkout?plan=single&course=${course.slug}&d=12m`} className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white no-underline"><T hi="Renew karo" en="Renew" /></Link>
+            <Link href={`/checkout?plan=single&course=${course.slug}`} className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white no-underline"><T hi="Renew karo" en="Renew" /></Link>
           </div>
         )}
         {access === "preview" && (

@@ -218,13 +218,17 @@ model Plan {
   type           PlanType
   credits        Int?
   mrp            Int
-  price          Int      // before GST, also the floor price
+  price          Int      // INR; GST-inclusive when gstInclusive (pricing v2), else before GST
+
   floorPrice     Int
   gstRate        Float    @default(0.18)
   durationMonths Int      // 6 or 12
   bonusMonths    Int      // 1 or 3
   isActive       Boolean  @default(true)
   courseNums     Int[]    // fixed courses for SINGLE / PATH
+  priceUsd       Float?   // display price in USD (GST-inclusive)
+  mrpUsd         Float?
+  gstInclusive   Boolean  @default(false) // v2 plans: listed price already includes 18% GST
   orders         Order[]
 }
 
@@ -268,6 +272,7 @@ model Order {
   igst            Float       @default(0)
   total           Float
   buyerState      String
+  currency        String      @default("INR")
   razorpayOrderId String?     @unique
   status          OrderStatus @default(PENDING)
   noRefundAccepted Boolean    @default(false)

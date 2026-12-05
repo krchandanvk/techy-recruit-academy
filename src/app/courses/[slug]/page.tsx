@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
-import { DURATIONS, SINGLE_MRP, PLANS, inr, totalMonths, type Duration } from "@/lib/pricing";
+import { SINGLE, tier } from "@/lib/pricing";
+import { Money } from "@/components/Money";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
@@ -24,7 +25,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!course) notFound();
   const cat = getCategory(course.category);
   const paths = CAREER_PATHS.filter((p) => p.courseNums.includes(course.num));
-  const single = PLANS[0];
+  const pathTier = tier("career_path");
 
   return (
     <>
@@ -79,19 +80,17 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <aside aria-label="Plans" className="flex-[1_1_300px] lg:sticky lg:top-4">
             <div className="card p-6">
               <h2 className="font-display text-xl font-bold"><T hi="Is course ke plans" en="Plans for this course" /></h2>
-              {(["6m", "12m"] as Duration[]).map((d) => (
-                <div key={d} className={`mt-3 rounded-2xl p-4 ${d === "12m" ? "border-2 border-coral-dark bg-coral-tint" : "border border-slate-200"}`}>
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold"><T hi={DURATIONS[d].label} en={d === "6m" ? "6 months + 1 month FREE" : "12 months + 3 months FREE"} /></span>
-                    {d === "12m" && <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] font-bold text-white">Best value</span>}
-                  </div>
-                  <div className="mt-1 text-sm text-ink-3"><s>{inr(SINGLE_MRP[d])}</s></div>
-                  <div className="font-display text-2xl font-bold">{inr(single.price[d])} <span className="text-sm font-medium text-ink-2">+ GST</span></div>
-                  <div className="text-xs text-ink-2"><T hi={`Total ${totalMonths(d)} mahine access`} en={`${totalMonths(d)} months of access in total`} /></div>
+              <div className="mt-3 rounded-2xl border-2 border-coral-dark bg-coral-tint p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold"><T hi="Single course · 6 mahine access" en="Single course · 6 months of access" /></span>
+                  <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">{SINGLE.discountLabel}</span>
                 </div>
-              ))}
+                <div className="mt-1 text-sm text-ink-3"><s><Money inr={SINGLE.inr.original} usd={SINGLE.usd.original} /></s></div>
+                <div className="font-display text-2xl font-bold"><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /> <span className="text-sm font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span></div>
+                <div className="text-xs text-ink-2"><T hi="Certificate free · checkout pe koi extra tax nahi" en="Free certificate · no extra tax at checkout" /></div>
+              </div>
               {PAYMENTS ? (
-                <Link href={`/checkout?plan=single&course=${course.slug}&d=12m`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark font-bold text-white">
+                <Link href={`/checkout?plan=single&course=${course.slug}`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark font-bold text-white">
                   <T hi="Abhi enroll karo" en="Enroll now" />
                 </Link>
               ) : (
@@ -106,7 +105,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <h2 className="font-display text-lg font-bold"><T hi="Career Path mein sasta" en="Cheaper in a Career Path" /></h2>
                 {paths.map((p) => (
                   <Link key={p.slug} href={`/career-paths#${p.slug}`} className="mt-2 block rounded-xl bg-page p-3 text-sm">
-                    <span className="font-semibold">{p.name}</span> · {p.courseNums.length} courses · ₹1,999 + GST (12M)
+                    <span className="font-semibold">{p.name}</span> · {p.courseNums.length} courses · <Money inr={pathTier.inr.final} usd={pathTier.usd.final} /> <T hi="(1 saal, GST shamil)" en="(1 year, incl. GST)" />
                   </Link>
                 ))}
               </div>
