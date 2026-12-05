@@ -186,6 +186,7 @@ html[data-cur="usd"] .inr-only { display: none; }
 .cert-skills { margin-top: .9cqw; font-size: 1.1cqw; color: #64748b; max-width: 80%; }
 .cert-foot { margin-top: auto; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; text-align: left; }
 .cert-signature { font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive; font-size: 2.6cqw; line-height: 1; color: #1E2148; }
+.cert-signature-img { display: block; width: 18cqw; height: auto; margin-bottom: 0.3cqw; }
 .cert-sign-line { margin-top: .5cqw; border-top: 1px solid #94a3b8; padding-top: .4cqw; font-size: 1.15cqw; font-weight: 600; }
 .cert-sign-org { font-size: .95cqw; color: #64748b; }
 .cert-verify { display: flex; align-items: center; gap: 1.2cqw; }

@@ -107,7 +107,8 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
 
           <footer className="cert-foot">
             <div className="cert-sign">
-              <p className="cert-signature">{COMPANY.director}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/signature-director.png" alt={`Signature of ${COMPANY.director}`} className="cert-signature-img" />
               <p className="cert-sign-line">{COMPANY.director}, Director</p>
               <p className="cert-sign-org">{COMPANY.legalName}</p>
             </div>

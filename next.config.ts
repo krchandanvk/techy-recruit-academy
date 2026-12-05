@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/admin/courses/[num]": ["./content/courses/**/*"],
-    "/certificate/[id]/pdf": ["./assets/fonts/**/*"],
+    "/certificate/[id]/pdf": ["./assets/fonts/**/*", "./assets/signature-director.png"],
   },
 };
 

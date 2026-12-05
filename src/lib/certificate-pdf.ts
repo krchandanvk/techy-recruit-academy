@@ -185,7 +185,15 @@ export async function renderCertificatePdf(d: CertificatePdfData): Promise<Uint8
 
   // ---- footer: signature, date, QR ----
   const footY = 92;
-  page.drawText(d.org.director, { x: 70, y: footY + 14, size: 24, font: script, color: t.ink });
+  // director's signature (assets/signature-director.png); falls back to a script-font name
+  const sigPath = path.join(process.cwd(), "assets", "signature-director.png");
+  if (fs.existsSync(sigPath)) {
+    const sig = await pdf.embedPng(fs.readFileSync(sigPath));
+    const sw = 150, sh = (sig.height / sig.width) * sw;
+    page.drawImage(sig, { x: 72, y: footY + 9, width: sw, height: sh });
+  } else {
+    page.drawText(d.org.director, { x: 70, y: footY + 14, size: 24, font: script, color: t.ink });
+  }
   page.drawLine({ start: { x: 70, y: footY + 6 }, end: { x: 260, y: footY + 6 }, thickness: 0.6, color: t.muted });
   page.drawText(`${d.org.director}, Director`, { x: 70, y: footY - 6, size: 8.5, font: bodySemi, color: t.ink });
   page.drawText(d.org.legalName, { x: 70, y: footY - 18, size: 7, font: body, color: t.muted });
