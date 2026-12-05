@@ -30,7 +30,10 @@ export type UpgradeQuote = {
 const SOURCES: Record<string, string[]> = { PATH: ["SINGLE"], ALL_ACCESS: ["SINGLE", "PATH", "PICK_N"] };
 
 function orderLabel(o: { courseNums: number[]; pathSlug: string | null; plan: Plan }) {
-  if (o.plan.type === "SINGLE") return (o.courseNums[0] ? byNum(o.courseNums[0])?.title : undefined) ?? "Single course";
+  if (o.plan.type === "SINGLE") {
+    if (o.courseNums.length > 1) return `${o.courseNums.length} courses`;
+    return (o.courseNums[0] ? byNum(o.courseNums[0])?.title : undefined) ?? "Single course";
+  }
   if (o.plan.type === "PATH") return CAREER_PATHS.find((p) => p.slug === o.pathSlug)?.name ?? "Career path";
   if (o.plan.type === "PICK_N") return `Pick Any ${o.plan.credits ?? ""}`.trim();
   return o.plan.name;

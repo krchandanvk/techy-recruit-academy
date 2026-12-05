@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser, isStaff } from "@/lib/auth";
-import { resolvePurchase } from "@/lib/orders";
+import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
 import { COMPANY } from "@/lib/company";
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
+    planCode?: string; courseSlug?: string; courseSlugs?: string[]; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
   };
   // USD (international cards) stays off until GST treatment is confirmed and
   // Razorpay international payments are enabled.
@@ -26,12 +26,14 @@ export async function POST(req: NextRequest) {
   const state = String(body.state ?? "");
   if (!INDIAN_STATES.includes(state)) return NextResponse.json({ error: "state_required" }, { status: 400 });
 
-  const purchase = await resolvePurchase({ planCode: String(body.planCode ?? ""), courseSlug: body.courseSlug, pathSlug: body.pathSlug });
+  const purchase = await resolvePurchase({ planCode: String(body.planCode ?? ""), courseSlug: body.courseSlug, courseSlugs: parseCourseSlugs(body.courseSlugs), pathSlug: body.pathSlug });
   if (!purchase) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
 
   // Price always comes from the database, never from the browser. v2 prices
   // are FINAL and already include 18% GST; nothing is added on top.
-  let price = purchase.plan.price;
+  // Several single courses in one order: every amount is per course x qty.
+  const qty = purchase.qty;
+  let price = purchase.plan.price * qty;
   let couponCode: string | null = null;
   let extraMonths = 0;
   let typedReferral: string | null = null;
@@ -40,17 +42,18 @@ export async function POST(req: NextRequest) {
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
     if ("referral" in q) typedReferral = q.referral;
     else {
-      price = q.price;
+      price = q.price * qty;
       couponCode = q.code;
       extraMonths = q.extraMonths;
     }
   }
-  price = Math.max(purchase.plan.floorPrice, price);
+  price = Math.max(purchase.plan.floorPrice * qty, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
   let upgradeFromId: string | null = null;
   if (body.upgrade) {
+    if (qty > 1) return NextResponse.json({ error: "upgrade_unavailable" }, { status: 400 });
     if (couponCode) return NextResponse.json({ error: "upgrade_no_coupon" }, { status: 400 });
     const up = await quoteUpgrade(user.id, purchase.plan, purchase.courseNums);
     if (!up) return NextResponse.json({ error: "upgrade_unavailable" }, { status: 400 });
@@ -67,8 +70,8 @@ export async function POST(req: NextRequest) {
     data: {
       userId: user.id,
       planId: purchase.plan.id,
-      mrp: purchase.plan.mrp,
-      discount: Math.max(0, Math.round(purchase.plan.mrp - gst.total)),
+      mrp: purchase.plan.mrp * qty,
+      discount: Math.max(0, Math.round(purchase.plan.mrp * qty - gst.total)),
       taxable: gst.taxable,
       cgst: gst.cgst,
       sgst: gst.sgst,

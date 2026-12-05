@@ -21,7 +21,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
 
   const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
   const item =
-    order.plan.type === "SINGLE" ? `Online course: ${byNum(order.courseNums[0])?.title ?? ""}`
+    order.plan.type === "SINGLE" ? (order.courseNums.length > 1 ? `Online courses (${order.courseNums.length}): ${order.courseNums.map((n) => byNum(n)?.title ?? "").join(", ")}` : `Online course: ${byNum(order.courseNums[0])?.title ?? ""}`)
       : order.plan.type === "PATH" ? `Online career path: ${CAREER_PATHS.find((p) => p.slug === order.pathSlug)?.name ?? ""} (${order.courseNums.length} courses)`
       : order.plan.type === "PICK_N" ? `Online courses: Pick Any ${order.plan.credits} (course credits)`
       : "Online courses: All-Access (all courses)";

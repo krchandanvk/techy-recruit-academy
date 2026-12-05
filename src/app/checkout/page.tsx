@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser, isStaff } from "@/lib/auth";
-import { resolvePurchase } from "@/lib/orders";
+import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
 import { paymentsEnabled } from "@/lib/razorpay";
 import { quoteUpgrade } from "@/lib/upgrade";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
@@ -22,14 +22,15 @@ const PLAN_CODE: Record<string, string> = {
 export default async function CheckoutPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string; course?: string; path?: string; d?: string }>;
+  searchParams: Promise<{ plan?: string; course?: string; courses?: string; path?: string; d?: string }>;
 }) {
   const sp = await searchParams;
   const code = PLAN_CODE[sp.plan ?? ""];
   if (!code) notFound();
   // Plans that need a choice first send the buyer to pick it.
   if (code === "career_path" && !sp.path) redirect("/career-paths");
-  if (code === "single" && !sp.course) redirect("/courses");
+  const courseSlugs = parseCourseSlugs(sp.courses);
+  if (code === "single" && !sp.course && !courseSlugs.length) redirect("/courses");
   const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();
   const user = await requireUser(`/checkout?${qs}`);
 
@@ -51,13 +52,13 @@ export default async function CheckoutPage({
     );
   }
 
-  const r = await resolvePurchase({ planCode: code, courseSlug: sp.course, pathSlug: sp.path });
+  const r = await resolvePurchase({ planCode: code, courseSlug: sp.course, courseSlugs, pathSlug: sp.path });
   if (!r) notFound();
-  const up = await quoteUpgrade(user.id, r.plan, r.courseNums);
+  const up = r.qty === 1 ? await quoteUpgrade(user.id, r.plan, r.courseNums) : null;
   const first = { label: r.label, courseNums: r.courseNums };
   const option = {
-    code: r.plan.code, name: r.plan.name, months: r.plan.durationMonths + r.plan.bonusMonths, mrp: r.plan.mrp, price: r.plan.floorPrice,
-    priceUsd: r.plan.priceUsd ?? null,
+    code: r.plan.code, name: r.plan.name, months: r.plan.durationMonths + r.plan.bonusMonths, mrp: r.plan.mrp * r.qty, price: r.plan.floorPrice * r.qty,
+    priceUsd: r.plan.priceUsd != null ? Math.round(r.plan.priceUsd * r.qty * 100) / 100 : null, qty: r.qty,
     upgrade: up ? { credit: up.credit, price: up.price, fromLabel: up.fromLabel, validTill: up.validTill.toISOString() } : null,
   };
 
@@ -113,6 +114,7 @@ export default async function CheckoutPage({
             option={option}
             initialState={user.state ?? ""}
             courseSlug={sp.course ?? null}
+            courseSlugs={courseSlugs}
             pathSlug={sp.path ?? null}
           />
         </div>

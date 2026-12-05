@@ -58,13 +58,20 @@ const STAGE_TIP: Record<string, { hi: string; en: string }> = {
   home: { hi: "Path ke saath Freelancing on Upwork & Fiverr course bhi dekho, taaki pehla client jaldi mile.", en: "Also look at the Freelancing on Upwork & Fiverr course to land your first client sooner." },
 };
 
-const single = tier("single");
 const path = tier("career_path");
 const pick10 = tier("pick_10");
 const all = tier("all_access");
 const SINGLE_INR = 699, SINGLE_USD = 8.99, PATH_INR = 2396, PATH_USD = 29.99;
 const fmtInr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const fmtUsd = (n: number) => "$" + n.toFixed(2);
+
+// Course lengths in weeks assume 15 minutes a day; more time a day finishes sooner.
+const PACE: Record<string, number> = { "15": 1, "30": 2, "60": 4 };
+const TIME_LABEL: Record<string, { hi: string; en: string }> = {
+  "15": { hi: "15 minute", en: "15 minutes" },
+  "30": { hi: "30 minute", en: "30 minutes" },
+  "60": { hi: "1 ghanta", en: "1 hour" },
+};
 
 function Chips({ name, options, value, onChange }: { name: string; options: Opt[]; value: string; onChange: (v: string) => void }) {
   return (
@@ -148,12 +155,35 @@ export function CourseFinder() {
       .slice(0, 3);
     const mixed = new Set(picks.map((p) => p.paths[0])).size > 1;
     const courses = main.courseNums.map(byNum);
-    const weeks = courses.reduce((n, c) => n + c.weeks, 0);
-    const sepInr = courses.length * SINGLE_INR;
-    const sepUsd = courses.length * SINGLE_USD;
     const skillOnly = goal === "skill";
-    return { main, alts, mixed, courses, weeks, sepInr, sepUsd, skillOnly };
+    return { main, alts, mixed, courses, skillOnly };
   }, [interests, goal, time]);
+
+  // Which of the suggested courses go to checkout. Reset whenever the suggestion changes.
+  const suggestionKey = result ? `${result.main.slug}:${result.skillOnly}` : "";
+  const [picked, setPicked] = useState<{ key: string; nums: number[] }>({ key: "", nums: [] });
+  const chosen = result
+    ? picked.key === suggestionKey
+      ? picked.nums
+      : result.skillOnly
+        ? [result.courses[0].num]
+        : result.courses.map((c) => c.num)
+    : [];
+  const toggle = (num: number) => {
+    const next = chosen.includes(num) ? chosen.filter((n) => n !== num) : [...chosen, num];
+    setPicked({ key: suggestionKey, nums: result ? result.courses.map((c) => c.num).filter((n) => next.includes(n)) : next });
+  };
+
+  const factor = PACE[time] ?? 1;
+  const paced = (w: number) => Math.max(1, Math.ceil(w / factor));
+  const chosenCourses = result ? result.courses.filter((c) => chosen.includes(c.num)) : [];
+  const totalWeeks = chosenCourses.reduce((n, c) => n + paced(c.weeks), 0);
+  const n = chosenCourses.length;
+  const fullPath = !!result && n === result.courses.length;
+  const singlesInr = n * SINGLE_INR;
+  const singlesUsd = n * SINGLE_USD;
+  const singlesHref = `/checkout?plan=single&courses=${chosenCourses.map((c) => c.slug).join(",")}`;
+  const pathHref = result ? `/checkout?plan=career_path&path=${result.main.slug}` : "#";
 
   return (
     <section id="course-finder" aria-labelledby="finder-title" className="mt-16 scroll-mt-6 overflow-hidden rounded-3xl bg-navy text-white">
@@ -195,50 +225,89 @@ export function CourseFinder() {
           ) : (
             <div>
               <p className="text-sm text-[#C9CCE6]"><T hi="Aapke liye sabse sahi" en="Best for you" /></p>
-              {result.skillOnly ? (
-                <>
-                  <h3 className="mt-1 font-display text-2xl font-bold">{result.courses[0].title}</h3>
-                  <p className="mt-1 text-sm text-[#C9CCE6]">{result.courses[0].level} · {result.courses[0].weeks} <T hi="hafte" en="weeks" /> · {result.courses[0].outcome}</p>
-                  <div className="mt-5 rounded-2xl bg-white p-5 text-navy">
-                    <p className="text-sm text-ink-2"><T hi="Single course, 6 mahine access" en="Single course, 6 months of access" /></p>
-                    <p className="mt-1 font-display text-3xl font-bold">
-                      <Money inr={single.inr.final} usd={single.usd.final} /> <span className="text-base font-medium text-ink-2"><T hi="GST shamil" en="incl. GST" /></span>
-                    </p>
-                    <p className="mt-1 text-sm text-ink-3"><s><Money inr={single.inr.original} usd={single.usd.original} /></s> MRP · {single.discountLabel} · <T hi="free certificate" en="free certificate" /></p>
-                  </div>
-                  <p className="mt-4 text-sm text-[#C9CCE6]">
-                    <T
-                      hi={<>Baad mein poora <strong className="text-white">{result.main.name}</strong> path lena ho toh 30 din ke andar upgrade karo, jo pay kiya woh adjust ho jayega.</>}
-                      en={<>Want the full <strong className="text-white">{result.main.name}</strong> path later? Upgrade within 30 days and what you paid is adjusted.</>}
-                    />
-                  </p>
-                </>
+              <h3 className="mt-1 font-display text-2xl font-bold">{result.main.name} career path</h3>
+              <p className="mt-1 text-sm text-[#C9CCE6]">Roles: {result.main.roles}</p>
+
+              <p className="mt-4 text-sm font-semibold text-white"><T hi="Courses chuno (jo lena hai unpe tick rakho):" en="Choose courses (keep a tick on the ones you want):" /></p>
+              <ul className="mt-2 space-y-2">
+                {result.courses.map((c, i) => {
+                  const on = chosen.includes(c.num);
+                  return (
+                    <li key={c.num}>
+                      <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${on ? "border-coral bg-navy" : "border-navy-3 hover:border-coral"}`}>
+                        <input type="checkbox" checked={on} onChange={() => toggle(c.num)} className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
+                        <span className="flex-1">
+                          <span className="font-semibold text-white">{i + 1}. {c.title}</span>
+                          <span className="block text-[#C9CCE6]">
+                            {paced(c.weeks)} <T hi="hafte" en="weeks" /> <T hi={`(roz ${TIME_LABEL[time]?.hi})`} en={`(${TIME_LABEL[time]?.en} a day)`} /> · {c.level}
+                          </span>
+                        </span>
+                        <Link href={`/courses/${c.slug}`} className="shrink-0 text-xs font-semibold text-[#C9CCE6] underline-offset-2 hover:text-white hover:underline" onClick={(e) => e.stopPropagation()}>
+                          <T hi="Details" en="Details" />
+                        </Link>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+              {n > 0 && (
+                <p className="mt-2 text-sm text-[#C9CCE6]">
+                  <T
+                    hi={<>Roz <strong className="text-white">{TIME_LABEL[time]?.hi}</strong> dene pe {n} course lagbhag <strong className="text-white">{totalWeeks} hafte</strong> mein poore honge.</>}
+                    en={<>At <strong className="text-white">{TIME_LABEL[time]?.en}</strong> a day, {n} course{n > 1 ? "s" : ""} take about <strong className="text-white">{totalWeeks} weeks</strong>.</>}
+                  />
+                </p>
+              )}
+
+              {n === 0 ? (
+                <p className="mt-5 rounded-xl border border-navy-3 p-4 text-sm text-[#E2E4F3]"><T hi="Kam se kam ek course pe tick lagao." en="Tick at least one course." /></p>
               ) : (
-                <>
-                  <h3 className="mt-1 font-display text-2xl font-bold">{result.main.name} career path</h3>
-                  <p className="mt-1 text-sm text-[#C9CCE6]">Roles: {result.main.roles}</p>
-                  <ol className="mt-4 space-y-2">
-                    {result.courses.map((c, i) => (
-                      <li key={c.num} className="flex gap-3 text-sm">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral text-xs font-bold text-navy">{i + 1}</span>
-                        <span><Link href={`/courses/${c.slug}`} className="font-semibold text-white underline-offset-2 hover:underline">{c.title}</Link> <span className="text-[#C9CCE6]">· {c.weeks} <T hi="hafte" en="weeks" /></span></span>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="mt-5 rounded-2xl bg-white p-5 text-navy">
-                    <p className="text-sm text-ink-2"><T hi={`Career Path, 1 saal access, ${result.courses.length} courses + expert career guidance`} en={`Career Path, 1 year of access, ${result.courses.length} courses + expert career guidance`} /></p>
-                    <p className="mt-1 font-display text-3xl font-bold">
-                      <Money inr={path.inr.final} usd={path.usd.final} /> <span className="text-base font-medium text-ink-2"><T hi="GST shamil" en="incl. GST" /></span>
+                <div className="mt-5 space-y-3">
+                  {fullPath && (
+                    <div className="rounded-2xl bg-white p-5 text-navy">
+                      <p className="text-sm text-ink-2"><T hi={`Poora Career Path: ${n} courses, 1 saal access + expert career guidance`} en={`Full Career Path: ${n} courses, 1 year of access + expert career guidance`} /></p>
+                      <p className="mt-1 font-display text-3xl font-bold">
+                        <Money inr={path.inr.final} usd={path.usd.final} /> <span className="text-base font-medium text-ink-2"><T hi="GST shamil" en="incl. GST" /></span>
+                      </p>
+                      {singlesInr > PATH_INR && (
+                        <p className="mt-1 text-sm text-ink-2">
+                          <T hi="Alag-alag lene pe" en="Bought separately:" /> <Money inr={fmtInr(singlesInr)} usd={fmtUsd(singlesUsd)} />.{" "}
+                          <T hi="Bundle mein" en="You save" /> <strong className="text-[#166534]"><Money inr={fmtInr(singlesInr - PATH_INR)} usd={fmtUsd(singlesUsd - PATH_USD)} /></strong> <T hi="bachat." en="with the bundle." />
+                        </p>
+                      )}
+                      <Link href={pathHref} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark px-5 font-bold text-white">
+                        <T hi="Yeh path lo" en="Get this path" />
+                      </Link>
+                    </div>
+                  )}
+                  <div className={`rounded-2xl p-5 ${fullPath ? "border border-navy-3 text-white" : "bg-white text-navy"}`}>
+                    <p className={`text-sm ${fullPath ? "text-[#C9CCE6]" : "text-ink-2"}`}>
+                      <T hi={`${n === 1 ? "Single course" : `${n} courses alag-alag`}, har course 6 mahine access`} en={`${n === 1 ? "Single course" : `${n} single courses`}, 6 months of access each`} />
                     </p>
-                    {result.sepInr > PATH_INR && (
+                    <p className="mt-1 font-display text-2xl font-bold">
+                      <Money inr={fmtInr(singlesInr)} usd={fmtUsd(singlesUsd)} />{" "}
+                      <span className={`text-sm font-medium ${fullPath ? "text-[#C9CCE6]" : "text-ink-2"}`}>
+                        {n > 1 && <>({fmtInr(SINGLE_INR)} × {n}) · </>}<T hi="GST shamil" en="incl. GST" />
+                      </span>
+                    </p>
+                    {!fullPath && result.courses.length - n > 0 && singlesInr + SINGLE_INR >= PATH_INR && (
                       <p className="mt-1 text-sm text-ink-2">
-                        <T hi="Alag-alag lene pe" en="Bought separately:" /> <Money inr={fmtInr(result.sepInr)} usd={fmtUsd(result.sepUsd)} />.{" "}
-                        <T hi="Bundle mein" en="You save" /> <strong className="text-[#166534]"><Money inr={fmtInr(result.sepInr - PATH_INR)} usd={fmtUsd(result.sepUsd - PATH_USD)} /></strong> <T hi="bachat." en="with the bundle." />
+                        <T
+                          hi={<>Sirf <strong>{fmtInr(PATH_INR - singlesInr)}</strong> aur mein poora path: saare {result.courses.length} courses, 1 saal access aur career guidance.</>}
+                          en={<>Just <strong>{fmtInr(PATH_INR - singlesInr)}</strong> more gets the full path: all {result.courses.length} courses, 1 year of access and career guidance.</>}
+                        />
                       </p>
                     )}
+                    <Link
+                      href={singlesHref}
+                      className={`mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl px-5 font-bold ${fullPath ? "border border-navy-3 text-white hover:border-coral" : "bg-coral-dark text-white"}`}
+                    >
+                      <T hi={n === 1 ? "Yeh course lo" : `Yeh ${n} courses lo`} en={n === 1 ? "Get this course" : `Get these ${n} courses`} />
+                    </Link>
                   </div>
-                </>
+                </div>
               )}
+
               {result.alts.length > 0 && (
                 <p className="mt-4 text-sm text-[#C9CCE6]">
                   <T hi="Yeh bhi dekho:" en="Also consider:" />{" "}
@@ -266,14 +335,9 @@ export function CourseFinder() {
               <p className="mt-3 text-xs text-[#C9CCE6]">
                 <T hi="Zyada courses chahiye? Pick Any 10:" en="Want more courses? Pick Any 10:" /> <Money inr={pick10.inr.final} usd={pick10.usd.final} /> (1 <T hi="saal" en="year" />) · <T hi={`Saare ${COURSES.length} courses, All-Access:`} en={`All ${COURSES.length} courses, All-Access:`} /> <Money inr={all.inr.final} usd={all.usd.final} /> (2 <T hi="saal" en="years" />). <T hi="Saare prices GST shamil." en="All prices incl. GST." />
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={`/career-paths#${result.main.slug}`} className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-5 font-bold text-white">
-                  <T hi="Path ki details dekho" en="See path details" />
-                </Link>
-                <Link href="/login" className="inline-flex min-h-12 items-center rounded-2xl border border-navy-3 px-5 font-semibold text-white hover:border-coral">
-                  <T hi="Free account banao" en="Create free account" />
-                </Link>
-              </div>
+              <p className="mt-3 text-sm">
+                <Link href={`/career-paths#${result.main.slug}`} className="font-semibold text-white underline-offset-2 hover:underline"><T hi="Path ki poori details dekho" en="See full path details" /></Link>
+              </p>
             </div>
           )}
         </div>

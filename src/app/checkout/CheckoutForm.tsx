@@ -8,7 +8,7 @@ import { useCurrency } from "@/components/Currency";
 import { INDIAN_STATES } from "@/lib/states";
 
 type Upgrade = { credit: number; price: number; fromLabel: string; validTill: string };
-type Option = { code: string; name: string; months: number; mrp: number; price: number; priceUsd: number | null; upgrade: Upgrade | null };
+type Option = { code: string; name: string; months: number; mrp: number; price: number; priceUsd: number | null; qty?: number; upgrade: Upgrade | null };
 
 declare global {
   interface Window {
@@ -59,9 +59,9 @@ const ERR: Record<string, { hi: string; en: string }> = {
 const validity = (m: number) => (m % 12 === 0 ? { hi: `${m / 12} saal`, en: m === 12 ? "1 year" : `${m / 12} years` } : { hi: `${m} mahine`, en: `${m} months` });
 
 export default function CheckoutForm({
-  option: opt, initialState, courseSlug, pathSlug,
+  option: opt, initialState, courseSlug, courseSlugs = [], pathSlug,
 }: {
-  option: Option; initialState: string; courseSlug: string | null; pathSlug: string | null;
+  option: Option; initialState: string; courseSlug: string | null; courseSlugs?: string[]; pathSlug: string | null;
 }) {
   const router = useRouter();
   const currency = useCurrency();
@@ -87,7 +87,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode, coupon: code }),
+        body: JSON.stringify({ planCode, coupon: code, qty: opt.qty ?? 1 }),
       });
       const q = await res.json().catch(() => ({}));
       if (q.ok) setCoupon(q);
@@ -108,7 +108,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, courseSlugs, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -150,7 +150,7 @@ export default function CheckoutForm({
     <section className="card p-6">
       <div className="rounded-2xl border-2 border-coral-dark bg-coral-tint p-4">
         <p className="flex items-center justify-between font-bold">
-          <span>{opt.name}</span>
+          <span>{opt.name}{(opt.qty ?? 1) > 1 && ` × ${opt.qty}`}</span>
           <span className="text-sm font-semibold text-ink-2"><T {...validity(opt.months)} /> <T hi="access" en="access" /></span>
         </p>
         <p className="mt-1 text-sm text-ink-3"><s>{inr(up ? opt.price : opt.mrp)}</s></p>

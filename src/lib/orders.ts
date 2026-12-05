@@ -6,8 +6,18 @@ import { recordCommission } from "@/lib/affiliates";
 import { emailPaymentSuccess } from "@/lib/email";
 import { after } from "next/server";
 
-export type PurchaseInput = { planCode: string; courseSlug?: string | null; pathSlug?: string | null };
-export type ResolvedPurchase = { plan: Plan; courseNums: number[]; pathSlug: string | null; label: string };
+export type PurchaseInput = { planCode: string; courseSlug?: string | null; courseSlugs?: string[] | null; pathSlug?: string | null };
+/** qty: how many units of the plan are bought (several single courses in one order). */
+export type ResolvedPurchase = { plan: Plan; courseNums: number[]; pathSlug: string | null; label: string; qty: number };
+
+/** Most single courses in one order; from 4 courses the Career Path or Pick Any 10 is the better deal. */
+export const MAX_SINGLE_CART = 6;
+
+/** "a,b,c" (query string) or an array into a clean list of course slugs. */
+export function parseCourseSlugs(raw: unknown): string[] {
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",") : [];
+  return [...new Set(list.map((s) => String(s).trim()).filter(Boolean))];
+}
 
 /** Turn what the buyer picked into a plan and the exact courses it unlocks. */
 export async function resolvePurchase(input: PurchaseInput): Promise<ResolvedPurchase | null> {
@@ -15,23 +25,34 @@ export async function resolvePurchase(input: PurchaseInput): Promise<ResolvedPur
   if (!plan || !plan.isActive) return null;
 
   if (plan.type === "SINGLE") {
-    const course = input.courseSlug ? getCourse(input.courseSlug) : undefined;
-    if (!course) return null;
-    return { plan, courseNums: [course.num], pathSlug: null, label: course.title };
+    const slugs = parseCourseSlugs(input.courseSlugs?.length ? input.courseSlugs : input.courseSlug ? [input.courseSlug] : []);
+    if (!slugs.length || slugs.length > MAX_SINGLE_CART) return null;
+    const courses = slugs.map((s) => getCourse(s));
+    if (courses.some((c) => !c)) return null;
+    const list = courses as NonNullable<(typeof courses)[number]>[];
+    const label = list.length === 1 ? list[0].title : `${list.length} courses: ${list.map((c) => c.title).join(", ")}`;
+    return { plan, courseNums: list.map((c) => c.num), pathSlug: null, label, qty: list.length };
   }
   if (plan.type === "PATH") {
     const path = CAREER_PATHS.find((p) => p.slug === input.pathSlug);
     if (!path) return null;
-    return { plan, courseNums: path.courseNums, pathSlug: path.slug, label: `${path.name} career path` };
+    return { plan, courseNums: path.courseNums, pathSlug: path.slug, label: `${path.name} career path`, qty: 1 };
   }
   if (plan.type === "ALL_ACCESS") {
-    return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: `All-Access (all ${COURSES.length} courses)` };
+    return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: `All-Access (all ${COURSES.length} courses)`, qty: 1 };
   }
   if (plan.type === "PICK_N" && plan.credits) {
     // Credits are granted on payment; the student picks courses afterwards.
-    return { plan, courseNums: [], pathSlug: null, label: `Pick Any ${plan.credits} (${plan.credits} course credits)` };
+    return { plan, courseNums: [], pathSlug: null, label: `Pick Any ${plan.credits} (${plan.credits} course credits)`, qty: 1 };
   }
   return null;
+}
+
+/** Name of what an order bought, for emails, invoices and the admin list. */
+export function singleOrderTitle(courseNums: number[]) {
+  const titles = courseNums.map((n) => COURSES.find((c) => c.num === n)?.title).filter(Boolean) as string[];
+  if (titles.length <= 1) return titles[0] ?? "Single course";
+  return `${titles.length} courses: ${titles.join(", ")}`;
 }
 
 /** Indian financial year label (April to March) in IST, e.g. "26-27". */
@@ -68,7 +89,7 @@ async function sendPaymentEmail(orderId: string) {
   if (!o) return;
   const path = o.pathSlug ? CAREER_PATHS.find((p) => p.slug === o.pathSlug) : null;
   const label =
-    o.plan.type === "SINGLE" && o.courseNums[0] ? `${getCourseByNum(o.courseNums[0])} (${o.plan.name})`
+    o.plan.type === "SINGLE" && o.courseNums[0] ? `${o.courseNums.length > 1 ? singleOrderTitle(o.courseNums) : getCourseByNum(o.courseNums[0])} (${o.plan.name})`
     : path ? `${path.name} career path`
     : o.plan.name;
   await emailPaymentSuccess({
