@@ -322,8 +322,8 @@ export function CourseFinder() {
               {result.mixed && (
                 <p className="mt-2 text-sm text-[#C9CCE6]">
                   <T
-                    hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab Career Courses ke courses mix karke le sakte ho.</>}
-                    en={<>Picked different fields? With <strong className="text-white">Pick Any 10</strong> you can mix courses from all these Career Courses.</>}
+                    hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab fields ke courses mix karke le sakte ho.</>}
+                    en={<>Picked different fields? With <strong className="text-white">Pick Any 10</strong> you can mix courses from all these fields.</>}
                   />
                 </p>
               )}
