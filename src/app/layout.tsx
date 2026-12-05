@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
 import { RefCapture } from "@/components/RefCapture";
-import { COURSES } from "@/data/courses";
+
+const DESCRIPTION =
+  "Job-ready career courses built by hiring managers, in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Testing, Digital Marketing, Finance, BFSI, HR, Sales, Design. Verified certificate and career guidance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.academyUrl),
@@ -10,8 +12,20 @@ export const metadata: Metadata = {
     default: `Techy Recruit Academy | ${COMPANY.tagline}`,
     template: "%s | Techy Recruit Academy",
   },
-  description:
-    `${COMPANY.tagline} ${COURSES.length} job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Testing, Digital Marketing, Finance, BFSI, HR, Sales, Design. Verified certificate and hiring-manager-led career guidance.`,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: COMPANY.academyUrl,
+    siteName: COMPANY.brand,
+    locale: "en_IN",
+    title: `Techy Recruit Academy | ${COMPANY.tagline}`,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Techy Recruit Academy | ${COMPANY.tagline}`,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
