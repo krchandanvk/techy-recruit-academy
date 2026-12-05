@@ -45,10 +45,14 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           </select>
         </label>
         <label className="text-sm font-semibold">
-          Daily study reminder ka time
+          Daily study reminder ka time (khaali chhodo toh roz ka reminder nahi aayega)
           <input name="reminderTime" type="time" defaultValue={user.reminderTime ?? ""} className={field} />
         </label>
         <div className="space-y-3 sm:col-span-2">
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="emailReminders" defaultChecked={user.emailReminders} className="mt-1 h-4 w-4" />
+            <span>Email pe reminders bhejo (roz ka study reminder, kuch din padhai na hone pe, aur course expiry se pehle)</span>
+          </label>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="whatsappOptIn" defaultChecked={user.whatsappOptIn} className="mt-1 h-4 w-4" />
             <span>WhatsApp pe study reminder bhejo</span>

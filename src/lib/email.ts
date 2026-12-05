@@ -50,7 +50,7 @@ function layout(opts: { heading: string; lines: string[]; cta?: { label: string;
   return { html, text };
 }
 
-export async function sendEmail(to: string, subject: string, body: Parameters<typeof layout>[0]) {
+export async function sendEmail(to: string, subject: string, body: Parameters<typeof layout>[0], headers?: Record<string, string>) {
   const t = getTransport();
   const from = process.env.EMAIL_FROM;
   if (!t || !from) {
@@ -59,7 +59,7 @@ export async function sendEmail(to: string, subject: string, body: Parameters<ty
   }
   try {
     const { html, text } = layout(body);
-    await t.sendMail({ from, to, subject, html, text, replyTo: COMPANY.email });
+    await t.sendMail({ from, to, subject, html, text, replyTo: COMPANY.email, headers });
     return true;
   } catch (e) {
     console.error(`[email] failed: ${subject}`, (e as Error).message);

@@ -24,6 +24,7 @@ export async function updateProfile(formData: FormData) {
       languagePref,
       reminderTime,
       whatsappOptIn: formData.get("whatsappOptIn") === "on",
+      emailReminders: formData.get("emailReminders") === "on",
       talentPoolOptIn: formData.get("talentPoolOptIn") === "on",
     },
   });

@@ -70,6 +70,7 @@ model User {
   whatsappOptIn  Boolean  @default(false)
   state          String?  // for GST place of supply
   talentPoolOptIn Boolean @default(false) // share profile with Techy Recruit
+  emailReminders Boolean  @default(true) // study, inactivity and expiry reminder emails
   createdAt      DateTime @default(now())
   sessions       Session[]
   orders         Order[]
@@ -83,6 +84,7 @@ model User {
   submissions    Submission[]
   revisionCards  RevisionCard[]
   affiliate      Affiliate?
+  reminderLogs   ReminderLog[]
 }
 
 model Session {
@@ -451,4 +453,17 @@ enum CommissionStatus {
   APPROVED
   PAID
   VOID
+}
+
+/// One row per reminder email sent, so the daily job never sends the same one twice.
+model ReminderLog {
+  id     String   @id @default(cuid())
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind   String // daily | inactive | expiry
+  key    String // e.g. expiry-7-<entitlementId>, inactive-5-2026-12-01, daily-2026-12-05
+  sentAt DateTime @default(now())
+
+  @@unique([userId, key])
+  @@index([sentAt])
 }
