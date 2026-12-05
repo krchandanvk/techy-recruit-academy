@@ -35,7 +35,7 @@ export default async function StudentDetail({ params }: { params: Promise<{ id: 
         <p><span className="text-ink-3">Mobile</span><br />{student.mobile ?? "—"}</p>
         <p><span className="text-ink-3">State</span><br />{student.state ?? "—"}</p>
         <p><span className="text-ink-3">Language</span><br />{student.languagePref}</p>
-        <p><span className="text-ink-3">Recruiter sharing</span><br />{student.talentPoolOptIn ? "Haan" : "Nahi"}</p>
+        <p><span className="text-ink-3">Hiring team sharing</span><br />{student.talentPoolOptIn ? "Haan" : "Nahi"}</p>
         <p><span className="text-ink-3">Joined</span><br />{fmt(student.createdAt)}</p>
       </section>
 

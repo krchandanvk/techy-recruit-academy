@@ -55,7 +55,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           </label>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="talentPoolOptIn" defaultChecked={user.talentPoolOptIn} className="mt-1 h-4 w-4" />
-            <span>Mera profile Techy Recruit ke recruiters ke saath share karo (job opportunities ke liye)</span>
+            <span>Mera profile Techy Recruit ki hiring team ke saath share karo (job opportunities ke liye)</span>
           </label>
         </div>
         <div className="sm:col-span-2">

@@ -130,7 +130,7 @@ export const LEGAL: Record<string, LegalPage> = {
         h: "6. Your rights",
         list: [
           "Access, correct or update your data (most of it from your Profile page).",
-          "Withdraw consent for reminders or recruiter sharing at any time from your Profile page.",
+          "Withdraw consent for reminders or sharing your profile with our hiring team at any time from your Profile page.",
           `Ask us to delete your account by writing to ${COMPANY.email}. Records we must keep by law (such as invoices) are retained.`,
           "Nominate another person to exercise your rights, and raise a complaint with our Grievance Officer.",
         ],

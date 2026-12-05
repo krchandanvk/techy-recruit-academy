@@ -62,7 +62,7 @@ export default function PricingPage() {
               <li><T hi="No-refund policy: price market se bahut kam hai. Pehle free preview lessons dekh lo." en="No-refund policy: prices are far below market rates. Try the free preview lessons first." /></li>
               <li><T hi="Coupon / affiliate code se price upar ke final price se neeche nahi jaata." en="Coupon and affiliate codes never take the price below the final price shown above." /></li>
               <li><T hi="Plan expire hone pe course lock; renew karte hi progress wahin se." en="When a plan expires the course locks; renew to continue where you left off." /></li>
-              <li><T hi="Company referral sirf All-Access ke eligible students ke liye hai: course poora, certificate aur profile recruiter ki screening mein fit. Referral job ki guarantee nahi hai." en="Company referrals are for eligible All-Access students: course completed, certified, and a profile that fits a recruiter's screening. A referral is not a job guarantee." /></li>
+              <li><T hi="Company referral sirf All-Access ke eligible students ke liye hai: course poora, certificate aur profile hiring manager ki screening mein fit. Referral job ki guarantee nahi hai." en="Company referrals are for eligible All-Access students: course completed, certified, and a profile that fits a hiring manager's screening. A referral is not a job guarantee." /></li>
               <li><T hi="USD prices international cards ke liye hain. India se pay kar rahe ho toh INR chuno (UPI, net banking, Indian cards)." en="USD prices are for international cards. Paying from India? Choose INR for UPI, net banking and Indian cards." /></li>
             </ul>
           </section>

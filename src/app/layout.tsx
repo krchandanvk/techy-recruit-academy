@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Techy Recruit Academy",
   },
   description:
-    `${COMPANY.tagline} ${COURSES.length} job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Testing, Digital Marketing, Finance, BFSI, HR, Sales, Design. Verified certificate and recruiter-led career guidance.`,
+    `${COMPANY.tagline} ${COURSES.length} job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Testing, Digital Marketing, Finance, BFSI, HR, Sales, Design. Verified certificate and hiring-manager-led career guidance.`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
