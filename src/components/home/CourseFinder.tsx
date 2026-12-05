@@ -90,25 +90,70 @@ function Chips({ name, options, value, onChange }: { name: string; options: Opt[
   );
 }
 
+// Several interests can be picked; the first one picked decides the main path.
+function MultiChips({ name, options, value, max, onChange }: { name: string; options: Opt[]; value: string[]; max: number; onChange: (v: string[]) => void }) {
+  const full = value.length >= max;
+  return (
+    <div role="group" aria-label={name} className="mt-3 flex flex-wrap gap-2">
+      {options.map((o) => {
+        const on = value.includes(o.id);
+        const blocked = !on && full;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="checkbox"
+            aria-checked={on}
+            aria-disabled={blocked}
+            onClick={() => {
+              if (on) onChange(value.filter((v) => v !== o.id));
+              else if (!full) onChange([...value, o.id]);
+            }}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${
+              on
+                ? "border-coral bg-coral text-navy"
+                : blocked
+                  ? "cursor-not-allowed border-navy-3 text-[#8A8FB5]"
+                  : "border-navy-3 text-[#E2E4F3] hover:border-coral hover:text-white"
+            }`}
+          >
+            {on && <span aria-hidden="true">✓ </span>}
+            <T hi={o.label} en={o.en} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const MAX_INTERESTS = 3;
+
 export function CourseFinder() {
   const [stage, setStage] = useState("");
-  const [interest, setInterest] = useState("");
+  const [interests, setInterests] = useState<string[]>([]);
   const [goal, setGoal] = useState("");
   const [time, setTime] = useState("");
-  const answered = [stage, interest, goal, time].filter(Boolean).length;
+  const answered = [stage, interests.length ? "y" : "", goal, time].filter(Boolean).length;
 
   const result = useMemo(() => {
-    if (!interest || !goal || !time) return null;
-    const pick = INTERESTS.find((i) => i.id === interest)!;
-    const main = CAREER_PATHS.find((p) => p.slug === pick.paths[0])!;
-    const alt = pick.paths[1] ? CAREER_PATHS.find((p) => p.slug === pick.paths[1]) : undefined;
+    if (!interests.length || !goal || !time) return null;
+    const picks = interests.map((id) => INTERESTS.find((i) => i.id === id)!);
+    const main = CAREER_PATHS.find((p) => p.slug === picks[0].paths[0])!;
+    // Other picked fields first, then the first pick's second path.
+    const altSlugs = [...picks.slice(1).map((p) => p.paths[0]), ...picks[0].paths.slice(1)];
+    const alts = [...new Set(altSlugs)]
+      .filter((s) => s !== main.slug)
+      .map((s) => CAREER_PATHS.find((p) => p.slug === s))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .slice(0, 3);
+    const mixed = new Set(picks.map((p) => p.paths[0])).size > 1;
     const courses = main.courseNums.map(byNum);
     const weeks = courses.reduce((n, c) => n + c.weeks, 0);
     const sepInr = courses.length * SINGLE_INR;
     const sepUsd = courses.length * SINGLE_USD;
     const skillOnly = goal === "skill";
-    return { main, alt, courses, weeks, sepInr, sepUsd, skillOnly };
-  }, [interest, goal, time]);
+    return { main, alts, mixed, courses, weeks, sepInr, sepUsd, skillOnly };
+  }, [interests, goal, time]);
 
   return (
     <section id="course-finder" aria-labelledby="finder-title" className="mt-16 scroll-mt-6 overflow-hidden rounded-3xl bg-navy text-white">
@@ -123,7 +168,10 @@ export function CourseFinder() {
           </fieldset>
           <fieldset className="mt-7">
             <legend className="font-display text-lg font-semibold">2. <T hi="Aapko kya pasand hai?" en="What do you enjoy?" /></legend>
-            <Chips name="Aapko kya pasand hai" options={INTERESTS} value={interest} onChange={setInterest} />
+            <p className="mt-1 text-sm text-[#C9CCE6]">
+              <T hi={`${MAX_INTERESTS} tak chun sakte ho. Jo pehle chunoge, uske hisaab se main path suggest hoga.`} en={`Pick up to ${MAX_INTERESTS}. The first one you pick sets the main path.`} />
+            </p>
+            <MultiChips name="Aapko kya pasand hai" options={INTERESTS} value={interests} max={MAX_INTERESTS} onChange={setInterests} />
           </fieldset>
           <fieldset className="mt-7">
             <legend className="font-display text-lg font-semibold">3. <T hi="Course se kya chahiye?" en="What do you want from a course?" /></legend>
@@ -189,12 +237,26 @@ export function CourseFinder() {
                       </p>
                     )}
                   </div>
-                  {result.alt && (
-                    <p className="mt-4 text-sm text-[#C9CCE6]">
-                      <T hi="Yeh bhi dekho:" en="Also consider:" /> <Link href={`/career-paths#${result.alt.slug}`} className="font-semibold text-white underline">{result.alt.name}</Link>
-                    </p>
-                  )}
                 </>
+              )}
+              {result.alts.length > 0 && (
+                <p className="mt-4 text-sm text-[#C9CCE6]">
+                  <T hi="Yeh bhi dekho:" en="Also consider:" />{" "}
+                  {result.alts.map((a, i) => (
+                    <span key={a.slug}>
+                      {i > 0 && ", "}
+                      <Link href={`/career-paths#${a.slug}`} className="font-semibold text-white underline">{a.name}</Link>
+                    </span>
+                  ))}
+                </p>
+              )}
+              {result.mixed && (
+                <p className="mt-2 text-sm text-[#C9CCE6]">
+                  <T
+                    hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab paths ke courses mix karke le sakte ho.</>}
+                    en={<>Picked different fields? With <strong className="text-white">Pick Any 10</strong> you can mix courses from all these paths.</>}
+                  />
+                </p>
               )}
               {stage && (
                 <p className="mt-4 rounded-xl border border-navy-3 p-3 text-sm text-[#E2E4F3]">
