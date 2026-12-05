@@ -4,6 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { PricingTable } from "@/components/PricingTable";
 import { gstFromInclusive, inr, TIERS } from "@/lib/pricing";
 import { T } from "@/components/T";
+import { COURSES } from "@/data/courses";
 
 export const metadata: Metadata = { title: "Pricing" };
 
@@ -27,7 +28,7 @@ export default function PricingPage() {
             <li><T hi="Single course: course page pe 'Abhi enroll karo'." en="Single course: 'Enroll now' on the course page." /> <Link href="/courses" className="underline">Courses</Link></li>
             <li><T hi="Career Path: Career Paths page pe apna path chuno." en="Career Path: choose your path on the Career Paths page." /> <Link href="/career-paths" className="underline">Career Paths</Link></li>
             <li><T hi="Pick Any 10: payment ke baad dashboard mein 'Courses chuno' se apni pasand ke 10 courses ek-ek karke unlock karo." en="Pick Any 10: after payment, unlock any 10 courses one by one from 'Choose courses' in your dashboard." /></li>
-            <li><T hi="All-Access: payment hote hi saare 50 courses khul jaate hain." en="All-Access: all 50 courses unlock as soon as you pay." /></li>
+            <li><T hi={`All-Access: payment hote hi saare ${COURSES.length} courses khul jaate hain.`} en={`All-Access: all ${COURSES.length} courses unlock as soon as you pay.`} /></li>
           </ul>
         </section>
 

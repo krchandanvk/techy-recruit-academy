@@ -1,3 +1,4 @@
+import { COURSES } from "@/data/courses";
 /**
  * Pricing v2 (Dec 2026): four plans, every price FINAL and inclusive of 18% GST.
  * GST is never added on top; the invoice reverse-calculates it from the price.
@@ -66,12 +67,12 @@ export const TIERS: Tier[] = [
     usd: { original: "$179", final: "$59.99", perCourse: "$6.00", perMonth: "$0.50/mo", emiNote: null },
   },
   {
-    id: "all_access", name: { hi: "All-Access", en: "All-Access" }, isFeatured: false, badge: null, requiredCourses: 50,
-    headlinePerk: { hi: "Saare 50 courses", en: "All 50 courses" }, perks: [P.cert, P.guide, P.jobs, P.ref],
+    id: "all_access", name: { hi: "All-Access", en: "All-Access" }, isFeatured: false, badge: null, requiredCourses: COURSES.length,
+    headlinePerk: { hi: `Saare ${COURSES.length} courses`, en: `All ${COURSES.length} courses` }, perks: [P.cert, P.guide, P.jobs, P.ref],
     validity: { hi: "2 saal", en: "2 Years" }, validityMonths: 24, discountLabel: "73% OFF",
     ctaText: { hi: "All-Access lo", en: "Get All-Access" }, href: "/checkout?plan=all_access",
-    inr: { original: "₹74,950", final: "₹19,950", perCourse: "₹399", perMonth: "₹16.63/mo", emiNote: "or ₹831/mo EMI" },
-    usd: { original: "$899", final: "$239.99", perCourse: "$4.80", perMonth: "$0.20/mo", emiNote: null },
+    inr: { original: "₹74,950", final: "₹19,950", perCourse: `₹${Math.round(19950 / COURSES.length)}`, perMonth: `₹${(19950 / COURSES.length / 24).toFixed(2)}/mo`, emiNote: "or ₹831/mo EMI" },
+    usd: { original: "$899", final: "$239.99", perCourse: `$${(239.99 / COURSES.length).toFixed(2)}`, perMonth: `$${(239.99 / COURSES.length / 24).toFixed(2)}/mo`, emiNote: null },
   },
 ];
 

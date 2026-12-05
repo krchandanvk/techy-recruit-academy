@@ -1,4 +1,4 @@
-// Idempotent seed: categories, 50 courses (with modules), and plans.
+// Idempotent seed: categories, all courses (with modules), and plans.
 // Runs on every Vercel build (see "vercel-build" in package.json). Safe to re-run.
 import { PrismaClient, PlanType } from "@prisma/client";
 import { CATEGORIES, COURSES } from "../src/data/courses";

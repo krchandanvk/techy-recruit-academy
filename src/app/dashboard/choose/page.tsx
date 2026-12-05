@@ -52,8 +52,8 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
         {left === 0 && allUp && (
           <div className="flex flex-wrap items-center gap-3">
             <p className="max-w-sm text-sm text-ink-2">
-              <T hi={`Credits khatam. Saare 50 courses lo: "${allUp.fromLabel}" ka paisa adjust hoga, sirf ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} aur (GST shamil, 2 saal).`}
-                 en={`Out of credits. Get all 50 courses: what you paid for "${allUp.fromLabel}" is adjusted, just ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} more (incl. GST, 2 years).`} />
+              <T hi={`Credits khatam. Saare ${COURSES.length} courses lo: "${allUp.fromLabel}" ka paisa adjust hoga, sirf ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} aur (GST shamil, 2 saal).`}
+                 en={`Out of credits. Get all ${COURSES.length} courses: what you paid for "${allUp.fromLabel}" is adjusted, just ${inr(allUp.price, allUp.price % 1 ? 2 : 0)} more (incl. GST, 2 years).`} />
             </p>
             <Link href="/checkout?plan=all_access" className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
               <T hi="All-Access upgrade" en="Upgrade to All-Access" />

@@ -54,7 +54,7 @@ export default async function AdminHome() {
         <section className="card p-5">
           <h2 className="font-display text-lg font-bold">Launch checklist</h2>
           <ul className="mt-3 space-y-2 text-sm text-ink-2">
-            <li>✅ Database, 50 courses aur 10 plans ready</li>
+            <li>✅ Database, courses aur 10 plans ready</li>
             <li>✅ Student login aur admin panel</li>
             <li>⏳ Phase 1 ke 6 courses ka content (modules aur lessons) bharna</li>
             <li>⏳ Razorpay payments aur auto access (Phase 2)</li>

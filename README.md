@@ -1,6 +1,6 @@
 # Techy Recruit Academy
 
-Web app for **academy.techyrecruit.com**: 50 career courses, Razorpay payments, automatic access and expiry, certificates, admin and marketing.
+Web app for **academy.techyrecruit.com**: 57 career courses, Razorpay payments, automatic access and expiry, certificates, admin and marketing.
 
 - PRD: https://claude.ai/artifact/4QwUzq1NwQmCv48F5CHyae
 - UI/UX concepts: https://claude.ai/artifact/6Cm7xF8jrjvMRtjGwNjvqW

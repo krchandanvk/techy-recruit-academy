@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
 import { RefCapture } from "@/components/RefCapture";
+import { COURSES } from "@/data/courses";
 
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.academyUrl),
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Techy Recruit Academy",
   },
   description:
-    `${COMPANY.tagline} 50 job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Digital Marketing, Finance, Design. Verified certificate and recruiter-led career guidance.`,
+    `${COMPANY.tagline} ${COURSES.length} job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Testing, Digital Marketing, Finance, BFSI, HR, Sales, Design. Verified certificate and recruiter-led career guidance.`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

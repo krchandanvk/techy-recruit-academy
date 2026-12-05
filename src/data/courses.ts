@@ -13,6 +13,7 @@ export const CATEGORIES: Category[] = [
   { id: "dev", name: "Web & App Dev", tint: "#FEF3C7", text: "#B45309" },
   { id: "marketing", name: "Digital Marketing", tint: "#FCE7F3", text: "#BE185D" },
   { id: "finance", name: "Finance & Accounting", tint: "#CCFBF1", text: "#0F766E" },
+  { id: "business", name: "Business, HR & BFSI", tint: "#FEF9C3", text: "#A16207" },
   { id: "creative", name: "Creative & Design", tint: "#FFEDD5", text: "#C2410C" },
   { id: "freelance", name: "Freelancing & Remote", tint: "#E0E7FF", text: "#4338CA" },
   { id: "emerging", name: "Healthcare IT & Emerging", tint: "#F1F5F9", text: "#334155" },
@@ -85,6 +86,13 @@ const rows: Row[] = [
   [48, "Health Data & EHR Management", "emerging", "Healthcare staff, IT freshers, coders", "Beginner-Int", 6, "Healthcare data · EHR concepts · HL7, FHIR intro · Data privacy · Health analytics in Excel / SQL", "Hospital quality dashboard + privacy checklist", "EHR Specialist, Healthcare Data Analyst", 4],
   [49, "SAP Basics for Business (ERP)", "emerging", "Commerce / MBA grads, ops / finance", "Beginner", 6, "ERP concepts · SAP navigation · FI, MM, SD overview · Procure-to-pay · Order-to-cash · Reports", "End-to-end purchase-to-payment process", "SAP End User, SAP Support", 4],
   [50, "Supply Chain & Logistics Management", "emerging", "Freshers, ops staff, MBA students", "Beginner-Int", 6, "SCM basics · Procurement · Inventory · Warehousing · Transportation · Forecasting · Excel tools", "Inventory optimization case + Excel model", "Supply Chain Executive, Logistics Coordinator", 4],
+  [51, "Software Testing (Manual + Automation)", "dev", "Freshers (BCA, B.Tech, BSc), non-coders moving to tech", "Beginner", 8, "SDLC aur STLC · Test cases aur bug reports · JIRA · API testing (Postman) · SQL for testers · Selenium / Playwright automation · AI testing tools", "E-commerce site ka test suite: 50 test cases + automation scripts on GitHub", "QA / Test Engineer, Automation Tester", 2],
+  [52, "Python Programming & DSA for Interviews", "dev", "CS / IT students, freshers, coding beginners", "Beginner-Int", 10, "Python basics · Functions aur OOP · Arrays, strings, hashing · Recursion · Linked list, stack, queue · Trees aur graphs basics · Sorting, searching · 100 interview problems", "100 solved problems on GitHub + 2 mini projects", "Junior Developer; campus placement aur coding tests clear karna", 2],
+  [53, "Salesforce Administrator Essentials", "emerging", "Freshers, commerce / MBA grads, CRM users", "Beginner", 6, "CRM concepts · Salesforce navigation · Objects, fields, relationships · Users, profiles, security · Flows (automation) · Reports aur dashboards · Admin exam prep", "Recruitment CRM org: custom objects, flow, dashboard", "Salesforce Admin, CRM Executive; Salesforce Admin cert prep", 3],
+  [54, "BFSI Operations (Banking, KYC & Insurance)", "business", "Commerce aur any-degree freshers", "Beginner", 6, "Banking basics aur products · KYC aur AML · Loan processing aur credit basics · Payments (UPI, NEFT, cards) · Insurance basics aur claims · RBI / IRDAI compliance intro · Excel for operations", "KYC + loan file processing case (practice data) + ops report", "Banking Ops Executive, KYC / AML Analyst, Insurance Executive", 2],
+  [55, "HR Recruitment & Talent Acquisition", "business", "Freshers (any degree, MBA-HR), career switchers", "Beginner", 5, "Recruitment lifecycle · JD samajhna aur Boolean search · Naukri aur LinkedIn sourcing · Screening calls · ATS aur submission tracker · Interview coordination · Offer aur joining · AI tools for HR", "Ek job ka full sourcing: 25 profiles, screening notes, submission tracker", "HR Recruiter, Talent Acquisition Executive, IT Recruiter", 2],
+  [56, "Sales & Business Development (B2B / Inside Sales)", "business", "Freshers (any degree), sales switchers", "Beginner", 4, "Sales funnel · ICP aur lead research · Cold calling scripts · Cold email aur LinkedIn outreach · CRM use · Objection handling · Negotiation aur closing", "100-lead prospect list + outreach sequence + mock sales call", "BDE, Inside Sales Executive, SDR", 2],
+  [57, "Customer Support & BPO Excellence", "business", "12th pass aur graduates, BPO / KPO aspirants", "Beginner", 3, "Customer service basics · Voice aur chat etiquette · Professional email writing · Ticketing tools (Freshdesk / Zendesk) · Difficult customers handle karna · KPIs (AHT, CSAT, FCR) · BPO interview aur voice test prep", "Mock call + chat + email assessment with scorecard", "Customer Support Executive, Process Associate (Voice / Non-voice)", 2],
 ];
 
 const slugify = (s: string) =>
@@ -123,6 +131,10 @@ export const CAREER_PATHS: CareerPath[] = [
   { slug: "financial-analyst", interest: "Finance, investing", name: "Financial Analyst", courseNums: [32, 34, 36], roles: "Financial Analyst, Equity Research Associate" },
   { slug: "freelancer-remote-pro", interest: "Ghar se kaam, independence", name: "Freelancer / Remote Pro", courseNums: [42, 45, 43], roles: "Freelancer, Virtual Assistant" },
   { slug: "project-operations-manager", interest: "Management, coordination", name: "Project / Operations Manager", courseNums: [46, 50, 49], roles: "Project Coordinator, Scrum Master, Ops Executive" },
+  { slug: "software-tester", interest: "Detail, bugs dhoondhna", name: "Software Tester / QA", courseNums: [51, 8, 52], roles: "QA Engineer, Automation Tester" },
+  { slug: "hr-recruiter", interest: "Logon se baat, hiring", name: "HR Recruiter", courseNums: [55, 45, 4], roles: "HR Recruiter, Talent Acquisition Executive" },
+  { slug: "bfsi-operations", interest: "Banking, commerce", name: "BFSI Operations", courseNums: [54, 32, 33], roles: "Banking Ops Executive, KYC Analyst, Insurance Executive" },
+  { slug: "sales-customer-success", interest: "Targets, customers, communication", name: "Sales & Customer Success", courseNums: [56, 57, 53], roles: "BDE, Inside Sales, Customer Support Executive" },
   { slug: "healthcare-it", interest: "Healthcare, biology background", name: "Healthcare IT", courseNums: [47, 48], roles: "Medical Coder, EHR Specialist" },
 ];
 

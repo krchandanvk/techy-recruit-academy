@@ -74,8 +74,8 @@ export default function Home() {
           </h1>
           <p className="relative mt-3 max-w-2xl text-lg leading-relaxed">
             <T
-              hi="Real hiring managers aur recruiters ke banaye 50 job-ready courses, Hinglish aur English mein. Roz 15 minute, portfolio project, QR-verified certificate, aur All-Access pe eligible students ko company referral."
-              en="50 job-ready courses built by real hiring managers and recruiters, in Hinglish and English. 15 minutes a day, a portfolio project, a QR-verified certificate, and company referrals for eligible All-Access students."
+              hi={`Real hiring managers aur recruiters ke banaye ${COURSES.length} job-ready courses, Hinglish aur English mein. Roz 15 minute, portfolio project, QR-verified certificate, aur All-Access pe eligible students ko company referral.`}
+              en={`${COURSES.length} job-ready courses built by real hiring managers and recruiters, in Hinglish and English. 15 minutes a day, a portfolio project, a QR-verified certificate, and company referrals for eligible All-Access students.`}
             />{" "}
             <T hi="Shuruaat" en="Starting at" /> <strong><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /></strong> <T hi="(GST shamil) se." en="(incl. GST)." />
           </p>

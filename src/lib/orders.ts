@@ -23,7 +23,7 @@ export async function resolvePurchase(input: PurchaseInput): Promise<ResolvedPur
     return { plan, courseNums: path.courseNums, pathSlug: path.slug, label: `${path.name} career path` };
   }
   if (plan.type === "ALL_ACCESS") {
-    return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: "All-Access (all 50 courses)" };
+    return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: `All-Access (all ${COURSES.length} courses)` };
   }
   if (plan.type === "PICK_N" && plan.credits) {
     // Credits are granted on payment; the student picks courses afterwards.
