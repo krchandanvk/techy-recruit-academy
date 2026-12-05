@@ -99,7 +99,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <strong>Poora {o.pathName} Career Course lo.</strong> {o.fromLabel} ka paisa adjust ho jayega, sirf <strong>{inr(o.payable, o.payable % 1 ? 2 : 0)}</strong> aur do (GST shamil, 1 saal access).
             <span className="block text-xs text-ink-3">Offer {fmt(o.validTill)} tak{offers.length > 1 ? ` · ${offers.length - 1} aur Career Course pe bhi yeh offer hai (Career Courses page se lo)` : ""}</span>
           </p>
-          <Link href={`/checkout?plan=career_path&path=${o.pathSlug}`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white no-underline">Path upgrade karo</Link>
+          <Link href={`/checkout?plan=career_path&path=${o.pathSlug}`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white no-underline">Career Course upgrade karo</Link>
         </div>
       ))}
       {denied && (
