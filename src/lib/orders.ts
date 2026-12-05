@@ -3,6 +3,8 @@ import type { Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { CAREER_PATHS, COURSES, getCourse } from "@/data/courses";
 import { recordCommission } from "@/lib/affiliates";
+import { emailPaymentSuccess } from "@/lib/email";
+import { after } from "next/server";
 
 export type PurchaseInput = { planCode: string; courseSlug?: string | null; pathSlug?: string | null };
 export type ResolvedPurchase = { plan: Plan; courseNums: number[]; pathSlug: string | null; label: string };
@@ -53,6 +55,32 @@ export function addMonths(date: Date, months: number) {
  * checkout callback and the webhook). Renewals stack on top of current access.
  */
 export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId: string; method?: string | null; raw?: unknown; signatureVerified: boolean }) {
+  const result = await grantOrder(orderId, payment);
+  // Confirmation email once, after the response (never blocks or breaks access).
+  if (result.granted) {
+    try { after(() => sendPaymentEmail(orderId)); } catch { await sendPaymentEmail(orderId); }
+  }
+  return result;
+}
+
+async function sendPaymentEmail(orderId: string) {
+  const o = await prisma.order.findUnique({ where: { id: orderId }, include: { plan: true, user: true } });
+  if (!o) return;
+  const path = o.pathSlug ? CAREER_PATHS.find((p) => p.slug === o.pathSlug) : null;
+  const label =
+    o.plan.type === "SINGLE" && o.courseNums[0] ? `${getCourseByNum(o.courseNums[0])} (${o.plan.name})`
+    : path ? `${path.name} career path`
+    : o.plan.name;
+  await emailPaymentSuccess({
+    to: o.user.email, name: o.user.name.split(" ")[0], label,
+    amount: `₹${o.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`,
+    invoiceNo: o.invoiceNo, orderId: o.id, isCredits: o.plan.type === "PICK_N",
+  });
+}
+
+const getCourseByNum = (n: number) => COURSES.find((c) => c.num === n)?.title ?? `Course ${n}`;
+
+async function grantOrder(orderId: string, payment: { razorpayPaymentId: string; method?: string | null; raw?: unknown; signatureVerified: boolean }) {
   return prisma.$transaction(async (tx) => {
     const claimed = await tx.order.updateMany({
       where: { id: orderId, fulfilledAt: null },

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { AFFILIATE, AFFILIATE_TYPES } from "@/lib/affiliates";
+import { emailAffiliateApplied, emailAffiliateNewApplication } from "@/lib/email";
 
 const s = (fd: FormData, k: string, max = 300) => String(fd.get(k) ?? "").trim().slice(0, max);
 const UPI_RE = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/;
@@ -32,6 +33,10 @@ export async function applyAffiliate(fd: FormData) {
   if (existing) await prisma.affiliate.update({ where: { id: existing.id }, data });
   else await prisma.affiliate.create({ data: { ...data, userId: user.id } });
   if (!user.mobile) await prisma.user.update({ where: { id: user.id }, data: { mobile } });
+  await Promise.all([
+    emailAffiliateApplied({ to: user.email, name: name.split(" ")[0] }),
+    emailAffiliateNewApplication({ name, email: user.email, type: AFFILIATE_TYPES[type as keyof typeof AFFILIATE_TYPES].en, promoteVia }),
+  ]);
   revalidatePath("/dashboard/affiliate");
   redirect("/dashboard/affiliate?applied=1");
 }

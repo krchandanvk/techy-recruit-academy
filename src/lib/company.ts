@@ -13,7 +13,7 @@ export const COMPANY = {
   incorporatedOn: "2019-10-24",
   registeredOffice:
     "Circle No-79, Holding No- A./9, Pitambra Mandir Colony, P.O. Gulzar Bagh, P.S. Alamganj, Patna, Bihar 800001",
-  // SAC for online training courses. Confirm with the CA before go-live.
+  // SAC for online training courses (CA cleared selling on this basis, Dec 2026).
   sac: "999293",
   director: "Chandan Kumar Sharma",
   email: "career@techyrecruit.com", // public support email

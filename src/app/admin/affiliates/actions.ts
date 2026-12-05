@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, MANAGER_ROLES } from "@/lib/auth";
 import { normaliseCode } from "@/lib/coupons";
 import { AFFILIATE } from "@/lib/affiliates";
+import { emailAffiliateApproved, emailAffiliateRejected } from "@/lib/email";
 
 const s = (fd: FormData, k: string, max = 300) => String(fd.get(k) ?? "").trim().slice(0, max);
 const log = (adminId: string, action: string, details: object, reason: string) =>
@@ -27,9 +28,11 @@ export async function reviewAffiliate(fd: FormData) {
       data: { code, status: "APPROVED", active: true, approvedAt: a.approvedAt ?? new Date(), reviewNote: note, commissionType: "percent", commissionValue: a.commissionValue || AFFILIATE.rate },
     });
     await log(admin.id, "affiliate.approve", { id, code }, `Approved affiliate ${a.name} (${code})`);
+    if (a.email && a.status !== "APPROVED") await emailAffiliateApproved({ to: a.email, name: a.name.split(" ")[0], code, rate: a.commissionValue || AFFILIATE.rate });
   } else if (decision === "reject") {
     await prisma.affiliate.update({ where: { id }, data: { status: "REJECTED", active: false, reviewNote: note } });
     await log(admin.id, "affiliate.reject", { id }, `Rejected affiliate ${a.name}`);
+    if (a.email) await emailAffiliateRejected({ to: a.email, name: a.name.split(" ")[0], note });
   } else if (decision === "suspend") {
     await prisma.affiliate.update({ where: { id }, data: { status: "SUSPENDED", active: false, reviewNote: note } });
     await log(admin.id, "affiliate.suspend", { id }, `Suspended affiliate ${a.name}`);
