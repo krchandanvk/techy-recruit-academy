@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { T } from "@/components/T";
-import Link from "next/link";
+import { PathsPicker } from "@/components/PathsPicker";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CAREER_PATHS, byNum } from "@/data/courses";
 import { Money } from "@/components/Money";
@@ -21,32 +21,13 @@ export default function CareerPathsPage() {
             en={<>Each path has 3-4 courses in the right order. Career Path plan: <Money inr="₹2,396" usd="$29.99" /> incl. GST (MRP <Money inr="₹5,996" usd="$75" />), 1 year of access, expert career guidance, and a bonus Career Path Certificate when you pass every course.</>}
           />
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {CAREER_PATHS.map((p) => (
-            <section key={p.slug} id={p.slug} className="card scroll-mt-4 p-6">
-              <div className="text-sm font-semibold text-coral-text"><T hi="Agar pasand hai:" en="If you like:" /> {p.interest}</div>
-              <h2 className="mt-1 font-display text-xl font-bold">{p.name}</h2>
-              <ol className="mt-3 space-y-2">
-                {p.courseNums.map((n, i) => {
-                  const c = byNum(n);
-                  return (
-                    <li key={n} className="flex items-center gap-3 text-sm">
-                      <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-coral-tint text-xs font-bold text-coral-text">{i + 1}</span>
-                      <Link href={`/courses/${c.slug}`} className="hover:underline">{c.title}</Link>
-                      <span className="ml-auto text-xs text-ink-3">{c.weeks} <T hi="hafte" en="weeks" /></span>
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="mt-3 text-sm text-ink-2">Roles: {p.roles}</p>
-              {PAYMENTS && (
-                <Link href={`/checkout?plan=career_path&path=${p.slug}`} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
-                  <T hi="Yeh path lo" en="Get this path" />
-                </Link>
-              )}
-            </section>
-          ))}
-        </div>
+        <PathsPicker
+          payments={PAYMENTS}
+          paths={CAREER_PATHS.map((p) => ({
+            slug: p.slug, name: p.name, interest: p.interest, roles: p.roles,
+            courses: p.courseNums.map((n) => { const c = byNum(n); return { num: c.num, slug: c.slug, title: c.title, weeks: c.weeks }; }),
+          }))}
+        />
       </main>
       <SiteFooter />
     </>
