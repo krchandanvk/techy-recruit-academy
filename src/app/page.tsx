@@ -32,7 +32,7 @@ const INCLUDED: B[] = [
 ];
 
 const JOURNEY: { t: B; d: B }[] = [
-  { t: { hi: "Course ya Career Course chuno", en: "Pick a course or Career Course" }, d: { hi: "Course Finder se ya category se. Saare prices mein GST pehle se shamil hai, checkout pe koi extra tax nahi.", en: "Use the Course Finder or browse by category. All prices include GST, with zero extra tax at checkout." } },
+  { t: { hi: "Single course ya Career Course chuno", en: "Pick a single course or a Career Course" }, d: { hi: "Course Finder se ya category se. Saare prices mein GST pehle se shamil hai, checkout pe koi extra tax nahi.", en: "Use the Course Finder or browse by category. All prices include GST, with zero extra tax at checkout." } },
   { t: { hi: "Roz 15 minute seekho", en: "Learn 15 minutes a day" }, d: { hi: "Chhote lessons, phone ya laptop pe. Reminder aapko track pe rakhega.", en: "Short lessons on phone or laptop. Reminders keep you on track." } },
   { t: { hi: "Project banao", en: "Build a project" }, d: { hi: "Har course ka ek project, jo aap resume aur interview mein dikha sakte ho.", en: "Every course has a project you can show on your resume and in interviews." } },
   { t: { hi: "Test do, certificate lo", en: "Pass the test, get certified" }, d: { hi: "Final test 60%+ pe certificate. Phir career guidance ke saath job ki taiyari.", en: "Score 60%+ on the final test to get your certificate. Then prepare for interviews with expert career guidance." } },
