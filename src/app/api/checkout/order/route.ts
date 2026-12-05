@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       razorpayOrderId: rzp.id,
       amount: rzp.amount,
       currency: rzp.currency,
-      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim(),
       description: `${purchase.label} (Inclusive of GST)`.slice(0, 250),
       prefill: { name: user.name, email: user.email, contact: user.mobile ?? "" },
     });
