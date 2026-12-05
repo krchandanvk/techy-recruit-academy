@@ -50,7 +50,7 @@ export default async function AdminCertificates({ searchParams }: { searchParams
       <div className="card mt-4 overflow-x-auto">
         <table className="w-full min-w-[760px] text-sm">
           <thead className="bg-page text-left text-xs text-ink-3">
-            <tr><th className="px-4 py-3">ID</th><th className="px-4 py-3">Learner</th><th className="px-4 py-3">Course / path</th><th className="px-4 py-3">Score</th><th className="px-4 py-3">Issued</th><th className="px-4 py-3">Status</th></tr>
+            <tr><th className="px-4 py-3">ID</th><th className="px-4 py-3">Learner</th><th className="px-4 py-3">Course / Career Course</th><th className="px-4 py-3">Score</th><th className="px-4 py-3">Issued</th><th className="px-4 py-3">Status</th></tr>
           </thead>
           <tbody>
             {certs.length === 0 && <tr><td colSpan={6} className="px-4 py-6 text-ink-2">Abhi koi certificate nahi.</td></tr>}

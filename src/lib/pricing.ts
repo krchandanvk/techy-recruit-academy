@@ -51,10 +51,10 @@ export const TIERS: Tier[] = [
     usd: { original: "$19", final: "$8.99", perCourse: "$8.99", perMonth: "$1.50/mo", emiNote: null },
   },
   {
-    id: "career_path", name: { hi: "Career Path", en: "Career Path" }, isFeatured: true, badge: "Best value", requiredCourses: 4,
+    id: "career_path", name: { hi: "Career Course", en: "Career Course" }, isFeatured: true, badge: "Best value", requiredCourses: 4,
     headlinePerk: { hi: "4 courses tak", en: "Up to 4 courses" }, perks: [P.cert, P.guide],
     validity: { hi: "1 saal", en: "1 Year" }, validityMonths: 12, discountLabel: "60% OFF",
-    ctaText: { hi: "Plan chuno", en: "Choose Plan" }, href: "/career-paths",
+    ctaText: { hi: "Plan chuno", en: "Choose Plan" }, href: "/career-courses",
     inr: { original: "₹5,996", final: "₹2,396", perCourse: "₹599", perMonth: "₹49.92/mo", emiNote: null },
     usd: { original: "$75", final: "$29.99", perCourse: "$7.50", perMonth: "$0.62/mo", emiNote: null },
   },

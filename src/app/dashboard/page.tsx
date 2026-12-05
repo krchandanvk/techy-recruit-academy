@@ -88,8 +88,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {offers.slice(0, 1).map((o) => (
         <div key={o.pathSlug} className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-5 py-4">
           <p className="text-sm text-[#14532D]">
-            <strong>Poora {o.pathName} path lo.</strong> {o.fromLabel} ka paisa adjust ho jayega, sirf <strong>{inr(o.payable, o.payable % 1 ? 2 : 0)}</strong> aur do (GST shamil, 1 saal access).
-            <span className="block text-xs text-ink-3">Offer {fmt(o.validTill)} tak{offers.length > 1 ? ` · ${offers.length - 1} aur path pe bhi yeh offer hai (Career Paths page se lo)` : ""}</span>
+            <strong>Poora {o.pathName} Career Course lo.</strong> {o.fromLabel} ka paisa adjust ho jayega, sirf <strong>{inr(o.payable, o.payable % 1 ? 2 : 0)}</strong> aur do (GST shamil, 1 saal access).
+            <span className="block text-xs text-ink-3">Offer {fmt(o.validTill)} tak{offers.length > 1 ? ` · ${offers.length - 1} aur Career Course pe bhi yeh offer hai (Career Courses page se lo)` : ""}</span>
           </p>
           <Link href={`/checkout?plan=career_path&path=${o.pathSlug}`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white no-underline">Path upgrade karo</Link>
         </div>

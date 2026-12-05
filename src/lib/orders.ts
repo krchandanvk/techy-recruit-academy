@@ -10,7 +10,7 @@ export type PurchaseInput = { planCode: string; courseSlug?: string | null; cour
 /** qty: how many units of the plan are bought (several single courses in one order). */
 export type ResolvedPurchase = { plan: Plan; courseNums: number[]; pathSlug: string | null; label: string; qty: number };
 
-/** Most single courses in one order; from 4 courses the Career Path or Pick Any 10 is the better deal. */
+/** Most single courses in one order; from 4 courses the Career Course or Pick Any 10 is the better deal. */
 export const MAX_SINGLE_CART = 6;
 
 /** "a,b,c" (query string) or an array into a clean list of course slugs. */
@@ -36,7 +36,7 @@ export async function resolvePurchase(input: PurchaseInput): Promise<ResolvedPur
   if (plan.type === "PATH") {
     const path = CAREER_PATHS.find((p) => p.slug === input.pathSlug);
     if (!path) return null;
-    return { plan, courseNums: path.courseNums, pathSlug: path.slug, label: `${path.name} career path`, qty: 1 };
+    return { plan, courseNums: path.courseNums, pathSlug: path.slug, label: `${path.name} Career Course`, qty: 1 };
   }
   if (plan.type === "ALL_ACCESS") {
     return { plan, courseNums: COURSES.map((c) => c.num), pathSlug: null, label: `All-Access (all ${COURSES.length} courses)`, qty: 1 };
@@ -90,7 +90,7 @@ async function sendPaymentEmail(orderId: string) {
   const path = o.pathSlug ? CAREER_PATHS.find((p) => p.slug === o.pathSlug) : null;
   const label =
     o.plan.type === "SINGLE" && o.courseNums[0] ? `${o.courseNums.length > 1 ? singleOrderTitle(o.courseNums) : getCourseByNum(o.courseNums[0])} (${o.plan.name})`
-    : path ? `${path.name} career path`
+    : path ? `${path.name} Career Course`
     : o.plan.name;
   await emailPaymentSuccess({
     to: o.user.email, name: o.user.name.split(" ")[0], label,

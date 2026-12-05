@@ -79,7 +79,7 @@ export default function AffiliatePage() {
             </table>
           </div>
           <p className="mt-3 text-sm text-ink-2">
-            <T hi="Example: aapke link se mahine mein 10 log Career Path lein toh aapki kamai lagbhag ₹2,030." en="Example: if 10 people buy a Career Path through your link in a month, you earn about ₹2,030." />
+            <T hi="Example: aapke link se mahine mein 10 log Career Course lein toh aapki kamai lagbhag ₹2,030." en="Example: if 10 people buy a Career Course through your link in a month, you earn about ₹2,030." />
           </p>
         </section>
 

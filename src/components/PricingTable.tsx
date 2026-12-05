@@ -121,7 +121,7 @@ export function PricingTable({ heading = true, id }: { heading?: boolean; id?: s
       </ul>
 
       <p className="mt-3 text-xs text-ink-3">
-        <T hi="Career Path mein 3 ya 4 courses hote hain; upar 4 courses ke hisaab se." en="A Career Path has 3 or 4 courses; per-course figures assume 4." />{" "}
+        <T hi="Career Course mein 3 ya 4 courses hote hain; upar 4 courses ke hisaab se." en="A Career Course has 3 or 4 courses; per-course figures assume 4." />{" "}
         <span className="usd-only"><T hi="USD prices international cards ke liye hain." en="USD prices are for international cards." /> </span>
         <Link href="/pricing" className="underline"><T hi="Poori pricing" en="Full pricing" /></Link>
       </p>

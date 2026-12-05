@@ -40,18 +40,23 @@ export default async function CertificatesPage() {
         ) : (
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {certs.map((c) => {
-              const title = c.type === "CAREER_PATH" ? `${CAREER_PATHS.find((p) => p.slug === c.pathSlug)?.name ?? "Career"} Career Path` : byNum(c.courseNum!)?.title;
+              const title = c.type === "CAREER_PATH" ? `${CAREER_PATHS.find((p) => p.slug === c.pathSlug)?.name ?? "Career"} Career Course` : byNum(c.courseNum!)?.title;
               return (
                 <li key={c.id} className="card p-5">
-                  <p className="text-xs font-semibold text-coral-text">{c.type === "CAREER_PATH" ? "Career Path certificate" : "Course certificate"}{c.distinction ? " · With Distinction" : ""}</p>
+                  <p className="text-xs font-semibold text-coral-text">{c.type === "CAREER_PATH" ? "Career Course certificate" : "Course certificate"}{c.distinction ? " · With Distinction" : ""}</p>
                   <p className="mt-1 font-display text-lg font-bold">{title}</p>
                   <p className="mt-1 text-sm text-ink-2">{c.score}% · {fmt(c.issuedAt)} · <span className="font-mono">{c.id}</span></p>
                   {c.status !== "valid" ? (
                     <p className="mt-2 text-sm font-semibold text-[#991B1B]"><T hi="Revoked" en="Revoked" /></p>
                   ) : (
-                    <Link href={`/certificate/${c.id}`} className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">
-                      <T hi="Dekho, design chuno, PDF lo" en="View, pick design, get PDF" />
-                    </Link>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a href={`/certificate/${c.id}/pdf`} download className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+                        <T hi="PDF download karo" en="Download PDF" />
+                      </a>
+                      <Link href={`/certificate/${c.id}`} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold">
+                        <T hi="Dekho aur design chuno" en="View and pick design" />
+                      </Link>
+                    </div>
                   )}
                 </li>
               );

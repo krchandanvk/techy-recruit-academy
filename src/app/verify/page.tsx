@@ -43,7 +43,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
             </p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-ink-3"><T hi="Naam" en="Name" /></dt><dd className="font-semibold">{d.cert.name}</dd></div>
-              <div><dt className="text-ink-3">{d.kind === "path" ? "Career Path" : <T hi="Course" en="Course" />}</dt><dd className="font-semibold">{d.title}</dd></div>
+              <div><dt className="text-ink-3">{d.kind === "path" ? "Career Course" : <T hi="Course" en="Course" />}</dt><dd className="font-semibold">{d.title}</dd></div>
               <div><dt className="text-ink-3"><T hi="Score" en="Score" /></dt><dd className="font-semibold">{d.cert.score}%{d.cert.distinction ? " · With Distinction" : ""}</dd></div>
               <div><dt className="text-ink-3"><T hi="Issue date" en="Issued on" /></dt><dd className="font-semibold">{longDate(d.cert.issuedAt)}</dd></div>
               <div><dt className="text-ink-3">Certificate ID</dt><dd className="font-mono font-semibold">{d.cert.id}</dd></div>

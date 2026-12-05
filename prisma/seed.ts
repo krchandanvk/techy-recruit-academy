@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 // Pricing v2: FINAL prices, inclusive of 18% GST (must match src/lib/pricing.ts TIERS).
 const PLANS_V2 = [
   { code: "single", name: "Single course", type: PlanType.SINGLE, credits: null, mrp: 1499, price: 699, months: 6, priceUsd: 8.99, mrpUsd: 19 },
-  { code: "career_path", name: "Career Path", type: PlanType.PATH, credits: null, mrp: 5996, price: 2396, months: 12, priceUsd: 29.99, mrpUsd: 75 },
+  { code: "career_path", name: "Career Course", type: PlanType.PATH, credits: null, mrp: 5996, price: 2396, months: 12, priceUsd: 29.99, mrpUsd: 75 },
   { code: "pick_10", name: "Pick Any 10", type: PlanType.PICK_N, credits: 10, mrp: 14990, price: 4990, months: 12, priceUsd: 59.99, mrpUsd: 179 },
   { code: "all_access", name: "All-Access", type: PlanType.ALL_ACCESS, credits: null, mrp: 74950, price: 19950, months: 24, priceUsd: 239.99, mrpUsd: 899 },
 ];

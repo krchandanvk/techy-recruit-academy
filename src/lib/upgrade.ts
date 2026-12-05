@@ -9,7 +9,7 @@ import { CAREER_PATHS, byNum } from "@/data/courses";
  * Rules:
  * - Within UPGRADE_DAYS of paying for an earlier order, the student can buy a
  *   bigger plan and pay only the difference.
- * - Career Path: the earlier order must be a single course that is in that path.
+ * - Career Course: the earlier order must be a single course that is in that path.
  * - All-Access: the earlier order can be a single course, a path or Pick-N.
  * - The new plan must be at least as long as the earlier one (so a 12-month
  *   single never turns a 6-month All-Access into ~₹0).
@@ -73,7 +73,7 @@ export async function quoteUpgrade(userId: string, target: Plan, targetCourseNum
 
 export type UpgradeOffer = { pathSlug: string; pathName: string; fromLabel: string; payable: number; validTill: Date };
 
-/** Dashboard offers: for each recent single course, the career path(s) it belongs to. */
+/** Dashboard offers: for each recent single course, the Career Course(s) it belongs to. */
 export async function pathUpgradeOffers(userId: string): Promise<UpgradeOffer[]> {
   const since = new Date(Date.now() - UPGRADE_DAYS * 86_400_000);
   const singles = await prisma.order.findMany({

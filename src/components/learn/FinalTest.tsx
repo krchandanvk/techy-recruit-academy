@@ -99,9 +99,14 @@ export function FinalTest({ attemptId, slug, questions, endsAt }: { attemptId: s
               {result.distinction && <strong><T hi="With Distinction!" en="With Distinction!" /></strong>}
             </p>
             {result.pathCertificates.length > 0 && (
-              <p className="mt-2 rounded-xl bg-[#FEF9C3] px-4 py-3 text-sm"><T hi="Bonus: aapne poora Career Path complete kar liya, Career Path certificate bhi mil gaya!" en="Bonus: you completed a whole Career Path, so you also get the Career Path certificate!" /></p>
+              <p className="mt-2 rounded-xl bg-[#FEF9C3] px-4 py-3 text-sm"><T hi="Bonus: aapne poora Career Course complete kar liya, Career Course certificate bhi mil gaya!" en="Bonus: you completed a whole Career Course, so you also get the Career Course certificate!" /></p>
             )}
             <div className="mt-5 flex flex-wrap gap-3">
+              {result.certificateId && (
+                <a href={`/certificate/${result.certificateId}/pdf`} download className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-6 font-bold text-white">
+                  <T hi="Certificate download karo (PDF)" en="Download certificate (PDF)" />
+                </a>
+              )}
               {result.certificateId && (
                 <Link href={`/certificate/${result.certificateId}`} className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white">
                   <T hi="Certificate dekho aur design chuno" en="View certificate and pick a design" />

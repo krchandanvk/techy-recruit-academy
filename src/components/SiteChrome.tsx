@@ -16,7 +16,7 @@ export function Logo({ className = "" }: { className?: string }) {
 const NAV: { href: string; hi: string; en: string }[] = [
   { href: "/courses", hi: "Courses", en: "Courses" },
   { href: "/#course-finder", hi: "Course Finder", en: "Course Finder" },
-  { href: "/career-paths", hi: "Career Paths", en: "Career Paths" },
+  { href: "/career-courses", hi: "Career Courses", en: "Career Courses" },
   { href: "/pricing", hi: "Pricing", en: "Pricing" },
   { href: "/verify", hi: "Certificate Verify", en: "Verify Certificate" },
 ];

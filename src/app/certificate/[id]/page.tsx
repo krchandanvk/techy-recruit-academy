@@ -54,8 +54,11 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
         </Link>
         {!revoked && (
           <div className="flex flex-wrap gap-2">
-            <PrintButton className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">
-              <T hi="PDF download / print" en="Download PDF / print" />
+            <a href={`/certificate/${cert.id}/pdf`} download className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
+              <T hi="Certificate download karo (PDF)" en="Download certificate (PDF)" />
+            </a>
+            <PrintButton className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold">
+              <T hi="Print" en="Print" />
             </PrintButton>
             {mine && (
               <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-[#0A66C2] px-4 text-sm font-bold text-white">
@@ -85,7 +88,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
             {cert.distinction && <p className="cert-badge">With Distinction</p>}
           </header>
 
-          <p className="cert-kicker">{d.kind === "path" ? "Career Path Certificate" : "Certificate of Completion"}</p>
+          <p className="cert-kicker">{d.kind === "path" ? "Career Course Certificate" : "Certificate of Completion"}</p>
           <p className="cert-presented">This is to certify that</p>
           <h1 className="cert-name">{cert.name}</h1>
           <p className="cert-presented">

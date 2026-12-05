@@ -26,7 +26,7 @@ export default function PricingPage() {
           <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
             <li><T hi="Single course: course page pe 'Abhi enroll karo'." en="Single course: 'Enroll now' on the course page." /> <Link href="/courses" className="underline">Courses</Link></li>
-            <li><T hi="Career Path: Career Paths page pe apna path chuno." en="Career Path: choose your path on the Career Paths page." /> <Link href="/career-paths" className="underline">Career Paths</Link></li>
+            <li><T hi="Career Course: Career Courses page pe apna Career Course chuno." en="Career Course: choose your Career Course on the Career Courses page." /> <Link href="/career-courses" className="underline">Career Courses</Link></li>
             <li><T hi="Pick Any 10: payment ke baad dashboard mein 'Courses chuno' se apni pasand ke 10 courses ek-ek karke unlock karo." en="Pick Any 10: after payment, unlock any 10 courses one by one from 'Choose courses' in your dashboard." /></li>
             <li><T hi={`All-Access: payment hote hi saare ${COURSES.length} courses khul jaate hain.`} en={`All-Access: all ${COURSES.length} courses unlock as soon as you pay.`} /></li>
           </ul>

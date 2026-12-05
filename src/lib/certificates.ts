@@ -13,7 +13,7 @@ import { addDays, courseAccess, courseProgress, flatLessons, loadCourse, type Lo
  * shuffled, a timer, 60% to pass, unlimited attempts with 24 hours between
  * them. A pass issues one certificate per course (instantly); 80%+ with the
  * capstone submitted earns "With Distinction". Passing every course of a
- * career path issues the bonus Career Path certificate.
+ * Career Course issues the bonus Career Course certificate.
  */
 export const TEST = {
   passPercent: 60,
@@ -278,7 +278,7 @@ async function issueCourseCertificate(user: User, courseNum: number, score: numb
   });
 }
 
-/** Bonus Career Path certificate for every path whose courses all have a valid course certificate. */
+/** Bonus Career Course certificate for every path whose courses all have a valid course certificate. */
 export async function issuePathCertificates(user: User) {
   const certs = await prisma.certificate.findMany({ where: { userId: user.id, status: "valid" } });
   const byCourse = new Map(certs.filter((c) => c.type === "COURSE" && c.courseNum !== null).map((c) => [c.courseNum!, c]));
@@ -312,7 +312,7 @@ export async function certificateDetails(id: string) {
     const path = CAREER_PATHS.find((p) => p.slug === cert.pathSlug);
     return {
       cert,
-      title: path ? `${path.name} Career Path` : "Career Path",
+      title: path ? `${path.name} Career Course` : "Career Course",
       kind: "path" as const,
       skills: path ? path.courseNums.map((n) => byNum(n).title) : [],
     };

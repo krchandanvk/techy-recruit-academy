@@ -23,7 +23,7 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
 
   const picked = chosen.map((n) => all.get(n)!).filter(Boolean);
   const n = picked.length;
-  // A selection that covers a whole path is cheaper (or richer) as the Career Path plan.
+  // A selection that covers a whole path is cheaper (or richer) as the Career Course plan.
   const coveredPath = paths.find((p) => p.courses.every((c) => chosen.includes(c.num)));
   const checkoutHref = `/checkout?plan=single&courses=${picked.map((c) => c.slug).join(",")}`;
 
@@ -32,8 +32,8 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
       {payments && (
         <p className="mt-3 max-w-3xl rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">
           <T
-            hi={<>Poora path nahi chahiye? Kisi bhi path se courses pe tick lagao (ek saath {MAX} tak) aur neeche se ek hi payment mein le lo. Har course <Money inr={fmtInr(SINGLE_INR)} usd={fmtUsd(SINGLE_USD)} />, 6 mahine access.</>}
-            en={<>Don&rsquo;t need a whole path? Tick courses from any path (up to {MAX} at once) and buy them in one payment below. Each course <Money inr={fmtInr(SINGLE_INR)} usd={fmtUsd(SINGLE_USD)} />, 6 months of access.</>}
+            hi={<>Poora Career Course nahi chahiye? Kisi bhi Career Course se courses pe tick lagao (ek saath {MAX} tak) aur neeche se ek hi payment mein le lo. Har course <Money inr={fmtInr(SINGLE_INR)} usd={fmtUsd(SINGLE_USD)} />, 6 mahine access.</>}
+            en={<>Don&rsquo;t need a whole Career Course? Tick courses from any Career Course (up to {MAX} at once) and buy them in one payment below. Each course <Money inr={fmtInr(SINGLE_INR)} usd={fmtUsd(SINGLE_USD)} />, 6 months of access.</>}
           />
         </p>
       )}
@@ -72,7 +72,7 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
             {payments && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={`/checkout?plan=career_path&path=${p.slug}`} className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
-                  <T hi="Yeh path lo" en="Get this path" />
+                  <T hi="Yeh Career Course lo" en="Get this Career Course" />
                 </Link>
               </div>
             )}
@@ -96,10 +96,10 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
               {coveredPath && (
                 <p className="mt-1 text-xs text-[#FFD7D1]">
                   <T
-                    hi={<>Isme poora <strong className="text-white">{coveredPath.name}</strong> path aa gaya. Path plan <strong className="text-white">{fmtInr(PATH_INR)}</strong> mein 1 saal access aur career guidance deta hai.{" "}</>}
-                    en={<>This covers the whole <strong className="text-white">{coveredPath.name}</strong> path. The path plan gives 1 year of access and career guidance for <strong className="text-white">{fmtInr(PATH_INR)}</strong>.{" "}</>}
+                    hi={<>Isme poora <strong className="text-white">{coveredPath.name}</strong> Career Course aa gaya. Career Course plan <strong className="text-white">{fmtInr(PATH_INR)}</strong> mein 1 saal access aur career guidance deta hai.{" "}</>}
+                    en={<>This covers the whole <strong className="text-white">{coveredPath.name}</strong> Career Course. The Career Course plan gives 1 year of access and career guidance for <strong className="text-white">{fmtInr(PATH_INR)}</strong>.{" "}</>}
                   />
-                  <Link href={`/checkout?plan=career_path&path=${coveredPath.slug}`} className="font-semibold text-white underline"><T hi="Path lo" en="Get the path" /></Link>
+                  <Link href={`/checkout?plan=career_path&path=${coveredPath.slug}`} className="font-semibold text-white underline"><T hi="Career Course lo" en="Get the Career Course" /></Link>
                 </p>
               )}
               {full && <p className="mt-1 text-xs text-[#C9CCE6]"><T hi={`Ek order mein ${MAX} courses tak. Zyada chahiye toh Pick Any 10 lo.`} en={`Up to ${MAX} courses per order. Need more? Get Pick Any 10.`} /></p>}

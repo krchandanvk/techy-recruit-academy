@@ -16,7 +16,7 @@ const STAGES: Opt[] = [
   { id: "home", label: "Ghar se kaam karna hai", en: "Want to work from home" },
 ];
 
-// Each interest points at one or two career paths (first is the main pick).
+// Each interest points at one or two Career Courses (first is the main pick).
 const INTERESTS: (Opt & { paths: string[] })[] = [
   { id: "numbers", label: "Numbers aur Excel", en: "Numbers and Excel", paths: ["data-analyst"] },
   { id: "ai", label: "Coding aur AI", en: "Coding and AI", paths: ["data-scientist-ai-engineer", "ai-automation-specialist"] },
@@ -54,8 +54,8 @@ const STAGE_TIP: Record<string, { hi: string; en: string }> = {
   student: { hi: "College ke saath roz thoda time do. Course ka project resume aur internship applications mein dikhana.", en: "Give it a little time daily alongside college. Show the course project on your resume and internship applications." },
   fresher: { hi: "Project aur certificate ko resume aur LinkedIn pe sabse upar rakho. Interview guidance course ke saath milti hai.", en: "Put your project and certificate at the top of your resume and LinkedIn. Interview guidance comes with the course." },
   working: { hi: "Naukri ke saath chalne ke liye 15-30 minute roz kaafi hai. Seekhi hui cheez apne kaam mein turant use karo.", en: "15 to 30 minutes a day fits around a job. Use what you learn at work straight away." },
-  switch: { hi: "Pehle path ka pehla course poora karo, phir project ke saath naye role ke liye apply karo.", en: "Finish the first course of the path, then apply for the new role with your project." },
-  home: { hi: "Path ke saath Freelancing on Upwork & Fiverr course bhi dekho, taaki pehla client jaldi mile.", en: "Also look at the Freelancing on Upwork & Fiverr course to land your first client sooner." },
+  switch: { hi: "Pehle Career Course ka pehla course poora karo, phir project ke saath naye role ke liye apply karo.", en: "Finish the first course of the Career Course, then apply for the new role with your project." },
+  home: { hi: "Career Course ke saath Freelancing on Upwork & Fiverr course bhi dekho, taaki pehla client jaldi mile.", en: "Also look at the Freelancing on Upwork & Fiverr course to land your first client sooner." },
 };
 
 const path = tier("career_path");
@@ -199,7 +199,7 @@ export function CourseFinder() {
           <fieldset className="mt-7">
             <legend className="font-display text-lg font-semibold">2. <T hi="Aapko kya pasand hai?" en="What do you enjoy?" /></legend>
             <p className="mt-1 text-sm text-[#C9CCE6]">
-              <T hi={`${MAX_INTERESTS} tak chun sakte ho. Jo pehle chunoge, uske hisaab se main path suggest hoga.`} en={`Pick up to ${MAX_INTERESTS}. The first one you pick sets the main path.`} />
+              <T hi={`${MAX_INTERESTS} tak chun sakte ho. Jo pehle chunoge, uske hisaab se main Career Course suggest hoga.`} en={`Pick up to ${MAX_INTERESTS}. The first one you pick sets the main Career Course.`} />
             </p>
             <MultiChips name="Aapko kya pasand hai" options={INTERESTS} value={interests} max={MAX_INTERESTS} onChange={setInterests} />
           </fieldset>
@@ -225,7 +225,7 @@ export function CourseFinder() {
           ) : (
             <div>
               <p className="text-sm text-[#C9CCE6]"><T hi="Aapke liye sabse sahi" en="Best for you" /></p>
-              <h3 className="mt-1 font-display text-2xl font-bold">{result.main.name} career path</h3>
+              <h3 className="mt-1 font-display text-2xl font-bold">{result.main.name} Career Course</h3>
               <p className="mt-1 text-sm text-[#C9CCE6]">Roles: {result.main.roles}</p>
 
               <p className="mt-4 text-sm font-semibold text-white"><T hi="Courses chuno (jo lena hai unpe tick rakho):" en="Choose courses (keep a tick on the ones you want):" /></p>
@@ -265,7 +265,7 @@ export function CourseFinder() {
                 <div className="mt-5 space-y-3">
                   {fullPath && (
                     <div className="rounded-2xl bg-white p-5 text-navy">
-                      <p className="text-sm text-ink-2"><T hi={`Poora Career Path: ${n} courses, 1 saal access + expert career guidance`} en={`Full Career Path: ${n} courses, 1 year of access + expert career guidance`} /></p>
+                      <p className="text-sm text-ink-2"><T hi={`Poora Career Course: ${n} courses, 1 saal access + expert career guidance`} en={`Full Career Course: ${n} courses, 1 year of access + expert career guidance`} /></p>
                       <p className="mt-1 font-display text-3xl font-bold">
                         <Money inr={path.inr.final} usd={path.usd.final} /> <span className="text-base font-medium text-ink-2"><T hi="GST shamil" en="incl. GST" /></span>
                       </p>
@@ -276,7 +276,7 @@ export function CourseFinder() {
                         </p>
                       )}
                       <Link href={pathHref} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark px-5 font-bold text-white">
-                        <T hi="Yeh path lo" en="Get this path" />
+                        <T hi="Yeh Career Course lo" en="Get this Career Course" />
                       </Link>
                     </div>
                   )}
@@ -314,7 +314,7 @@ export function CourseFinder() {
                   {result.alts.map((a, i) => (
                     <span key={a.slug}>
                       {i > 0 && ", "}
-                      <Link href={`/career-paths#${a.slug}`} className="font-semibold text-white underline">{a.name}</Link>
+                      <Link href={`/career-courses#${a.slug}`} className="font-semibold text-white underline">{a.name}</Link>
                     </span>
                   ))}
                 </p>
@@ -322,8 +322,8 @@ export function CourseFinder() {
               {result.mixed && (
                 <p className="mt-2 text-sm text-[#C9CCE6]">
                   <T
-                    hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab paths ke courses mix karke le sakte ho.</>}
-                    en={<>Picked different fields? With <strong className="text-white">Pick Any 10</strong> you can mix courses from all these paths.</>}
+                    hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab Career Courses ke courses mix karke le sakte ho.</>}
+                    en={<>Picked different fields? With <strong className="text-white">Pick Any 10</strong> you can mix courses from all these Career Courses.</>}
                   />
                 </p>
               )}
@@ -336,7 +336,7 @@ export function CourseFinder() {
                 <T hi="Zyada courses chahiye? Pick Any 10:" en="Want more courses? Pick Any 10:" /> <Money inr={pick10.inr.final} usd={pick10.usd.final} /> (1 <T hi="saal" en="year" />) · <T hi={`Saare ${COURSES.length} courses, All-Access:`} en={`All ${COURSES.length} courses, All-Access:`} /> <Money inr={all.inr.final} usd={all.usd.final} /> (2 <T hi="saal" en="years" />). <T hi="Saare prices GST shamil." en="All prices incl. GST." />
               </p>
               <p className="mt-3 text-sm">
-                <Link href={`/career-paths#${result.main.slug}`} className="font-semibold text-white underline-offset-2 hover:underline"><T hi="Path ki poori details dekho" en="See full path details" /></Link>
+                <Link href={`/career-courses#${result.main.slug}`} className="font-semibold text-white underline-offset-2 hover:underline"><T hi="Career Course ki poori details dekho" en="See full Career Course details" /></Link>
               </p>
             </div>
           )}

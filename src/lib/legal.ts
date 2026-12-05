@@ -27,7 +27,7 @@ export const LEGAL: Record<string, LegalPage> = {
         h: "3. Courses, plans and access",
         list: [
           "Courses are self-paced, pre-recorded online courses in Hinglish and English with quizzes, practice tasks and projects.",
-          "Access periods: Single course 6 months; Career Path and Pick Any 10 one year; All-Access two years, as described on the Pricing page.",
+          "Access periods: Single course 6 months; Career Course and Pick Any 10 one year; All-Access two years, as described on the Pricing page.",
           "Access starts when your payment is confirmed and ends automatically at the end of the plan period. After expiry the course is locked until you renew; your progress and notes are kept.",
           "We may update, reorder or improve course content during your access period to keep it current.",
         ],

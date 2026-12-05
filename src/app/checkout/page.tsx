@@ -28,7 +28,7 @@ export default async function CheckoutPage({
   const code = PLAN_CODE[sp.plan ?? ""];
   if (!code) notFound();
   // Plans that need a choice first send the buyer to pick it.
-  if (code === "career_path" && !sp.path) redirect("/career-paths");
+  if (code === "career_path" && !sp.path) redirect("/career-courses");
   const courseSlugs = parseCourseSlugs(sp.courses);
   if (code === "single" && !sp.course && !courseSlugs.length) redirect("/courses");
   const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();

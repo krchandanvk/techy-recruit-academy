@@ -102,9 +102,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </div>
             {paths.length > 0 && (
               <div className="card mt-4 p-6">
-                <h2 className="font-display text-lg font-bold"><T hi="Career Path mein sasta" en="Cheaper in a Career Path" /></h2>
+                <h2 className="font-display text-lg font-bold"><T hi="Career Course mein sasta" en="Cheaper in a Career Course" /></h2>
                 {paths.map((p) => (
-                  <Link key={p.slug} href={`/career-paths#${p.slug}`} className="mt-2 block rounded-xl bg-page p-3 text-sm">
+                  <Link key={p.slug} href={`/career-courses#${p.slug}`} className="mt-2 block rounded-xl bg-page p-3 text-sm">
                     <span className="font-semibold">{p.name}</span> · {p.courseNums.length} courses · <Money inr={pathTier.inr.final} usd={pathTier.usd.final} /> <T hi="(1 saal, GST shamil)" en="(1 year, incl. GST)" />
                   </Link>
                 ))}
