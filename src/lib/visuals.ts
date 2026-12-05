@@ -213,7 +213,7 @@ function renderComic(d: Comic): string {
         `<div class="vx-panel vx-step" style="--i:${i}"><div class="vx-bubble">${inline(p.say)}</div><div class="vx-char">${characterSvg(p.character, p.mood)}<span>${esc(p.character[0].toUpperCase() + p.character.slice(1))}</span></div></div>`,
     )
     .join("");
-  return `<figure class="vx vx-comic vx-n${d.panels.length}" data-fx>${panels}</figure>`;
+  return `<div class="vx vx-comic-wrap"><figure class="vx-comic vx-n${d.panels.length}" data-fx>${panels}</figure></div>`;
 }
 
 const CALLOUT = {

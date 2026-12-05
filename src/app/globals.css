@@ -136,8 +136,9 @@ html[data-cur="usd"] .inr-only { display: none; }
 }
 
 /* Comic strip */
+.vx-comic-wrap { container-type: inline-size; }
 .vx-comic { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
-@media (min-width: 640px) {
+@container (min-width: 520px) {
   .vx-comic.vx-n2, .vx-comic.vx-n4 { grid-template-columns: repeat(2, 1fr); }
   .vx-comic.vx-n3 { grid-template-columns: repeat(3, 1fr); }
 }
