@@ -65,7 +65,7 @@ export default function Home() {
     { name: "Single course", note: { hi: "1 course", en: "1 course" }, price: single.price["6m"], each: single.price["6m"] },
     { name: "Career Path", note: { hi: "4 courses tak + bonus path certificate", en: "Up to 4 courses + bonus path certificate" }, price: path.price["6m"], each: Math.round(path.price["6m"] / 4), best: true },
     { name: "Pick Any 5", note: { hi: "koi bhi 5 courses", en: "any 5 courses" }, price: pick5.price["6m"], each: Math.round(pick5.price["6m"] / 5) },
-    { name: "All-Access", note: { hi: "saare 50 courses", en: "all 50 courses" }, price: all.price["6m"], each: Math.round(all.price["6m"] / 50) },
+    { name: "All-Access", note: { hi: `saare ${COURSES.length} courses`, en: `all ${COURSES.length} courses` }, price: all.price["6m"], each: Math.round(all.price["6m"] / COURSES.length) },
   ];
 
   return (
@@ -77,7 +77,7 @@ export default function Home() {
           <div aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#F4897E]" />
           <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white"><T hi="Jaldi launch ho raha hai" en="Launching soon" /></span>
           <h1 className="relative mt-4 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">
-            <T hi="50 career courses. Job-ready skills, apni language mein." en="50 career courses. Job-ready skills, in the language you think in." />
+            <T hi={`${COURSES.length} career courses. Job-ready skills, apni language mein.`} en={`${COURSES.length} career courses. Job-ready skills, in the language you think in.`} />
           </h1>
           <p className="relative mt-3 max-w-2xl text-lg leading-relaxed">
             <T

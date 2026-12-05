@@ -5,7 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CourseCard } from "@/components/CourseCard";
 import { CATEGORIES, COURSES } from "@/data/courses";
 
-export const metadata: Metadata = { title: "All 50 Courses" };
+export const metadata: Metadata = { title: `All ${COURSES.length} Courses` };
 
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string }> }) {
   const { category, q } = await searchParams;
@@ -19,7 +19,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
     <>
       <SiteHeader active="/courses" />
       <main className="mx-auto max-w-6xl px-4">
-        <h1 className="mt-8 font-display text-3xl font-bold">{activeCat ? activeCat.name : <T hi="Saare 50 courses" en="All 50 courses" />}</h1>
+        <h1 className="mt-8 font-display text-3xl font-bold">{activeCat ? activeCat.name : <T hi={`Saare ${COURSES.length} courses`} en={`All ${COURSES.length} courses`} />}</h1>
         <form className="mt-4 flex flex-wrap gap-2" action="/courses">
           {category && <input type="hidden" name="category" value={category} />}
           <label htmlFor="q" className="sr-only">Search courses</label>

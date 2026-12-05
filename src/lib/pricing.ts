@@ -24,7 +24,7 @@ export const PLANS: Plan[] = [
   { type: "pick3", name: "Pick Any 3", courses: "3 course credits, apni pasand ke courses chuno", credits: 3, mrp: 7497, price: { "6m": 1299, "12m": 1799 } },
   { type: "path", name: "Career Path", courses: "Ek career path ke 3-4 courses + bonus path certificate", mrp: 9996, price: { "6m": 1499, "12m": 1999 }, highlight: "Best value" },
   { type: "pick5", name: "Pick Any 5", courses: "5 course credits", credits: 5, mrp: 12495, price: { "6m": 1999, "12m": 2499 } },
-  { type: "all", name: "All-Access", courses: "Saare 50 courses + naye courses", mrp: 49999, price: { "6m": 2499, "12m": 3999 } },
+  { type: "all", name: "All-Access", courses: "Saare courses + naye courses", mrp: 49999, price: { "6m": 2499, "12m": 3999 } },
 ];
 
 export const GST_RATE = 0.18;

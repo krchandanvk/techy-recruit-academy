@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CAREER_PATHS, byNum } from "@/data/courses";
+import { CAREER_PATHS, COURSES, byNum } from "@/data/courses";
 import { PLANS, inr, type Duration } from "@/lib/pricing";
 import { T } from "@/components/T";
 
@@ -26,6 +26,10 @@ const INTERESTS: (Opt & { paths: string[] })[] = [
   { id: "design", label: "Design aur video", en: "Design and video", paths: ["ui-ux-visual-designer", "video-creator-editor"] },
   { id: "marketing", label: "Marketing aur social media", en: "Marketing and social media", paths: ["digital-marketer", "content-copywriter"] },
   { id: "accounts", label: "Accounts aur finance", en: "Accounts and finance", paths: ["accounts-tax-executive", "financial-analyst"] },
+  { id: "testing", label: "Software testing", en: "Software testing", paths: ["software-tester"] },
+  { id: "hr", label: "HR aur recruitment", en: "HR and recruitment", paths: ["hr-recruiter"] },
+  { id: "banking", label: "Banking aur insurance", en: "Banking and insurance", paths: ["bfsi-operations", "accounts-tax-executive"] },
+  { id: "sales", label: "Sales aur customer support", en: "Sales and customer support", paths: ["sales-customer-success"] },
   { id: "manage", label: "Management, operations", en: "Management, operations", paths: ["project-operations-manager"] },
   { id: "health", label: "Healthcare", en: "Healthcare", paths: ["healthcare-it"] },
   { id: "freelance", label: "Freelancing", en: "Freelancing", paths: ["freelancer-remote-pro"] },
@@ -194,7 +198,7 @@ export function CourseFinder() {
                 </p>
               )}
               <p className="mt-3 text-xs text-[#C9CCE6]">
-                <T hi={`Sab kuch seekhna hai? All-Access mein saare 50 courses ${inr(all.price["6m"])} + GST se.`} en={`Want to learn everything? All-Access gives all 50 courses from ${inr(all.price["6m"])} + GST.`} />
+                <T hi={`Sab kuch seekhna hai? All-Access mein saare ${COURSES.length} courses ${inr(all.price["6m"])} + GST se.`} en={`Want to learn everything? All-Access gives all ${COURSES.length} courses from ${inr(all.price["6m"])} + GST.`} />
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`/career-paths#${result.main.slug}`} className="inline-flex min-h-12 items-center rounded-2xl bg-coral-dark px-5 font-bold text-white">

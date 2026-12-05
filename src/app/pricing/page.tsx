@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { PLANS, inr, gstBreakup } from "@/lib/pricing";
 import { T } from "@/components/T";
+import { COURSES } from "@/data/courses";
 
 const COURSES_EN: Record<string, string> = {
   single: "1 course, Hinglish + English",
   pick3: "3 course credits, choose any courses",
   path: "3-4 courses of one career path + bonus path certificate",
   pick5: "5 course credits",
-  all: "All 50 courses + new courses",
+  all: `All ${COURSES.length} courses + new courses`,
 };
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
