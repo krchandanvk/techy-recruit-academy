@@ -72,11 +72,18 @@ export async function planReminders(now = new Date(), opts: { hourly?: boolean }
   if (!ents.length) return [];
 
   const userIds = [...new Set(ents.map((e) => e.userId))];
-  const [courses, activity, logs] = await Promise.all([
+  const [courses, activity, logs, lastLesson] = await Promise.all([
     prisma.course.findMany({ where: { num: { in: [...new Set(ents.map((e) => e.courseNum))] } }, select: { num: true, slug: true, title: true } }),
     prisma.progress.groupBy({ by: ["userId"], where: { userId: { in: userIds } }, _max: { lastViewedAt: true, completedAt: true } }),
     prisma.reminderLog.findMany({ where: { userId: { in: userIds }, sentAt: { gte: new Date(now.getTime() - 40 * 86_400_000) } }, select: { userId: true, key: true } }),
+    prisma.progress.findMany({
+      where: { userId: { in: userIds }, lastViewedAt: { not: null } },
+      orderBy: { lastViewedAt: "desc" },
+      distinct: ["userId"],
+      select: { userId: true, lesson: { select: { module: { select: { course: { select: { num: true } } } } } } },
+    }),
   ]);
+  const recentCourse = new Map(lastLesson.map((p) => [p.userId, p.lesson.module.course.num]));
   const courseBy = new Map(courses.map((c) => [c.num, c]));
   const lastBy = new Map(activity.map((a) => {
     const t = Math.max(a._max.lastViewedAt?.getTime() ?? 0, a._max.completedAt?.getTime() ?? 0);
@@ -111,7 +118,12 @@ export async function planReminders(now = new Date(), opts: { hourly?: boolean }
       continue;
     }
 
-    const cs = started.map((e) => ({ ...courseBy.get(e.courseNum)!, expiryAt: e.expiryAt }));
+    // the course they studied last goes first (it's the one the email links to)
+    const rc = recentCourse.get(userId);
+    const cs = started
+      .map((e) => ({ ...courseBy.get(e.courseNum)!, expiryAt: e.expiryAt }))
+      .filter((c, i, a) => a.findIndex((x) => x.num === c.num) === i)
+      .sort((a, b) => Number(b.num === rc) - Number(a.num === rc));
     const last = lastBy.get(userId) ?? new Date(Math.min(...started.map((e) => e.startAt.getTime())));
 
     // 2. inactivity
