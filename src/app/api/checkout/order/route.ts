@@ -5,7 +5,7 @@ import { resolvePurchase } from "@/lib/orders";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
 import { COMPANY } from "@/lib/company";
-import { quoteCoupon, validAffiliate } from "@/lib/coupons";
+import { quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
 
@@ -33,12 +33,16 @@ export async function POST(req: NextRequest) {
   let price = purchase.plan.price;
   let couponCode: string | null = null;
   let extraMonths = 0;
+  let typedReferral: string | null = null;
   if (body.coupon) {
-    const q = await quoteCoupon(body.coupon, purchase.plan, user.id);
+    const q = await quoteCode(body.coupon, purchase.plan, user.id);
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
-    price = q.price;
-    couponCode = q.code;
-    extraMonths = q.extraMonths;
+    if ("referral" in q) typedReferral = q.referral;
+    else {
+      price = q.price;
+      couponCode = q.code;
+      extraMonths = q.extraMonths;
+    }
   }
   price = Math.max(purchase.plan.floorPrice, price);
 
@@ -53,7 +57,8 @@ export async function POST(req: NextRequest) {
     upgradeCredit = up.credit;
     upgradeFromId = up.fromOrderId;
   }
-  const affiliateCode = await validAffiliate(req.cookies.get("tra_ref")?.value);
+  // A referral code typed at checkout wins over the ?ref= link cookie.
+  const affiliateCode = typedReferral ?? (await validAffiliate(req.cookies.get("tra_ref")?.value, user.id));
   const gst = gstFromInclusive(price, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 

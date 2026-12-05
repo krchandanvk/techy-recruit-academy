@@ -57,10 +57,32 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
   return { ok: true, code, price, extraMonths, note };
 }
 
-/** Affiliate code from the ?ref= cookie, only if it belongs to an active affiliate. */
-export async function validAffiliate(raw: string | undefined) {
+/**
+ * Affiliate code (from the ?ref= cookie or typed at checkout), only if it
+ * belongs to an approved, active affiliate who is not the buyer.
+ */
+export async function validAffiliate(raw: string | undefined, buyerId?: string) {
   const code = raw ? normaliseCode(raw) : "";
   if (!code) return null;
   const a = await prisma.affiliate.findUnique({ where: { code } });
-  return a?.active ? a.code : null;
+  if (!a || !a.active || a.status !== "APPROVED") return null;
+  if (buyerId && a.userId === buyerId) return null;
+  return a.code;
+}
+
+export type CodeQuote = CouponQuote | { ok: true; referral: string; code: string; price: number; extraMonths: 0; note: { hi: string; en: string } };
+
+/**
+ * What the buyer typed in "Coupon or referral code": a coupon first, else an
+ * affiliate's referral code (no price change; the referrer earns commission).
+ */
+export async function quoteCode(raw: string, plan: Plan, userId?: string): Promise<CodeQuote> {
+  const q = await quoteCoupon(raw, plan, userId);
+  if (q.ok || q.reason !== "invalid") return q;
+  const ref = await validAffiliate(raw, userId);
+  if (!ref) return q;
+  return {
+    ok: true, referral: ref, code: ref, price: plan.price, extraMonths: 0,
+    note: { hi: `Referral code ${ref} laga. Aapko pehle se sabse kam (final) price mil raha hai.`, en: `Referral code ${ref} applied. You already get the lowest final price.` },
+  };
 }

@@ -6,11 +6,11 @@ import { RefCapture } from "@/components/RefCapture";
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.academyUrl),
   title: {
-    default: "Techy Recruit Academy | 50 Job-Ready Career Courses",
+    default: `Techy Recruit Academy | ${COMPANY.tagline}`,
     template: "%s | Techy Recruit Academy",
   },
   description:
-    "50 job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Digital Marketing, Finance, Design. Verified certificate and recruiter-led career guidance.",
+    `${COMPANY.tagline} 50 job-ready career courses in Hinglish and English: AI, Data, Cloud, Cybersecurity, Web Dev, Digital Marketing, Finance, Design. Verified certificate and recruiter-led career guidance.`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -82,6 +82,7 @@ model User {
   quizAttempts   ModuleQuizAttempt[]
   submissions    Submission[]
   revisionCards  RevisionCard[]
+  affiliate      Affiliate?
 }
 
 model Session {
@@ -245,15 +246,45 @@ model Coupon {
 }
 
 model Affiliate {
-  id              String   @id @default(cuid())
+  id              String          @id @default(cuid())
+  userId          String?         @unique
+  user            User?           @relation(fields: [userId], references: [id])
   name            String
-  contact         String
-  type            String
-  code            String   @unique
-  commissionType  String   // percent | flat
-  commissionValue Int
-  cookieDays      Int      @default(30)
-  active          Boolean  @default(true)
+  email           String?
+  contact         String          // mobile
+  type            String          @default("other") // student | working | creator | coach | other
+  code            String?         @unique // assigned on approval
+  commissionType  String          @default("percent") // percent | flat
+  commissionValue Int             @default(10)
+  cookieDays      Int             @default(30)
+  active          Boolean         @default(false)
+  status          AffiliateStatus @default(PENDING)
+  promoteVia      String?         // how they plan to promote
+  profileUrl      String?
+  audience        String?
+  upiId           String?         // payout
+  reviewNote      String?
+  approvedAt      DateTime?
+  createdAt       DateTime        @default(now())
+  commissions     Commission[]
+}
+
+/// 10% (commissionValue) of the order value excluding GST, created when a referred order is paid.
+model Commission {
+  id          String           @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate        @relation(fields: [affiliateId], references: [id])
+  orderId     String           @unique
+  order       Order            @relation(fields: [orderId], references: [id])
+  base        Float            // order taxable value (ex-GST)
+  rate        Int              // percent
+  amount      Float
+  status      CommissionStatus @default(PENDING)
+  payoutRef   String?
+  paidAt      DateTime?
+  createdAt   DateTime         @default(now())
+
+  @@index([affiliateId])
 }
 
 model Order {
@@ -287,6 +318,7 @@ model Order {
   upgradedToId    String?     @unique // set on the earlier order once an upgrade has used it
   createdAt       DateTime    @default(now())
   payments        Payment[]
+  commission      Commission?
 
   @@index([userId])
 }
@@ -394,4 +426,18 @@ model AuditLog {
   details      Json?
   reason       String
   createdAt    DateTime @default(now())
+}
+
+enum AffiliateStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum CommissionStatus {
+  PENDING
+  APPROVED
+  PAID
+  VOID
 }

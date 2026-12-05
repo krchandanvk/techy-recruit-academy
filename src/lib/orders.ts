@@ -2,6 +2,7 @@ import "server-only";
 import type { Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { CAREER_PATHS, COURSES, getCourse } from "@/data/courses";
+import { recordCommission } from "@/lib/affiliates";
 
 export type PurchaseInput = { planCode: string; courseSlug?: string | null; pathSlug?: string | null };
 export type ResolvedPurchase = { plan: Plan; courseNums: number[]; pathSlug: string | null; label: string };
@@ -88,6 +89,8 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
     if (order.upgradeFromId) {
       await tx.order.updateMany({ where: { id: order.upgradeFromId, upgradedToId: null }, data: { upgradedToId: order.id } });
     }
+    // Affiliate referral: 10% of the ex-GST value, once per order.
+    await recordCommission(tx, order);
     const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
     const now = new Date();
 

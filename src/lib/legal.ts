@@ -37,6 +37,7 @@ export const LEGAL: Record<string, LegalPage> = {
         list: [
           "Prices are shown on the Pricing and course pages and are final: they already include GST at 18%, and no tax is added at checkout. Payments are charged in Indian Rupees. The GST invoice shows the taxable value and the GST contained in the price (CGST + SGST for buyers in Karnataka, IGST for buyers in other states). Prices shown in US Dollars are indicative for international buyers until international payments are enabled.",
           "Coupon and affiliate discounts apply only as stated and cannot reduce the price below the plan's final price.",
+          "Affiliate program: approved affiliates earn a commission of 10% of the value (excluding GST) of each paid order made through their referral link or code, on the terms published on the Affiliate Program page (academy.techyrecruit.com/affiliate). Buyers pay the same price whether or not they use a referral link.",
           "Payments are processed securely by Razorpay. We do not see or store your card, UPI or bank login details.",
           "A GST invoice is issued for every successful payment.",
         ],

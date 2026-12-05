@@ -27,7 +27,10 @@ export function SiteHeader({ active }: { active?: string }) {
       <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[22px] bg-navy px-5 py-3">
         <Link href="/" className="flex items-center gap-2 no-underline">
           <Logo />
-          <span className="font-display text-lg font-bold text-coral">Techy Recruit Academy</span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-lg font-bold text-coral">Techy Recruit Academy</span>
+            <span className="text-[11px] font-medium tracking-wide text-[#E2E4F3]">{COMPANY.tagline}</span>
+          </span>
         </Link>
         <div className="flex flex-wrap text-sm">
           {NAV.map((n) => (
@@ -58,11 +61,13 @@ export function SiteHeader({ active }: { active?: string }) {
 export function SiteFooter() {
   return (
     <footer className="mx-auto mt-12 max-w-6xl px-4 pb-10 text-center text-xs leading-relaxed text-ink-3">
+      <p className="mb-3 font-display text-base font-bold text-navy">{COMPANY.brand}: {COMPANY.tagline}</p>
       <div className="mb-3 flex flex-wrap justify-center gap-4 text-sm">
         <Link href="/legal/terms">Terms &amp; Conditions</Link>
         <Link href="/legal/privacy">Privacy Policy</Link>
         <Link href="/legal/refund">Refund &amp; Cancellation</Link>
         <Link href="/legal/delivery">Delivery Policy</Link>
+        <Link href="/affiliate">Affiliate Program</Link>
         <Link href="/contact">Contact Us</Link>
         <a href={COMPANY.mainSite}>Techy Recruit</a>
       </div>

@@ -14,7 +14,7 @@ export async function createCoupon(fd: FormData) {
   const value = Number.parseInt(s(fd, "value"), 10);
   if (!code || !(type in COUPON_TYPES) || !Number.isFinite(value) || value <= 0) redirect("/admin/coupons?error=fields");
   if (type === "percent_mrp" && value > 90) redirect("/admin/coupons?error=fields");
-  if (await prisma.coupon.findUnique({ where: { code } })) redirect("/admin/coupons?error=exists");
+  if ((await prisma.coupon.findUnique({ where: { code } })) || (await prisma.affiliate.findUnique({ where: { code } }))) redirect("/admin/coupons?error=exists");
 
   const maxUses = Number.parseInt(s(fd, "maxUses"), 10);
   const perUser = Number.parseInt(s(fd, "perUserLimit"), 10);

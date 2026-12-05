@@ -1,5 +1,6 @@
 export const COMPANY = {
   brand: "Techy Recruit Academy",
+  tagline: "Learn. Upskill. Be Industry-Ready.",
   legalName: "TOPGALLANT TECHYRECRUIT (OPC) PRIVATE LIMITED",
   gstin: "29AAHCT5706A1ZH",
   gstState: "Karnataka",

@@ -68,7 +68,8 @@ export default function Home() {
         <section className="relative mt-6 overflow-hidden rounded-3xl bg-coral px-6 py-12 sm:px-10">
           <div aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#F4897E]" />
           <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white">Built by Techy Recruit&apos;s Hiring Team • Launching Soon</span>
-          <h1 className="relative mt-4 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">
+          <p className="relative mt-4 font-display text-xl font-bold text-navy sm:text-2xl">{COMPANY.tagline}</p>
+          <h1 className="relative mt-2 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">
             <T hi="Seekho woh skills jo recruiters actually hire karte hain." en="Learn the exact skills recruiters actually hire for." />
           </h1>
           <p className="relative mt-3 max-w-2xl text-lg leading-relaxed">
