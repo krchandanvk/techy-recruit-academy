@@ -467,3 +467,15 @@ model ReminderLog {
   @@unique([userId, key])
   @@index([sentAt])
 }
+
+/// "Launch pe batana": people waiting for a course that isn't ready yet.
+model Waitlist {
+  id         String    @id @default(cuid())
+  email      String
+  courseNum  Int
+  createdAt  DateTime  @default(now())
+  notifiedAt DateTime?
+
+  @@unique([email, courseNum])
+  @@index([courseNum])
+}

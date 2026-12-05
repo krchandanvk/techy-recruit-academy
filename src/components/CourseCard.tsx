@@ -5,7 +5,7 @@ import { getCategory } from "@/data/courses";
 import { SINGLE } from "@/lib/pricing";
 import { Money } from "@/components/Money";
 
-export function CourseCard({ course }: { course: Course }) {
+export function CourseCard({ course, ready = true }: { course: Course; ready?: boolean }) {
   const cat = getCategory(course.category);
   return (
     <article className="card flex flex-col gap-3 p-5">
@@ -13,7 +13,11 @@ export function CourseCard({ course }: { course: Course }) {
         <span className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: cat.tint, color: cat.text }}>
           {cat.name}
         </span>
-        <span className="text-xs text-ink-3">#{course.num}</span>
+        {ready ? (
+          <span className="text-xs text-ink-3">#{course.num}</span>
+        ) : (
+          <span className="rounded-full bg-[#FEF3C7] px-2.5 py-1 text-xs font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>
+        )}
       </div>
       <h3 className="min-h-11 font-display text-[17px] font-bold leading-snug">
         <Link href={`/courses/${course.slug}`} className="hover:underline">
@@ -39,7 +43,7 @@ export function CourseCard({ course }: { course: Course }) {
           href={`/courses/${course.slug}`}
           className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white"
         >
-          <T hi="Details dekho" en="View details" />
+          {ready ? <T hi="Details dekho" en="View details" /> : <T hi="Launch pe batana" en="Notify me" />}
         </Link>
       </div>
     </article>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { T } from "@/components/T";
 import Link from "next/link";
 import { StaffCourseLink } from "@/components/StaffCourseLink";
+import { WaitlistForm } from "@/components/WaitlistForm";
+import { getReadyNums } from "@/lib/availability";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
@@ -9,6 +11,9 @@ import { SINGLE, tier } from "@/lib/pricing";
 import { Money } from "@/components/Money";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+
+// Static pages, refreshed every 5 minutes (and on admin publish) so "Coming soon" stays correct.
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return COURSES.map((c) => ({ slug: c.slug }));
@@ -27,6 +32,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const cat = getCategory(course.category);
   const paths = CAREER_PATHS.filter((p) => p.courseNums.includes(course.num));
   const pathTier = tier("career_path");
+  const ready = (await getReadyNums()).includes(course.num);
 
   return (
     <>
@@ -38,6 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <div className="mt-3 flex flex-wrap items-start gap-6">
           <div className="min-w-0 flex-[999_1_560px]">
             <span className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: cat.tint, color: cat.text }}>{cat.name} · #{course.num}</span>
+            {!ready && <span className="ml-2 rounded-full bg-[#FEF3C7] px-2.5 py-1 text-xs font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
             <h1 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">{course.title}</h1>
             <p className="mt-2 text-ink-2"><T hi="Kis ke liye:" en="Who it is for:" /> {course.audience}</p>
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -90,7 +97,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <div className="font-display text-2xl font-bold"><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /> <span className="text-sm font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span></div>
                 <div className="text-xs text-ink-2"><T hi="Certificate free · checkout pe koi extra tax nahi" en="Free certificate · no extra tax at checkout" /></div>
               </div>
-              {PAYMENTS ? (
+              {!ready ? (
+                <>
+                  <p className="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
+                    <T hi="Yeh course abhi ban raha hai, isliye abhi khareed nahi sakte. Launch hote hi isi price pe milega." en="This course is still being built, so it can't be bought yet. It launches at this price." />
+                  </p>
+                  <WaitlistForm courseNum={course.num} />
+                </>
+              ) : PAYMENTS ? (
                 <Link href={`/checkout?plan=single&course=${course.slug}`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-coral-dark font-bold text-white">
                   <T hi="Abhi enroll karo" en="Enroll now" />
                 </Link>

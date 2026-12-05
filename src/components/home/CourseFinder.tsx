@@ -135,7 +135,8 @@ function MultiChips({ name, options, value, max, onChange }: { name: string; opt
 
 const MAX_INTERESTS = 3;
 
-export function CourseFinder() {
+export function CourseFinder({ ready = [], pathsOpen = [], bundlesOpen = false }: { ready?: number[]; pathsOpen?: string[]; bundlesOpen?: boolean }) {
+  const isReady = (num: number) => ready.includes(num);
   const [stage, setStage] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
   const [goal, setGoal] = useState("");
@@ -166,10 +167,11 @@ export function CourseFinder() {
     ? picked.key === suggestionKey
       ? picked.nums
       : result.skillOnly
-        ? [result.courses[0].num]
-        : result.courses.map((c) => c.num)
+        ? result.courses.filter((c) => isReady(c.num)).slice(0, 1).map((c) => c.num)
+        : result.courses.filter((c) => isReady(c.num)).map((c) => c.num)
     : [];
   const toggle = (num: number) => {
+    if (!isReady(num)) return;
     const next = chosen.includes(num) ? chosen.filter((n) => n !== num) : [...chosen, num];
     setPicked({ key: suggestionKey, nums: result ? result.courses.map((c) => c.num).filter((n) => next.includes(n)) : next });
   };
@@ -179,7 +181,10 @@ export function CourseFinder() {
   const chosenCourses = result ? result.courses.filter((c) => chosen.includes(c.num)) : [];
   const totalWeeks = chosenCourses.reduce((n, c) => n + paced(c.weeks), 0);
   const n = chosenCourses.length;
-  const fullPath = !!result && n === result.courses.length;
+  // The Career Course bundle is sold only when every course in it is ready.
+  const pathOpen = !!result && pathsOpen.includes(result.main.slug);
+  const fullPath = pathOpen && !!result && n === result.courses.length;
+  const readyInPath = result ? result.courses.filter((c) => isReady(c.num)).length : 0;
   const singlesInr = n * SINGLE_INR;
   const singlesUsd = n * SINGLE_USD;
   const singlesHref = `/checkout?plan=single&courses=${chosenCourses.map((c) => c.slug).join(",")}`;
@@ -232,12 +237,14 @@ export function CourseFinder() {
               <ul className="mt-2 space-y-2">
                 {result.courses.map((c, i) => {
                   const on = chosen.includes(c.num);
+                  const ok = isReady(c.num);
                   return (
                     <li key={c.num}>
-                      <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${on ? "border-coral bg-navy" : "border-navy-3 hover:border-coral"}`}>
-                        <input type="checkbox" checked={on} onChange={() => toggle(c.num)} className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
+                      <label className={`flex items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${!ok ? "cursor-not-allowed border-navy-3 opacity-70" : on ? "cursor-pointer border-coral bg-navy" : "cursor-pointer border-navy-3 hover:border-coral"}`}>
+                        <input type="checkbox" checked={on} disabled={!ok} onChange={() => toggle(c.num)} className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
                         <span className="flex-1">
                           <span className="font-semibold text-white">{i + 1}. {c.title}</span>
+                          {!ok && <span className="ml-2 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
                           <span className="block text-[#C9CCE6]">
                             {paced(c.weeks)} <T hi="hafte" en="weeks" /> <T hi={`(roz ${TIME_LABEL[time]?.hi})`} en={`(${TIME_LABEL[time]?.en} a day)`} /> · {c.level}
                           </span>
@@ -260,7 +267,11 @@ export function CourseFinder() {
               )}
 
               {n === 0 ? (
-                <p className="mt-5 rounded-xl border border-navy-3 p-4 text-sm text-[#E2E4F3]"><T hi="Kam se kam ek course pe tick lagao." en="Tick at least one course." /></p>
+                <p className="mt-5 rounded-xl border border-navy-3 p-4 text-sm text-[#E2E4F3]">
+                  {readyInPath === 0
+                    ? <T hi="Is field ke courses abhi ban rahe hain. Kisi course ke 'Details' pe jaake 'Launch pe batana' dabao, launch pe email aayega." en="Courses in this field are still being built. Open a course's 'Details' and tap 'Notify me' to get an email at launch." />
+                    : <T hi="Kam se kam ek course pe tick lagao." en="Tick at least one course." />}
+                </p>
               ) : (
                 <div className="mt-5 space-y-3">
                   {fullPath && (
@@ -290,7 +301,7 @@ export function CourseFinder() {
                         {n > 1 && <>({fmtInr(SINGLE_INR)} × {n}) · </>}<T hi="GST shamil" en="incl. GST" />
                       </span>
                     </p>
-                    {!fullPath && result.courses.length - n > 0 && singlesInr + SINGLE_INR >= PATH_INR && (
+                    {pathOpen && !fullPath && result.courses.length - n > 0 && singlesInr + SINGLE_INR >= PATH_INR && (
                       <p className="mt-1 text-sm text-ink-2">
                         <T
                           hi={<>Sirf <strong>{fmtInr(PATH_INR - singlesInr)}</strong> aur mein poora path: saare {result.courses.length} courses, 1 saal access aur career guidance.</>}
@@ -319,7 +330,12 @@ export function CourseFinder() {
                   ))}
                 </p>
               )}
-              {result.mixed && (
+              {!pathOpen && readyInPath > 0 && (
+                <p className="mt-3 text-sm text-[#C9CCE6]">
+                  <T hi={`Poora ${result.main.name} Career Course (bundle) tab milega jab iske saare courses ready ho jayenge. Abhi ${readyInPath} course ready hai.`} en={`The full ${result.main.name} Career Course bundle opens when all its courses are ready. ${readyInPath} ready now.`} />
+                </p>
+              )}
+              {bundlesOpen && result.mixed && (
                 <p className="mt-2 text-sm text-[#C9CCE6]">
                   <T
                     hi={<>Alag-alag fields chuni hain? <strong className="text-white">Pick Any 10</strong> mein in sab fields ke courses mix karke le sakte ho.</>}
@@ -332,9 +348,11 @@ export function CourseFinder() {
                   <strong className="text-white"><T hi="Aapke liye tip:" en="Tip for you:" /></strong> <T {...STAGE_TIP[stage]} />
                 </p>
               )}
+{bundlesOpen && (
               <p className="mt-3 text-xs text-[#C9CCE6]">
                 <T hi="Zyada courses chahiye? Pick Any 10:" en="Want more courses? Pick Any 10:" /> <Money inr={pick10.inr.final} usd={pick10.usd.final} /> (1 <T hi="saal" en="year" />) · <T hi={`Saare ${COURSES.length} courses, All-Access:`} en={`All ${COURSES.length} courses, All-Access:`} /> <Money inr={all.inr.final} usd={all.usd.final} /> (2 <T hi="saal" en="years" />). <T hi="Saare prices GST shamil." en="All prices incl. GST." />
               </p>
+              )}
               <p className="mt-3 text-sm">
                 <Link href={`/career-courses#${result.main.slug}`} className="font-semibold text-white underline-offset-2 hover:underline"><T hi="Career Course ki poori details dekho" en="See full Career Course details" /></Link>
               </p>

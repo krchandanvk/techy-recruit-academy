@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CourseCard } from "@/components/CourseCard";
 import { CATEGORIES, COURSES } from "@/data/courses";
+import { getReadyNums } from "@/lib/availability";
 
 export const metadata: Metadata = { title: `All ${COURSES.length} Courses` };
 
@@ -14,6 +15,9 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   if (category) list = list.filter((c) => c.category === category);
   if (query) list = list.filter((c) => c.title.toLowerCase().includes(query) || c.modules.join(" ").toLowerCase().includes(query));
   const activeCat = CATEGORIES.find((c) => c.id === category);
+  // ready courses first, "coming soon" after
+  const ready = new Set(await getReadyNums());
+  list = [...list].sort((a, b) => Number(ready.has(b.num)) - Number(ready.has(a.num)) || a.num - b.num);
 
   return (
     <>
@@ -34,9 +38,9 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             </Link>
           ))}
         </nav>
-        <p className="mt-4 text-sm text-ink-2">{list.length} courses</p>
+        <p className="mt-4 text-sm text-ink-2">{list.length} courses · <T hi={`${list.filter((c) => ready.has(c.num)).length} abhi available, baaki jald aa rahe hain`} en={`${list.filter((c) => ready.has(c.num)).length} available now, the rest coming soon`} /></p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((c) => <CourseCard key={c.num} course={c} />)}
+          {list.map((c) => <CourseCard key={c.num} course={c} ready={ready.has(c.num)} />)}
         </div>
         {list.length === 0 && (
           <p className="card mt-4 p-6 text-center text-ink-2"><T hi="Koi course nahi mila. Doosra keyword try karo." en="No courses found. Try another keyword." /></p>

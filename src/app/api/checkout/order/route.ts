@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser, isStaff } from "@/lib/auth";
 import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
+import { purchaseAllowed } from "@/lib/availability";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
 import { COMPANY } from "@/lib/company";
@@ -28,6 +29,10 @@ export async function POST(req: NextRequest) {
 
   const purchase = await resolvePurchase({ planCode: String(body.planCode ?? ""), courseSlug: body.courseSlug, courseSlugs: parseCourseSlugs(body.courseSlugs), pathSlug: body.pathSlug });
   if (!purchase) return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  // Only courses that are published and have lessons can be sold (bundles: see lib/availability).
+  if (!(await purchaseAllowed(purchase.plan.type, purchase.courseNums, purchase.pathSlug))) {
+    return NextResponse.json({ error: "not_available_yet" }, { status: 400 });
+  }
 
   // Price always comes from the database, never from the browser. v2 prices
   // are FINAL and already include 18% GST; nothing is added on top.

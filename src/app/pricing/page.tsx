@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { PricingTable } from "@/components/PricingTable";
+import { getAvailability } from "@/lib/availability";
+
+export const revalidate = 300;
 import { gstFromInclusive, inr, TIERS } from "@/lib/pricing";
 import { T } from "@/components/T";
 import { COURSES } from "@/data/courses";
@@ -10,7 +13,7 @@ export const metadata: Metadata = { title: "Pricing" };
 
 const PRICE_INR: Record<string, number> = { single: 699, career_path: 2396, pick_10: 4990, all_access: 19950 };
 
-export default function PricingPage() {
+export default async function PricingPage() {
   return (
     <>
       <SiteHeader active="/pricing" />
@@ -20,7 +23,7 @@ export default function PricingPage() {
           <T hi="Har plan mein free certificate. Jo price dikhta hai wahi final payment hai: 18% GST pehle se shamil hai, checkout pe kuch extra nahi." en="Every plan includes a free certificate. The price you see is what you pay: 18% GST is already included, nothing is added at checkout." />
         </p>
 
-        <PricingTable heading={false} />
+        <PricingTable heading={false} bundlesOpen={(await getAvailability()).bundlesOpen} />
 
         <section className="card mt-6 p-6">
           <h2 className="font-display text-lg font-bold"><T hi="Kaise kharidein" en="How to buy" /></h2>

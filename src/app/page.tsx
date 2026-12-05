@@ -8,6 +8,10 @@ import { SINGLE } from "@/lib/pricing";
 import { Money } from "@/components/Money";
 import { PricingTable } from "@/components/PricingTable";
 import { T } from "@/components/T";
+import { getAvailability } from "@/lib/availability";
+
+// Refreshed every 5 minutes (and on admin publish) so "Coming soon" stays correct.
+export const revalidate = 300;
 
 type B = { hi: string; en: string };
 
@@ -57,7 +61,9 @@ const TRUST: { t: B; d: B; href: string; label: B }[] = [
   { t: { hi: "Likhi hui policies", en: "Written policies" }, d: { hi: "Refund, delivery aur privacy ke saaf niyam, aur shikayat ke liye Grievance Officer.", en: "Clear refund, delivery and privacy rules, and a Grievance Officer for complaints." }, href: "/legal/refund", label: { hi: "Refund policy", en: "Refund policy" } },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const avail = await getAvailability();
+  const readySet = new Set(avail.ready);
   const launch = PHASE1_NUMS.map(byNum);
 
   return (
@@ -132,7 +138,7 @@ export default function Home() {
           </div>
         </section>
 
-        <CourseFinder />
+        <CourseFinder ready={avail.ready} pathsOpen={avail.pathsOpen} bundlesOpen={avail.bundlesOpen} />
 
         {/* Launch courses */}
         <section className="mt-16">
@@ -141,7 +147,7 @@ export default function Home() {
             <Link href="/courses" className="text-sm font-semibold text-coral-text"><T hi={`Saare ${COURSES.length} courses dekho`} en={`See all ${COURSES.length} courses`} /></Link>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {launch.map((c) => <CourseCard key={c.num} course={c} />)}
+            {launch.map((c) => <CourseCard key={c.num} course={c} ready={readySet.has(c.num)} />)}
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
@@ -152,7 +158,7 @@ export default function Home() {
           </div>
         </section>
 
-        <PricingTable id="pricing" />
+        <PricingTable id="pricing" bundlesOpen={avail.bundlesOpen} />
 
         {/* Trust */}
         <section aria-labelledby="trust-title" className="mt-16 grid gap-8 rounded-3xl bg-white p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr]">

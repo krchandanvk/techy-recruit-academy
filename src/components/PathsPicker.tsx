@@ -13,18 +13,19 @@ const SINGLE_INR = 699, SINGLE_USD = 8.99, PATH_INR = 2396;
 const fmtInr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const fmtUsd = (n: number) => "$" + n.toFixed(2);
 
-export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments: boolean }) {
+export function PathsPicker({ paths, payments, ready = [], pathsOpen = [] }: { paths: PickerPath[]; payments: boolean; ready?: number[]; pathsOpen?: string[] }) {
+  const isReady = (num: number) => ready.includes(num);
   const [chosen, setChosen] = useState<number[]>([]);
   const all = new Map(paths.flatMap((p) => p.courses.map((c) => [c.num, c] as const)));
   const full = chosen.length >= MAX;
 
   const toggle = (num: number) =>
-    setChosen((cur) => (cur.includes(num) ? cur.filter((n) => n !== num) : cur.length >= MAX ? cur : [...cur, num]));
+    isReady(num) && setChosen((cur) => (cur.includes(num) ? cur.filter((n) => n !== num) : cur.length >= MAX ? cur : [...cur, num]));
 
   const picked = chosen.map((n) => all.get(n)!).filter(Boolean);
   const n = picked.length;
   // A selection that covers a whole path is cheaper (or richer) as the Career Course plan.
-  const coveredPath = paths.find((p) => p.courses.every((c) => chosen.includes(c.num)));
+  const coveredPath = paths.find((p) => pathsOpen.includes(p.slug) && p.courses.every((c) => chosen.includes(c.num)));
   const checkoutHref = `/checkout?plan=single&courses=${picked.map((c) => c.slug).join(",")}`;
 
   return (
@@ -46,7 +47,8 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
             <ol className="mt-3 space-y-1">
               {p.courses.map((c, i) => {
                 const on = chosen.includes(c.num);
-                const blocked = !on && full;
+                const ok = isReady(c.num);
+                const blocked = !ok || (!on && full);
                 return (
                   <li key={c.num}>
                     <div className={`flex items-center gap-3 rounded-lg px-1 py-1.5 text-sm ${on ? "bg-coral-tint" : ""}`}>
@@ -62,6 +64,7 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
                       ) : null}
                       <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-coral-tint text-xs font-bold text-coral-text">{i + 1}</span>
                       <Link href={`/courses/${c.slug}`} className="hover:underline">{c.title}</Link>
+                      {!ok && <span className="flex-none rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
                       <span className="ml-auto flex-none text-xs text-ink-3">{c.weeks} <T hi="hafte" en="weeks" /></span>
                     </div>
                   </li>
@@ -69,12 +72,20 @@ export function PathsPicker({ paths, payments }: { paths: PickerPath[]; payments
               })}
             </ol>
             <p className="mt-3 text-sm text-ink-2">Roles: {p.roles}</p>
-            {payments && (
+            {payments && pathsOpen.includes(p.slug) && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={`/checkout?plan=career_path&path=${p.slug}`} className="inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">
                   <T hi="Yeh Career Course lo" en="Get this Career Course" />
                 </Link>
               </div>
+            )}
+            {payments && !pathsOpen.includes(p.slug) && (
+              <p className="mt-4 rounded-xl bg-[#FEF3C7] px-3 py-2 text-sm text-[#92400E]">
+                <T
+                  hi={`Poora Career Course (bundle) tab milega jab iske saare courses ready honge. Abhi ${p.courses.filter((c) => isReady(c.num)).length} / ${p.courses.length} ready. Ready courses upar tick karke alag le sakte ho.`}
+                  en={`The full Career Course bundle opens when all its courses are ready. ${p.courses.filter((c) => isReady(c.num)).length} / ${p.courses.length} ready now. You can tick ready courses above and buy them singly.`}
+                />
+              </p>
             )}
           </section>
         ))}

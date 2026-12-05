@@ -6,6 +6,7 @@ import { creditsLeft } from "@/lib/orders";
 import { AppShell } from "@/components/AppShell";
 import { T } from "@/components/T";
 import { CATEGORIES, COURSES } from "@/data/courses";
+import { getReadyNums } from "@/lib/availability";
 import { STUDENT_NAV } from "../nav";
 import { chooseCourse } from "./actions";
 import { fmtDate } from "@/lib/dates";
@@ -31,6 +32,7 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
     prisma.planCredit.findFirst({ where: { userId: user.id, expiryAt: { gt: now } }, orderBy: { expiryAt: "asc" } }),
   ]);
   const owned = new Set(active.map((a) => a.courseNum));
+  const ready = new Set(await getReadyNums());
   const allPlan = left === 0 ? await prisma.plan.findUnique({ where: { code: "all_access" } }) : null;
   const allUp = allPlan ? await quoteUpgrade(user.id, allPlan, COURSES.map((c) => c.num)) : null;
   const fmt = fmtDate;
@@ -80,6 +82,8 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
                 </div>
                 {owned.has(c.num) ? (
                   <span className="shrink-0 rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-semibold text-[#166534]"><T hi="Aapke paas hai" en="Owned" /></span>
+                ) : !ready.has(c.num) ? (
+                  <span className="shrink-0 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-semibold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>
                 ) : (
                   <form action={chooseCourse}>
                     <input type="hidden" name="num" value={c.num} />

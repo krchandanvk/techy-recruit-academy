@@ -1,5 +1,6 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/availability";
 import { redirect } from "next/navigation";
 import { importCourseContent } from "@/lib/content-import";
 import type { CourseStatus } from "@prisma/client";
@@ -13,6 +14,9 @@ const int = (fd: FormData, k: string) => Number.parseInt(s(fd, k), 10);
 async function done(courseNum: number) {
   revalidatePath(`/admin/courses/${courseNum}`);
   revalidatePath("/admin/courses");
+  // publish/unpublish and lesson changes decide what the public site can sell
+  revalidateTag(CATALOG_TAG);
+  revalidatePath("/", "layout");
 }
 
 async function courseOfModule(moduleId: string) {

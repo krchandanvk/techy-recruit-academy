@@ -4,12 +4,15 @@ import { PathsPicker } from "@/components/PathsPicker";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CAREER_PATHS, byNum } from "@/data/courses";
 import { Money } from "@/components/Money";
+import { getAvailability } from "@/lib/availability";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
 export const metadata: Metadata = { title: "Career Courses" };
+export const revalidate = 300;
 
-export default function CareerPathsPage() {
+export default async function CareerPathsPage() {
+  const avail = await getAvailability();
   return (
     <>
       <SiteHeader active="/career-courses" />
@@ -23,6 +26,8 @@ export default function CareerPathsPage() {
         </p>
         <PathsPicker
           payments={PAYMENTS}
+          ready={avail.ready}
+          pathsOpen={avail.pathsOpen}
           paths={CAREER_PATHS.map((p) => ({
             slug: p.slug, name: p.name, interest: p.interest, roles: p.roles,
             courses: p.courseNums.map((n) => { const c = byNum(n); return { num: c.num, slug: c.slug, title: c.title, weeks: c.weeks }; }),

@@ -40,7 +40,15 @@ function Price({ t, big = false }: { t: Tier; big?: boolean }) {
   );
 }
 
-function Cta({ t, full = false }: { t: Tier; full?: boolean }) {
+function Cta({ t, full = false, bundlesOpen = true }: { t: Tier; full?: boolean; bundlesOpen?: boolean }) {
+  // Pick Any 10 and All-Access open once enough courses are ready (see lib/availability).
+  if (!bundlesOpen && (t.href.includes("plan=pick_10") || t.href.includes("plan=all_access"))) {
+    return (
+      <span className={`inline-flex min-h-11 items-center justify-center rounded-xl bg-[#FEF3C7] px-4 text-sm font-bold text-[#92400E] ${full ? "w-full" : ""}`}>
+        <T hi="Jald aa raha hai" en="Coming soon" />
+      </span>
+    );
+  }
   const cls = t.isFeatured ? "bg-coral-dark text-white" : "border-2 border-navy bg-white text-navy";
   return (
     <Link href={PAYMENTS ? t.href : t.href.startsWith("/checkout") ? "/login" : t.href}
@@ -51,7 +59,7 @@ function Cta({ t, full = false }: { t: Tier; full?: boolean }) {
 }
 
 /** Pricing section: desktop table (md+) and stacked cards (mobile), INR/USD switch in the header. */
-export function PricingTable({ heading = true, id }: { heading?: boolean; id?: string }) {
+export function PricingTable({ heading = true, id, bundlesOpen = true }: { heading?: boolean; id?: string; bundlesOpen?: boolean }) {
   return (
     <section id={id} aria-labelledby="pricing-title" className="mt-16 scroll-mt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -92,7 +100,7 @@ export function PricingTable({ heading = true, id }: { heading?: boolean; id?: s
                 <td className="p-4"><Price t={t} /></td>
                 <td className="p-4 font-semibold"><Money inr={t.inr.perCourse} usd={t.usd.perCourse} /></td>
                 <td className="p-4 text-xs text-ink-3"><Money inr={t.inr.perMonth} usd={t.usd.perMonth} /></td>
-                <td className="p-4"><Cta t={t} /></td>
+                <td className="p-4"><Cta t={t} bundlesOpen={bundlesOpen} /></td>
               </tr>
             ))}
           </tbody>
@@ -115,7 +123,7 @@ export function PricingTable({ heading = true, id }: { heading?: boolean; id?: s
               <T hi="Ek course" en="Per course" />: <strong><Money inr={t.inr.perCourse} usd={t.usd.perCourse} /></strong> · <Money inr={t.inr.perMonth} usd={t.usd.perMonth} />
             </p>
             <div className="mt-3"><Perks t={t} /></div>
-            <div className="mt-4"><Cta t={t} full /></div>
+            <div className="mt-4"><Cta t={t} full bundlesOpen={bundlesOpen} /></div>
           </li>
         ))}
       </ul>

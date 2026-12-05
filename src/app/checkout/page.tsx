@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser, isStaff } from "@/lib/auth";
 import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
+import { purchaseAllowed } from "@/lib/availability";
 import { paymentsEnabled } from "@/lib/razorpay";
 import { quoteUpgrade } from "@/lib/upgrade";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
@@ -54,6 +55,23 @@ export default async function CheckoutPage({
 
   const r = await resolvePurchase({ planCode: code, courseSlug: sp.course, courseSlugs, pathSlug: sp.path });
   if (!r) notFound();
+  if (!(await purchaseAllowed(r.plan.type, r.courseNums, r.pathSlug))) {
+    return (
+      <>
+        <SiteHeader />
+        <main className="mx-auto max-w-xl px-4">
+          <div className="card mt-10 p-6">
+            <h1 className="font-display text-2xl font-bold"><T hi="Yeh abhi available nahi hai" en="Not available yet" /></h1>
+            <p className="mt-2 text-ink-2">
+              <T hi="Isme ek ya zyada courses abhi ban rahe hain, isliye abhi khareed nahi sakte. Course page pe 'Launch pe batana' dabao, ready hote hi email aayega." en="One or more courses in this are still being built, so it can't be bought yet. Tap 'Notify me' on the course page and we'll email you when it's ready." />
+            </p>
+            <Link href="/courses" className="mt-4 inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Ready courses dekho" en="See ready courses" /></Link>
+          </div>
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
   const up = r.qty === 1 ? await quoteUpgrade(user.id, r.plan, r.courseNums) : null;
   const first = { label: r.label, courseNums: r.courseNums };
   const option = {
