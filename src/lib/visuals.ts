@@ -150,8 +150,8 @@ function wrapSvgText(text: string, max: number): string[] {
 }
 
 function renderMindmap(d: Mindmap): string {
-  // Wide screens: radial SVG. Phones: a vertical tree (same content).
-  const W = 760, H = 460, cx = W / 2, cy = H / 2, rx = 255, ry = 165;
+  // Wide containers: radial SVG. Narrow (phones): a vertical tree with the same content.
+  const W = 580, H = 440, cx = W / 2, cy = H / 2, rx = 190, ry = 150, boxW = 172;
   const n = d.branches.length;
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="vx-mind-svg" role="img" aria-label="${esc(d.center)}">`;
   const nodes: string[] = [];
@@ -160,23 +160,21 @@ function renderMindmap(d: Mindmap): string {
     const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
     const c = BRANCH_COLORS[i % 6];
     svg += `<path d="M${cx},${cy} Q${(cx + x) / 2},${cy} ${x},${y}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" class="vx-step" style="--i:${i}"/>`;
-    const lines = wrapSvgText(b.label, 18);
-    const kids = (b.children ?? []).slice(0, 4);
-    const boxH = 22 + lines.length * 18 + (kids.length ? 6 + kids.length * 16 : 0);
-    const boxW = 190;
-    const bx = Math.max(6, Math.min(W - boxW - 6, x - boxW / 2)), by = Math.max(6, Math.min(H - boxH - 6, y - boxH / 2));
-    let t = `<g class="vx-step" style="--i:${i}"><rect x="${bx}" y="${by}" width="${boxW}" height="${boxH}" rx="14" fill="${BRANCH_TINTS[i % 6]}" stroke="${c}" stroke-width="2"/>`;
-    lines.forEach((l, k) => { t += `<text x="${bx + boxW / 2}" y="${by + 24 + k * 18}" text-anchor="middle" font-weight="700" font-size="15" fill="#1E2148">${esc(l)}</text>`; });
-    kids.forEach((k, j) => {
-      const short = k.length > 26 ? k.slice(0, 25) + "…" : k;
-      t += `<text x="${bx + 12}" y="${by + 24 + lines.length * 18 + 4 + j * 16}" font-size="12" fill="#3F4366">• ${esc(short)}</text>`;
-    });
+    const lines = wrapSvgText(b.label, 16);
+    const kids = (b.children ?? []).slice(0, 4).map((k) => wrapSvgText(k, 21).slice(0, 2));
+    const kidLines = kids.reduce((m, k) => m + k.length, 0);
+    const boxH = 16 + lines.length * 20 + (kids.length ? 4 + kidLines * 16 : 0);
+    const bx = Math.max(4, Math.min(W - boxW - 4, x - boxW / 2)), by = Math.max(4, Math.min(H - boxH - 4, y - boxH / 2));
+    let t = `<g class="vx-step" style="--i:${i}"><rect x="${bx}" y="${by}" width="${boxW}" height="${boxH}" rx="14" fill="${BRANCH_TINTS[i % 6]}" stroke="${c}" stroke-width="2.5"/>`;
+    lines.forEach((l, k) => { t += `<text x="${bx + boxW / 2}" y="${by + 25 + k * 20}" text-anchor="middle" font-weight="700" font-size="17" fill="#1E2148">${esc(l)}</text>`; });
+    let ky = by + 25 + lines.length * 20;
+    kids.forEach((k) => k.forEach((l, j) => { t += `<text x="${bx + 10}" y="${ky}" font-size="13.5" fill="#3F4366">${j === 0 ? "• " : "\u00a0\u00a0"}${esc(l)}</text>`; ky += 16; }));
     nodes.push(t + "</g>");
   });
-  const cl = wrapSvgText(d.center, 14);
+  const cl = wrapSvgText(d.center, 13);
   svg += nodes.join("");
-  svg += `<g><ellipse cx="${cx}" cy="${cy}" rx="88" ry="${30 + cl.length * 9}" fill="#1E2148"/>`;
-  cl.forEach((l, k) => { svg += `<text x="${cx}" y="${cy + 6 - ((cl.length - 1) * 19) / 2 + k * 19}" text-anchor="middle" font-weight="700" font-size="17" fill="#fff">${esc(l)}</text>`; });
+  svg += `<g><ellipse cx="${cx}" cy="${cy}" rx="82" ry="${28 + cl.length * 10}" fill="#1E2148"/>`;
+  cl.forEach((l, k) => { svg += `<text x="${cx}" y="${cy + 6 - ((cl.length - 1) * 20) / 2 + k * 20}" text-anchor="middle" font-weight="700" font-size="18" fill="#fff">${esc(l)}</text>`; });
   svg += `</g></svg>`;
 
   const tree = `<div class="vx-mind-tree"><p class="vx-mind-center">${inline(d.center)}</p><ul>${d.branches
