@@ -199,11 +199,11 @@ function renderFlowchart(d: Flowchart): string {
         })
         .join("");
       const arrow = li < levels.length - 1 ? `<div class="vx-arrow vx-step" aria-hidden="true" style="--i:${order.indexOf(lvl[0])}"></div>` : "";
-      return `<div class="vx-level">${boxes}</div>${arrow}`;
+      return `<div class="vx-level${lvl.length > 1 ? " vx-multi" : ""}">${boxes}</div>${arrow}`;
     })
     .join("");
   const replay = d.animate ? `<button type="button" class="vx-replay" data-replay>↻ Replay</button>` : "";
-  return `<figure class="vx vx-flow ${dir}" ${d.animate ? 'data-fx="anim"' : "data-fx"}>${replay}<div class="vx-flow-inner">${rows}</div></figure>`;
+  return `<figure class="vx vx-flow ${dir}${d.animate ? " vx-has-replay" : ""}" ${d.animate ? 'data-fx="anim"' : "data-fx"}>${replay}<div class="vx-flow-inner">${rows}</div></figure>`;
 }
 
 function renderComic(d: Comic): string {

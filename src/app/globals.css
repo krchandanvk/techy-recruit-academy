@@ -123,6 +123,8 @@ html[data-cur="usd"] .inr-only { display: none; }
 .vx-start, .vx-end { border-radius: 999px; background: #1e2148; color: #fff; box-shadow: none; }
 .vx-end { background: #15803d; border-color: #15803d; }
 .vx-decision { background: #fef3c7; border-color: #b45309; box-shadow: 0 2px 0 #b45309; border-style: dashed; }
+.vx-multi { border: 2px dashed #cfd3e6; border-radius: 14px; padding: 0.6rem; background: #fff8; }
+.vx-has-replay { padding-top: 2.6rem; }
 .vx-edge { display: block; width: fit-content; margin: 0 auto 0.25rem; font-size: 0.75rem; font-weight: 700; background: #fdedea; color: #b83b2d; border-radius: 999px; padding: 0 0.5rem; }
 .vx-arrow { width: 3px; height: 1.6rem; background: #1e2148; position: relative; margin: 0.3rem 0 0.55rem; }
 .vx-arrow::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #1e2148; border-bottom: 0; }
