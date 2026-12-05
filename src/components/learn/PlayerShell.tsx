@@ -74,6 +74,11 @@ export function PlayerShell({
                 </li>
               ))}
             </ol>
+            {access === "full" && (
+              <Link href={`/test/${course.slug}`} className="mt-3 flex items-center gap-2 rounded-xl border border-coral bg-coral-tint px-3 py-2.5 text-sm font-bold text-coral-text no-underline hover:bg-white">
+                <span aria-hidden="true">🎓</span> <T hi="Final test aur certificate" en="Final test and certificate" />
+              </Link>
+            )}
           </details>
         </nav>
         <main id="main" className="min-w-0">{children}</main>

@@ -9,7 +9,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/orders", label: "Orders & payments", icon: "cart" },
   { href: "/admin/coupons", label: "Coupons", icon: "tag" },
   { href: "/admin/affiliates", label: "Affiliates", icon: "link" },
-  { href: "/admin/certificates", label: "Certificates", icon: "award", soon: true },
+  { href: "/admin/certificates", label: "Certificates", icon: "award" },
   { href: "/admin/settings", label: "Settings", icon: "settings", soon: true },
 ];
 

@@ -168,3 +168,56 @@ html[data-cur="usd"] .inr-only { display: none; }
   .vx-replay { display: none; }
 }
 @media print { .vx { display: none; } }
+
+/* ---------- Certificates (A4 landscape, 4 designs) ---------- */
+.cert { aspect-ratio: 297 / 210; width: 100%; container-type: inline-size; background: #fff; color: #1E2148; box-shadow: 0 10px 30px rgba(30,33,72,.12); border-radius: 6px; overflow: hidden; position: relative; }
+.cert-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4.5cqw 6cqw 3cqw; }
+.cert-head { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.cert-brand { display: flex; align-items: center; gap: 1.2cqw; text-align: left; color: #F07467; }
+.cert-brand svg { width: 3.6cqw; height: 3.6cqw; }
+.cert-brand-name { font-family: var(--font-display); font-weight: 700; font-size: 2cqw; color: #1E2148; line-height: 1.1; }
+.cert-brand-tag { font-size: 1.1cqw; color: #64748b; }
+.cert-badge { font-family: var(--font-display); font-weight: 700; font-size: 1.3cqw; padding: .5cqw 1.4cqw; border-radius: 99px; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+.cert-kicker { margin-top: 3.2cqw; font-family: var(--font-display); font-weight: 700; letter-spacing: .25em; text-transform: uppercase; font-size: 1.5cqw; color: #F07467; }
+.cert-presented { margin-top: 1.4cqw; font-size: 1.45cqw; color: #475569; }
+.cert-name { margin-top: .6cqw; font-family: var(--font-display); font-weight: 700; font-size: 4.6cqw; line-height: 1.1; }
+.cert-course { margin-top: .6cqw; font-family: var(--font-display); font-weight: 700; font-size: 2.7cqw; line-height: 1.15; max-width: 80%; }
+.cert-score { margin-top: 1.6cqw; font-size: 1.35cqw; color: #334155; }
+.cert-skills { margin-top: .9cqw; font-size: 1.1cqw; color: #64748b; max-width: 80%; }
+.cert-foot { margin-top: auto; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; text-align: left; }
+.cert-signature { font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive; font-size: 2.6cqw; line-height: 1; color: #1E2148; }
+.cert-sign-line { margin-top: .5cqw; border-top: 1px solid #94a3b8; padding-top: .4cqw; font-size: 1.15cqw; font-weight: 600; }
+.cert-sign-org { font-size: .95cqw; color: #64748b; }
+.cert-verify { display: flex; align-items: center; gap: 1.2cqw; }
+.cert-qr { width: 8.5cqw; height: 8.5cqw; }
+.cert-qr svg { width: 100%; height: 100%; }
+.cert-id { font-family: ui-monospace, monospace; font-size: 1.15cqw; font-weight: 700; }
+.cert-url { font-size: 1cqw; color: #64748b; }
+.cert-legal { margin-top: 1.2cqw; font-size: .8cqw; color: #94a3b8; max-width: 92%; }
+.cert-revoked::after { content: "REVOKED"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12cqw; font-weight: 800; color: rgba(185,28,28,.18); transform: rotate(-18deg); pointer-events: none; }
+
+/* Classic Navy: navy frame, coral accents */
+.cert-classic { border: 1.6cqw solid #1E2148; }
+.cert-classic .cert-inner { inset: .8cqw; border: 2px solid #F07467; }
+/* Modern Coral: coral side band */
+.cert-modern { background: linear-gradient(90deg, #F07467 0 3.2cqw, #fff 3.2cqw); }
+.cert-modern .cert-inner { left: 3.2cqw; align-items: flex-start; text-align: left; }
+.cert-modern .cert-course, .cert-modern .cert-skills { max-width: 90%; }
+.cert-modern .cert-kicker { color: #1E2148; }
+/* Minimal Clean: white, thin rule */
+.cert-minimal .cert-inner { inset: 2cqw; border-top: 3px solid #1E2148; border-bottom: 3px solid #1E2148; }
+.cert-minimal .cert-kicker { color: #1E2148; letter-spacing: .35em; }
+/* Premium Gold: cream, double gold frame */
+.cert-gold { background: radial-gradient(circle at 50% 40%, #FFFDF5, #FBF3DD); border: 1.2cqw solid #B8892B; }
+.cert-gold .cert-inner { inset: .7cqw; border: 3px double #D4AF37; }
+.cert-gold .cert-kicker, .cert-gold .cert-brand { color: #A0761B; }
+.cert-gold .cert-name { color: #3B2F12; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .cert, .cert * { visibility: visible; }
+  .cert { position: fixed; inset: 0; width: 297mm; height: 210mm; aspect-ratio: auto; box-shadow: none; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+}

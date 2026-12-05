@@ -402,6 +402,12 @@ model TestAttempt {
   passed       Boolean   @default(false)
   startedAt    DateTime  @default(now())
   submittedAt  DateTime?
+  answers      Int[]     @default([]) // picked option per question, in the original option order
+  optionOrders Json? // per question: the shuffled order the options were shown in
+  timeLimitSec Int       @default(1800)
+  blurCount    Int       @default(0) // times the test tab lost focus (CP-6)
+
+  @@index([userId, courseNum])
 }
 
 model Certificate {
@@ -414,8 +420,13 @@ model Certificate {
   score       Float
   distinction Boolean             @default(false)
   template    CertificateTemplate @default(CLASSIC)
-  status      String              @default("valid")
+  status      String              @default("valid") // valid | revoked
   issuedAt    DateTime            @default(now())
+  name        String              @default("") // learner's name as printed, fixed at issue
+  attemptId   String? // the final-test attempt that earned it
+  revokedNote String?
+
+  @@index([userId])
 }
 
 model AuditLog {
