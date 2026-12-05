@@ -29,6 +29,28 @@ LinkedIn headline mein lagbhag **220 characters** aate hain, par search result a
 | Career switch | Teacher → Instructional Designer \| Storyline · Canva · eLearning \| 8 yrs training experience |
 | Freelancer | Video Editor for YouTubers \| Premiere Pro · Reels \| 40+ creators served |
 
+```comic
+{
+ "panels": [
+  {
+   "character": "chintu",
+   "mood": "happy",
+   "say": "Maine headline likhi: \"Seeking opportunities\"."
+  },
+  {
+   "character": "priya",
+   "mood": "surprised",
+   "say": "Recruiter \"seeking\" search nahi karta! Woh \"Java Developer Spring Boot\" search karta hai."
+  },
+  {
+   "character": "priya",
+   "mood": "explaining",
+   "say": "Formula yaad rakho: **Role | Skills | Proof**. Jaise \"Java Developer | Spring Boot · MySQL | 2 yrs\"."
+  }
+ ]
+}
+```
+
 ## M – Chunk 2: Headline ki aam galtiyan
 1. **Sirf "Student" ya "Fresher":** isme koi skill keyword nahi.
 2. **"Seeking opportunities" / "Looking for job":** jagah barbaad. Ye kaam "Open to work" setting karti hai (module 5).
@@ -78,6 +100,28 @@ A LinkedIn headline holds about **220 characters**, but search results and mobil
 | Experienced | HR Recruiter \| IT & Non-IT Hiring · Sourcing · Screening \| 150+ hires closed |
 | Career switch | Teacher → Instructional Designer \| Storyline · Canva · eLearning \| 8 yrs training experience |
 | Freelancer | Video Editor for YouTubers \| Premiere Pro · Reels \| 40+ creators served |
+
+```comic
+{
+ "panels": [
+  {
+   "character": "chintu",
+   "mood": "happy",
+   "say": "I wrote my headline: \"Seeking opportunities\"."
+  },
+  {
+   "character": "priya",
+   "mood": "surprised",
+   "say": "Recruiters don't search for \"seeking\"! They search \"Java Developer Spring Boot\"."
+  },
+  {
+   "character": "priya",
+   "mood": "explaining",
+   "say": "Remember the formula: **Role | Skills | Proof**. Like \"Java Developer | Spring Boot · MySQL | 2 yrs\"."
+  }
+ ]
+}
+```
 
 ## M – Chunk 2: Common headline mistakes
 1. **Just "Student" or "Fresher":** no skill keyword at all.

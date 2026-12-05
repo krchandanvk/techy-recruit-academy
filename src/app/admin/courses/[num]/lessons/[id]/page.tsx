@@ -9,6 +9,8 @@ import { renderLesson, readingMinutes, STEPS } from "@/lib/markdown";
 import { ADMIN_NAV } from "../../../../nav";
 import { saveContent, saveQuestion, deleteQuestion } from "./actions";
 import { TemplateButton } from "./TemplateButton";
+import { checkVisuals } from "@/lib/visuals";
+import { VisualFx } from "@/components/learn/VisualFx";
 
 export const metadata: Metadata = { title: "Lesson editor | Admin", robots: { index: false } };
 
@@ -60,6 +62,11 @@ export default async function LessonEditor({
   });
   if (!lesson || String(lesson.module.course.num) !== num) notFound();
   const preview = renderLesson(lesson.bodyHi);
+  const previewEn = renderLesson(lesson.bodyEn);
+  const visualErrors = [
+    ...checkVisuals(lesson.bodyHi).map((e) => `Hinglish: ${e}`),
+    ...checkVisuals(lesson.bodyEn).map((e) => `English: ${e}`),
+  ];
   const missingSteps = (Object.keys(STEPS) as (keyof typeof STEPS)[]).filter((k) => !preview.sections.some((s) => s.step === k));
 
   return (
@@ -71,6 +78,13 @@ export default async function LessonEditor({
         {lesson.isFreePreview && " · Free preview"}
       </p>
 
+      <VisualFx />
+      {visualErrors.length > 0 && (
+        <div role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">
+          <strong>Visuals mein galti ({visualErrors.length}) — publish se pehle theek karo:</strong>
+          <ul className="mt-1 list-disc pl-5">{visualErrors.map((e) => <li key={e}>{e}</li>)}</ul>
+        </div>
+      )}
       {saved && <p role="status" className="mt-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Save ho gaya.</p>}
       {error && ERR[error] && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{ERR[error]}</p>}
 
@@ -80,6 +94,7 @@ export default async function LessonEditor({
           <li>Har step ek <code>##</code> heading se shuru karo, aage SAMJHO ka letter: <code>## S – Story: …</code>, <code>## A – …</code>, <code>## M – Chunk 1: …</code>, <code>## J – …</code>, <code>## H – …</code>, <code>## O – …</code>. Student ko inse side mein steps ki list dikhegi.</li>
           <li><code>**bold**</code>, <code>- list</code>, <code>1. steps</code>, tables (<code>| a | b |</code>), <code>`code`</code> chalte hain. HTML nahi chalta.</li>
           <li>Picture: <code>![naam](https://…)</code> (sirf https link).</li>
+          <li>Visuals: <code>```mindmap</code>, <code>```flowchart</code>, <code>```comic</code> ya <code>```callout</code> block ke andar JSON likho; site khud drawing banati hai. Characters: guru, chintu, priya; moods: happy, thinking, surprised, explaining. Hinglish aur English body mein apni-apni bhasha mein likho.</li>
           <li>Task lesson mein project ka kaam likho; student link ya jawab submit karega.</li>
           <li>Har lesson mein 3-5 sawaal neeche jodo (J step). Yahi module quiz aur revision cards mein bhi aate hain.</li>
         </ul>
@@ -126,6 +141,12 @@ export default async function LessonEditor({
           <p className="mt-2 text-sm text-ink-3">Content save karne ke baad yahan preview dikhega.</p>
         )}
       </section>
+      {previewEn.html && (
+        <details className="card mt-4 p-5">
+          <summary className="cursor-pointer font-display text-lg font-bold">Preview (English)</summary>
+          <div className="lesson-body mt-4" dangerouslySetInnerHTML={{ __html: previewEn.html }} />
+        </details>
+      )}
 
       <section id="questions" className="card mt-6 p-5">
         <h3 className="font-display text-lg font-bold">Check sawaal ({lesson.questions.length})</h3>

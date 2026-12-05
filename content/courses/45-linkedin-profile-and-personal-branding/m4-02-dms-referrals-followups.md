@@ -40,6 +40,59 @@ Referral maangne se pehle: job post khud padho, apply kar do ya Job ID saath do,
 - Referral mile toh baad mein update do: "Interview hua / select hua, shukriya."
 - **Kabhi nahi:** voice note ya call bina pooche, raat ko 11 baje message, ek din mein 3 message, ya "urgent job chahiye" jaisa dabaav.
 
+```flowchart
+{
+ "direction": "down",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "a",
+   "label": "Poora DM bhejo: kaun + kyun aap + ek maang",
+   "kind": "start"
+  },
+  {
+   "id": "b",
+   "label": "4-5 din mein jawab aaya?",
+   "kind": "decision"
+  },
+  {
+   "id": "c",
+   "label": "Shukriya bolo, agla step karo",
+   "kind": "end"
+  },
+  {
+   "id": "d",
+   "label": "Ek polite follow-up bhejo"
+  },
+  {
+   "id": "e",
+   "label": "Phir bhi jawab nahi? Ruk jao, agle insaan pe",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "Haan"
+  },
+  {
+   "from": "b",
+   "to": "d",
+   "label": "Nahi"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  }
+ ]
+}
+```
+
 ## H – Haath se karo
 **Worked example.** Sameer ka referral DM:
 > Hi Kavya, main Sameer, aapka KIIT junior (2024 batch). Aap Deloitte mein Analytics team mein ho. Maine Analyst role (Job ID R-4471) ke liye apply kiya hai: SQL, Excel, Power BI teeno JD se match karte hain, aur maine 2 dashboard projects kiye hain. Kya aap referral ke liye comfortable hoge? Resume ka link: [link]. Na ho sake toh bhi koi baat nahi. Dhanyavaad!
@@ -87,6 +140,59 @@ Before asking for a referral: read the job post yourself, apply or include the j
 - When they reply, even with a "no", say thank you. The relationship stays intact.
 - If you get a referral, update them later: "Had the interview / got selected, thank you."
 - **Never:** voice notes or calls without asking, messages at 11 pm, 3 messages in a day, or pressure like "need a job urgently".
+
+```flowchart
+{
+ "direction": "down",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "a",
+   "label": "Send a complete DM: who + why them + one ask",
+   "kind": "start"
+  },
+  {
+   "id": "b",
+   "label": "Reply within 4-5 days?",
+   "kind": "decision"
+  },
+  {
+   "id": "c",
+   "label": "Say thanks, take the next step",
+   "kind": "end"
+  },
+  {
+   "id": "d",
+   "label": "Send one polite follow-up"
+  },
+  {
+   "id": "e",
+   "label": "Still no reply? Stop, move to the next person",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "Yes"
+  },
+  {
+   "from": "b",
+   "to": "d",
+   "label": "No"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  }
+ ]
+}
+```
 
 ## H – Hands-on
 **Worked example.** Sameer's referral DM:

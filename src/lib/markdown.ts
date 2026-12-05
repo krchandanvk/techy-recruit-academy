@@ -1,5 +1,6 @@
 import "server-only";
 import { Marked, type Tokens } from "marked";
+import { isVisualKind, renderVisual } from "@/lib/visuals";
 
 /**
  * Lesson content is markdown written by staff. Raw HTML is dropped (no
@@ -35,6 +36,12 @@ export function renderLesson(md: string | null | undefined): { html: string; sec
   marked.use({
     renderer: {
       html: () => "", // no raw HTML in lessons
+      // ```mindmap / ```flowchart / ```comic / ```callout blocks are drawn as visuals.
+      code({ text, lang }: Tokens.Code) {
+        const kind = (lang ?? "").trim().split(/\s+/)[0];
+        if (isVisualKind(kind)) return renderVisual(kind, text);
+        return false;
+      },
       heading(this: { parser: { parseInline: (t: Tokens.Generic[]) => string } }, { tokens, depth, text }: Tokens.Heading) {
         const inner = this.parser.parseInline(tokens);
         if (depth !== 2) return `<h${depth}>${inner}</h${depth}>`;

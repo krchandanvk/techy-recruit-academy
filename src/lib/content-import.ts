@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { prisma } from "@/lib/db";
+import { checkVisuals } from "@/lib/visuals";
 
 /**
  * Course content lives in the repo as reviewed drafts:
@@ -94,6 +95,8 @@ function parseLesson(dir: string, file: string): ParsedLesson {
   for (const m of fm[2].matchAll(/===([a-z-]+)===\n([\s\S]*?)(?=\n===[a-z-]+===\n|$)/g)) parts[m[1]] = m[2];
   const pos = file.match(/^m(\d+)-(\d+)/)!;
   if (!meta.title) throw new Error(`${file}: title missing`);
+  const visualErrors = [...checkVisuals(parts.hi).map((e) => `hi ${e}`), ...checkVisuals(parts.en).map((e) => `en ${e}`)];
+  if (visualErrors.length) throw new Error(`${file}: ${visualErrors.join("; ")}`);
   return {
     file,
     module: Number(pos[1]) - 1,

@@ -12,6 +12,33 @@ Farak skill ka nahi tha. Rahul ki headline thi "Student at XYZ College", photo n
 
 **Is lesson ke baad aap samjhoge ki recruiter LinkedIn pe log kaise dhoondhta hai, aur aapki profile ka kaun sa hissa sabse pehle dekha jaata hai.**
 
+```comic
+{
+ "panels": [
+  {
+   "character": "chintu",
+   "mood": "thinking",
+   "say": "Meri degree bhi achhi hai, skills bhi hain. Phir recruiter Sneha ko message karte hain, mujhe kyun nahi?"
+  },
+  {
+   "character": "guru",
+   "mood": "explaining",
+   "say": "Kyunki recruiter pehle **search** karta hai. Tumhari profile mein woh shabd hi nahi jo woh type karta hai."
+  },
+  {
+   "character": "chintu",
+   "mood": "surprised",
+   "say": "Matlab profile ek search result hai, resume nahi?"
+  },
+  {
+   "character": "guru",
+   "mood": "happy",
+   "say": "Bilkul! Pehle dikhna, phir pasand aana. Aaj dono seekhenge."
+  }
+ ]
+}
+```
+
 ## A – Analogy: LinkedIn profile ek dukaan ka signboard hai
 Socho market mein 100 dukaanein hain. Grahak bas board padh ke 2-3 second mein decide karta hai ki andar jaaye ya nahi. Board pe sirf "Dukaan" likha ho toh koi nahi aayega. "Mobile Repair, 1 ghante mein" likha ho toh sahi grahak turant aayega.
 
@@ -24,6 +51,47 @@ Recruiter bhi grahak hai. Search result mein use sirf **photo, naam, headline au
 
 Matlab: agar aapke shabd search mein nahi aaye, toh baaki profile kitni bhi achhi ho, koi dekhega hi nahi.
 
+```flowchart
+{
+ "direction": "right",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Recruiter keywords search karta hai",
+   "kind": "start"
+  },
+  {
+   "id": "sc",
+   "label": "5-10 sec scan: photo, headline, location"
+  },
+  {
+   "id": "c",
+   "label": "30-60 sec check: about, experience, skills"
+  },
+  {
+   "id": "m",
+   "label": "Message / InMail",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "s",
+   "to": "sc"
+  },
+  {
+   "from": "sc",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "m"
+  }
+ ]
+}
+```
+
 ## M – Chunk 2: Profile ke hisse, zaroorat ke hisaab se
 | Hissa | Kab dikhta hai | Kitna zaroori |
 |---|---|---|
@@ -32,6 +100,49 @@ Matlab: agar aapke shabd search mein nahi aaye, toh baaki profile kitni bhi achh
 | Latest experience / project | Thoda scroll pe | Zyada |
 | Skills | Search aur profile dono mein | Zyada |
 | Featured, recommendations | Bharosa badhane ke liye | Achha ho toh bonus |
+
+```mindmap
+{
+ "center": "Aapki LinkedIn profile",
+ "branches": [
+  {
+   "label": "Search mein dikhe",
+   "children": [
+    "Photo",
+    "Headline",
+    "Location"
+   ]
+  },
+  {
+   "label": "Pehli nazar",
+   "children": [
+    "About ki 2-3 line"
+   ]
+  },
+  {
+   "label": "Saboot",
+   "children": [
+    "Latest experience",
+    "Projects"
+   ]
+  },
+  {
+   "label": "Keywords",
+   "children": [
+    "Skills section",
+    "Job title"
+   ]
+  },
+  {
+   "label": "Bharosa",
+   "children": [
+    "Featured",
+    "Recommendations"
+   ]
+  }
+ ]
+}
+```
 
 ## M – Chunk 3: "Keyword" kya hai aur kahan se milte hain
 Keyword woh shabd hai jo recruiter search box mein likhta hai: job title (jaise "HR Executive"), tool (jaise "Excel", "Python", "Tally") aur skill (jaise "recruitment", "GST filing").
@@ -58,6 +169,33 @@ The difference wasn't skill. Rahul's headline said "Student at XYZ College", he 
 
 **After this lesson you will understand how recruiters find people on LinkedIn, and which part of your profile gets seen first.**
 
+```comic
+{
+ "panels": [
+  {
+   "character": "chintu",
+   "mood": "thinking",
+   "say": "My degree is good and I have skills. So why do recruiters message Sneha and not me?"
+  },
+  {
+   "character": "guru",
+   "mood": "explaining",
+   "say": "Because a recruiter **searches** first. Your profile doesn't have the words they type."
+  },
+  {
+   "character": "chintu",
+   "mood": "surprised",
+   "say": "So a profile is a search result, not a resume?"
+  },
+  {
+   "character": "guru",
+   "mood": "happy",
+   "say": "Exactly! First get found, then get liked. We'll learn both today."
+  }
+ ]
+}
+```
+
 ## A – Analogy: your LinkedIn profile is a shop's signboard
 Picture 100 shops in a market. A customer reads the boards and decides in 2-3 seconds whether to walk in. A board that just says "Shop" gets nobody. One that says "Mobile Repair, done in 1 hour" brings the right customer straight in.
 
@@ -70,6 +208,47 @@ A recruiter is that customer. In search results they see only **photo, name, hea
 
 So if your words don't show up in search, nobody sees the rest of your profile, however good it is.
 
+```flowchart
+{
+ "direction": "right",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Recruiter searches keywords",
+   "kind": "start"
+  },
+  {
+   "id": "sc",
+   "label": "5-10 sec scan: photo, headline, location"
+  },
+  {
+   "id": "c",
+   "label": "30-60 sec check: about, experience, skills"
+  },
+  {
+   "id": "m",
+   "label": "Message / InMail",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "s",
+   "to": "sc"
+  },
+  {
+   "from": "sc",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "m"
+  }
+ ]
+}
+```
+
 ## M – Chunk 2: Profile sections, by importance
 | Section | When it's seen | How important |
 |---|---|---|
@@ -78,6 +257,49 @@ So if your words don't show up in search, nobody sees the rest of your profile, 
 | Latest experience / project | After a little scrolling | High |
 | Skills | In search and on the profile | High |
 | Featured, recommendations | To build trust | Bonus if good |
+
+```mindmap
+{
+ "center": "Your LinkedIn profile",
+ "branches": [
+  {
+   "label": "Shows in search",
+   "children": [
+    "Photo",
+    "Headline",
+    "Location"
+   ]
+  },
+  {
+   "label": "First look",
+   "children": [
+    "First 2-3 lines of About"
+   ]
+  },
+  {
+   "label": "Proof",
+   "children": [
+    "Latest experience",
+    "Projects"
+   ]
+  },
+  {
+   "label": "Keywords",
+   "children": [
+    "Skills section",
+    "Job title"
+   ]
+  },
+  {
+   "label": "Trust",
+   "children": [
+    "Featured",
+    "Recommendations"
+   ]
+  }
+ ]
+}
+```
 
 ## M – Chunk 3: What a "keyword" is and where to find them
 A keyword is a word a recruiter types in the search box: a job title ("HR Executive"), a tool ("Excel", "Python", "Tally") or a skill ("recruitment", "GST filing").

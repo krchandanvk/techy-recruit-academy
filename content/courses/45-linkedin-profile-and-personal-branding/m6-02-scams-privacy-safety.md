@@ -38,6 +38,78 @@ Ek bhi jhanda dikhe toh ruk jao aur check karo.
 
 Shak ho toh company ke official number/email pe khud sampark karke poochho. **OTP kabhi kisi ko nahi.**
 
+```flowchart
+{
+ "direction": "down",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "a",
+   "label": "Job ka message aaya",
+   "kind": "start"
+  },
+  {
+   "id": "b",
+   "label": "Kisi bhi tarah ka paisa maanga?",
+   "kind": "decision"
+  },
+  {
+   "id": "x",
+   "label": "Ruk jao, Report karo, paisa mat bhejo",
+   "kind": "end"
+  },
+  {
+   "id": "c",
+   "label": "Company ki careers site pe wahi job hai?",
+   "kind": "decision"
+  },
+  {
+   "id": "y",
+   "label": "Shak hai: official email/number pe khud poochho"
+  },
+  {
+   "id": "z",
+   "label": "Aage badho, par OTP / bank details kabhi nahi",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "x",
+   "label": "Haan"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "Nahi"
+  },
+  {
+   "from": "c",
+   "to": "y",
+   "label": "Nahi"
+  },
+  {
+   "from": "c",
+   "to": "z",
+   "label": "Haan"
+  }
+ ]
+}
+```
+
+```callout
+{
+ "kind": "warning",
+ "title": "Golden rule",
+ "body": "Asli job ke liye **kabhi** paisa nahi dena padta. Paisa maanga = dhokha."
+}
+```
+
 ## M – Chunk 3: Apni privacy aur account ki suraksha
 - **Phone number aur ghar ka pata** profile pe public mat karo.
 - **Two-step verification** (Settings → Sign in & security) on karo.
@@ -91,6 +163,78 @@ If you see even one flag, stop and check.
 | Email | From the company domain (name@company.com), not gmail |
 
 If in doubt, contact the company yourself on its official number/email and ask. **Never share an OTP with anyone.**
+
+```flowchart
+{
+ "direction": "down",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "a",
+   "label": "A job message arrives",
+   "kind": "start"
+  },
+  {
+   "id": "b",
+   "label": "Did they ask for money of any kind?",
+   "kind": "decision"
+  },
+  {
+   "id": "x",
+   "label": "Stop, report it, don't pay",
+   "kind": "end"
+  },
+  {
+   "id": "c",
+   "label": "Is the same job on the company's careers site?",
+   "kind": "decision"
+  },
+  {
+   "id": "y",
+   "label": "In doubt: ask on the official email/number yourself"
+  },
+  {
+   "id": "z",
+   "label": "Go ahead, but never share OTP / bank details",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "x",
+   "label": "Yes"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "No"
+  },
+  {
+   "from": "c",
+   "to": "y",
+   "label": "No"
+  },
+  {
+   "from": "c",
+   "to": "z",
+   "label": "Yes"
+  }
+ ]
+}
+```
+
+```callout
+{
+ "kind": "warning",
+ "title": "Golden rule",
+ "body": "A real job **never** asks you to pay. Asked for money = fraud."
+}
+```
 
 ## M – Chunk 3: Your privacy and account security
 - Don't make your **phone number and home address** public on your profile.

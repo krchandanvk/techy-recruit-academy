@@ -26,6 +26,39 @@ Feed mein "…see more" se pehle sirf **pehli 2-3 line** dikhti hain. Isliye:
 
 Lambai: 80-200 shabd kaafi hain (LinkedIn post mein 3,000 characters tak aate hain, par chhota zyada padha jaata hai).
 
+```flowchart
+{
+ "direction": "right",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "h",
+   "label": "Hook: problem, number ya kahani (1-2 line)",
+   "kind": "start"
+  },
+  {
+   "id": "v",
+   "label": "Value: 3-6 chhoti line, asli tip"
+  },
+  {
+   "id": "q",
+   "label": "Sawaal: \"Aap kaise karte ho?\"",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "h",
+   "to": "v"
+  },
+  {
+   "from": "v",
+   "to": "q"
+  }
+ ]
+}
+```
+
 ## M – Chunk 2: Ek poora example
 > VLOOKUP se 2 ghante lada. XLOOKUP ne 2 minute mein kaam kar diya.
 >
@@ -81,6 +114,39 @@ In the feed, only the **first 2-3 lines** show before "…see more". So:
 3. **Question / CTA (1 line):** "Which method do you use?" This brings comments.
 
 Length: 80-200 words is enough (a LinkedIn post holds up to 3,000 characters, but short posts get read more).
+
+```flowchart
+{
+ "direction": "right",
+ "animate": true,
+ "nodes": [
+  {
+   "id": "h",
+   "label": "Hook: a problem, number or story (1-2 lines)",
+   "kind": "start"
+  },
+  {
+   "id": "v",
+   "label": "Value: 3-6 short lines, the real tip"
+  },
+  {
+   "id": "q",
+   "label": "Question: \"How do you do it?\"",
+   "kind": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "h",
+   "to": "v"
+  },
+  {
+   "from": "v",
+   "to": "q"
+  }
+ ]
+}
+```
 
 ## M – Chunk 2: A complete example
 > Fought VLOOKUP for 2 hours. XLOOKUP did it in 2 minutes.
