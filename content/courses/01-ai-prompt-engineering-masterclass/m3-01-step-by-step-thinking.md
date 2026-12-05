@@ -91,6 +91,8 @@ Upar ke example ka sahi hisaab: ₹1,200 pe 15% discount = ₹180, toh ₹1,020.
 - Chain-of-thought = jawab se pehle steps likhwana; maths, logic, planning, decision ke liye.
 - Structure do: diya kya hai → tareeka → hisaab → check → jawab.
 - Steps ka fayda: aap check kar sakte ho; paise wale hisaab calculator se bhi match karo.
+## O – Aage kya
+Agla: **Bade kaam ko tukdon mein: prompt chaining**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: a quick answer, a wrong answer
 Ankit asked AI: "A product costs ₹1,200, 15% discount, then 18% GST. What's the final price?" The AI instantly gave a number, which was wrong. Then Ankit wrote: "Calculate step by step, show each step, then the final price." This time every step was visible, and the answer was right.
@@ -178,6 +180,8 @@ The correct working for the example above: 15% discount on ₹1,200 = ₹180, so
 - Chain-of-thought = asking for steps before the answer; for maths, logic, planning, decisions.
 - Give a structure: what's given → method → calculation → check → answer.
 - The benefit of steps: you can check them; match money calculations with a calculator too.
+## O – What's next
+Next: **Breaking big tasks up: prompt chaining**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Chain-of-thought:** jawab se pehle steps likhwao
 

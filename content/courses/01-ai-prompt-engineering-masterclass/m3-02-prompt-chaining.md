@@ -80,6 +80,8 @@ Doosri wali line bahut kaam ki hai: isse AI ki ghadi hui baatein (hallucination)
 - Prompt chaining: bada kaam → 3-5 steps → har step ka output agle ka input.
 - Har step pe check karo; galti aage na badhe.
 - End mein self-check: kya chhoota, aur kya AI ne apne se joda?
+## O – Aage kya
+Agla: **Mini project: job application ki prompt chain**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: a whole project in one prompt
 Meera asked AI in a single prompt: "Make a full marketing plan for our new cafe: target customers, name ideas, menu descriptions, 30 days of posts and a budget." The answer was long but every part was half-done. Then she did each task in a separate prompt, using the previous answer in the next one. The result was far better.
@@ -156,6 +158,8 @@ The second line is very useful: it catches things the AI made up (hallucinations
 - Prompt chaining: big task → 3-5 steps → each step's output is the next one's input.
 - Check at every step so mistakes don't carry forward.
 - End with a self-check: what got missed, and what did the AI add on its own?
+## O – What's next
+Next: **Mini project: a job-application prompt chain**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Prompt chaining:** bada kaam → 3-5 steps → output → agla input
 

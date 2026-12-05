@@ -86,6 +86,8 @@ Format mein limits likhna sabse kam use hota hai par bahut kaam ka hai:
 - RCTF: Role, Context, Task, Format.
 - Format mein constraints (kya nahi chahiye) jodo, ye bahut kaam aate hain.
 - Role kaam se match karo: jo insaan yeh kaam asli mein karta.
+## O – Aage kya
+Agla: **Examples dena (few-shot) aur tone, length control**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: inventing a new prompt every time is tiring
 Neha runs operations at a startup. She gets 10-15 tasks a day done with AI, and each time wonders "how do I write this?". Sometimes the answer is good, sometimes useless. Then she learned a simple structure: **R-C-T-F**. Now she writes any prompt in 30 seconds, and the answer is almost always usable.
@@ -168,6 +170,8 @@ Limits in the format are the least used part, and one of the most useful:
 - RCTF: Role, Context, Task, Format.
 - Add constraints (what you don't want) to the format; they're very useful.
 - Match the role to the task: the person who'd really do this work.
+## O – What's next
+Next: **Giving examples (few-shot) and controlling tone and length**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **RCTF:** Role → Context → Task → Format
 

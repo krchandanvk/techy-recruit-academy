@@ -161,6 +161,8 @@ Apne keywords dhoondhne ka simple tareeka: LinkedIn Jobs pe apni pasand ki **5 j
 - Recruiter ka tareeka: search, phir 5-10 second scan, phir 30-60 second check.
 - Search mein dikhne ke liye sahi keywords chahiye; scan pass karne ke liye photo + headline.
 - Keywords 5 job posts se nikalo, aur sirf woh likho jo sach mein aate hain.
+## O – Aage kya
+Agla: **Photo, banner, URL: pehli nazar sahi karo**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: same degree, different result
 Rahul and Sneha both did a B.Com and both want an Accounts Executive job. Both have LinkedIn profiles. In three months Sneha got 6 messages from recruiters. Rahul got none.
@@ -318,6 +320,8 @@ A simple way to find yours: open **5 job posts** you like on LinkedIn Jobs. The 
 - The recruiter's method: search, then a 5-10 second scan, then a 30-60 second check.
 - Showing up in search takes the right keywords; passing the scan takes photo + headline.
 - Take keywords from 5 job posts, and list only what is true for you.
+## O – What's next
+Next lesson: **Photo, banner, URL: pehli nazar sahi karo**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Recruiter ka tareeka:** Search → Scan (5-10 sec: photo, headline, location) → Check (30-60 sec: about, experience, skills)
 

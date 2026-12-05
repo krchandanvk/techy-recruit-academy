@@ -83,6 +83,8 @@ Voiceover ke liye pehle **script** AI se likhwao, phir voice tool mein daalo.
 - Video prompt = image formula + camera movement + time (5-8 sec).
 - Voiceover: pehle script, phir tool ki apni ya apni awaaz.
 - Asli insaan ki awaaz/chehra aur brand/copyright bina permission nahi; zarurat ho toh "AI se bana" label.
+## O – Aage kya
+Agla: **Mini project: ek chhota campaign ke visuals**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: a viral video, a big loss
 A local business used AI to recreate a famous cricketer's voice and face for a product "review" video. It went viral, but the cricketer's team sent a legal notice and the account was shut down. The AI made the video, but **the responsibility was the business's**.
@@ -162,6 +164,8 @@ For a voiceover, first get the **script** from AI, then put it into a voice tool
 - Video prompt = image formula + camera movement + time (5-8 sec).
 - Voiceover: script first, then the tool's own voice or your own.
 - No real person's voice/face or brand/copyright without permission; add an "AI-generated" label where needed.
+## O – What's next
+Next: **Mini project: visuals for a small campaign**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Video formula:** scene + camera (zoom, pan, close-up) + time (5-8 sec) + mood/style
 

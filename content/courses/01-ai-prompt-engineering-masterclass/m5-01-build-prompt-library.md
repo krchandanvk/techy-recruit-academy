@@ -82,6 +82,8 @@ Har entry ka format:
 - Achhe prompt ko template banao: badalne wali cheezein `[VARIABLE]` mein.
 - Har entry: naam, kab use karein, template, example output, score.
 - 8/10+ wale prompt turant library mein; har mahine saaf-safai.
+## O – Aage kya
+Agla: **Capstone: apne field ki 50-prompt library + before / after**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: starting from zero every time
 Pooja works at a recruitment agency. Every day brings the same kinds of tasks: writing JDs, emailing candidates, interview questions. Each time she'd think up a new prompt, and quality went up and down. Then she saved her best prompts in a Google Doc as **templates**, where only boxes like `[ROLE]` and `[EXPERIENCE]` change. Now each task takes 2 minutes, with consistent quality.
@@ -160,6 +162,8 @@ Format for each entry:
 - Turn good prompts into templates: changing parts in `[VARIABLES]`.
 - Each entry: name, when to use, template, example output, score.
 - Add 8/10+ prompts right away; clean up every month.
+## O – What's next
+Next: **Capstone: a 50-prompt library for your field**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Template = prompt + `[VARIABLES]`** (jo har baar badle)
 

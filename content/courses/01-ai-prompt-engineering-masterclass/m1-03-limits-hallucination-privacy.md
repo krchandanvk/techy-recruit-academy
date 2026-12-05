@@ -78,6 +78,8 @@ Ek aur trick: AI se hi poochho "Is jawab mein kaunsi baatein tumhe pakka nahi pa
 - AI galti karta hai: hallucination, purani jaankari, calculation, bias.
 - Password, OTP, ID numbers, confidential data kabhi mat do.
 - Fact, number, law ya link ho toh official source pe check karo; final zimmedari aapki.
+## O – Aage kya
+Agla: **Mini project: 3 prompts ka before / after**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: confident but wrong
 Rohit asked AI "What is the GST registration limit?" It answered confidently with a number and even a "rule number". Rohit sent it to a client. Later it turned out the rule number didn't exist, and the limit depended on the state and type of business.
@@ -152,6 +154,8 @@ One more trick: ask the AI itself, "Which parts of this answer are you not sure 
 - AI goes wrong with hallucinations, old information, calculations and bias.
 - Never give passwords, OTPs, ID numbers or confidential data.
 - For facts, numbers, laws or links, check an official source; the final responsibility is yours.
+## O – What's next
+Next: **Mini project: before / after for 3 prompts**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **AI ki 4 galtiyan:** hallucination · purani jaankari · calculation · bias
 

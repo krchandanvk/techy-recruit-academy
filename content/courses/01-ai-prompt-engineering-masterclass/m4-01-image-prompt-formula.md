@@ -73,6 +73,8 @@ Order mein likhne ka formula: **Subject + kya kar raha hai + setting + style + r
 - Formula: subject + action + setting + style + roshni/rang + composition + shape.
 - Image mein text mat banwao; baad mein khud jodo.
 - "Kya nahi chahiye" likho, follow-up se sudharo, achhe prompt save karo.
+## O – Aage kya
+Agla: **Video aur voice prompts, aur AI media ki zimmedari**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: "a nice poster image"
 Vikram needed an image for his gym's Instagram. He wrote "nice gym image". He got a shiny photo of a foreign model that looked nothing like his small-town gym. Then he wrote: "Inside a small Indian neighbourhood gym, morning sunlight through the window, 2-3 people lifting weights, real photo style, warm colours, square image, no text." Now the image looked real.
@@ -142,6 +144,8 @@ The formula, in order: **Subject + what it's doing + setting + style + light/col
 - Formula: subject + action + setting + style + light/colour + composition + shape.
 - Don't put text in the image; add it yourself later.
 - Say what you don't want, refine with follow-ups, save good prompts.
+## O – What's next
+Next: **Video and voice prompts, and responsibility with AI media**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Image formula:** subject + kya kar raha + setting + style + roshni/rang + composition + shape
 

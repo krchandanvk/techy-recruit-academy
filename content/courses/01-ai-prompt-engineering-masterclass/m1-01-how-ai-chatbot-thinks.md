@@ -92,6 +92,8 @@ Isliye:
 - LLM agla shabd andaaza lagakar jawab banata hai; isliye prompt ke shabd hi direction tay karte hain.
 - AI ko aapka context, tone aur aaj ki khabar nahi pata, jab tak aap na do.
 - Har nayi chat mein zaroori context dobara do, aur facts hamesha khud check karo.
+## O – Aage kya
+Agla: **Achha prompt vs kharab prompt**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: same tool, different results
 Aman and Riya work in the same office and both use ChatGPT. Aman types "write an email" and gets something bland and generic. Riya types "You are a polite HR executive. Write an email to a candidate rescheduling their interview, 80 words, new time Friday 3 pm." Riya's email is ready to send.
@@ -180,6 +182,8 @@ So:
 - An LLM builds answers by guessing the next word, so the words in your prompt set the direction.
 - AI doesn't know your context, tone or today's news unless you give them.
 - Give key context again in every new chat, and always check facts yourself.
+## O – What's next
+Next: **Good vs bad prompts**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **AI kaise kaam karta hai:** prompt → tokens → agla shabd andaaza → baar-baar → jawab
 

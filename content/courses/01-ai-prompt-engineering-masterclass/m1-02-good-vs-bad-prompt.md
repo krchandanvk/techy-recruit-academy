@@ -64,6 +64,8 @@ In 5 sawaalon ke jawab prompt mein daal do, aur 80% jawab apne aap sudhar jaate 
 - Kharab prompt: bahut chhota, padhne wala nahi, format nahi, details AI pe chhodi.
 - 5 sawaal: Kya, Kiske liye, Kyun, Kaisa, Kya details.
 - Test: kya ek naya insaan aapka prompt padhkar kaam kar paayega?
+## O – Aage kya
+Agla: **AI ki limits: galat jawab, purani jaankari aur privacy**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: "make a poster"
 Priya handles marketing at a coaching institute. She asked AI to "write admission poster text". The answer: "Join us today! Best coaching! Limited seats!" Every institute says that.
@@ -124,6 +126,8 @@ Put the answers to these 5 questions in your prompt and about 80% of answers imp
 - Weak prompt: too short, no reader, no format, details left to the AI.
 - 5 questions: What, For whom, Why, How, Which details.
 - Test: could a new person do the task from your prompt?
+## O – What's next
+Next: **AI's limits: wrong answers, old information and privacy**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Kharab prompt ki pehchaan:** bahut chhota · padhne wala nahi · format nahi · details AI pe
 

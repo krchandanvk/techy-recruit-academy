@@ -72,6 +72,8 @@ Example: "Neeche hamare 3 product descriptions hain. Inki length (30-40 shabd), 
 - Style ya pattern copy karwana ho toh 2-3 examples do (few-shot).
 - Batao examples se kya copy karna hai aur kya nahi.
 - Tone, level, length, bhasha aur structure saaf aur number mein likho.
+## O – Aage kya
+Agla: **Pehla jawab final nahi: follow-up aur refine**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: "write it in our style"
 Karan writes Instagram captions for a clothing brand. The brand's style: short sentences, a bit of desi humour, one emoji, a question at the end. Asking AI to "write a caption in our style" gave something else entirely. Then he pasted **3 old captions** into the prompt as examples. Now the AI writes exactly like the brand.
@@ -140,6 +142,8 @@ Example: "Below are 3 of our product descriptions. Copy their length (30-40 word
 - To copy a style or pattern, give 2-3 examples (few-shot).
 - Say what to copy from the examples and what not to.
 - State tone, level, length, language and structure clearly, with numbers.
+## O – What's next
+Next: **The first answer isn't final: follow up and refine**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Zero-shot** = bina example · **Few-shot** = 2-3 examples (style/pattern copy ke liye)
 

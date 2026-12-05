@@ -83,6 +83,8 @@ Sabse powerful follow-up: AI ko apna hi jawab **critic** ki tarah dekhne ko bolo
 - Pehla jawab draft hai; usi chat mein follow-up se sudharo.
 - Follow-up formula: kya achha hai + kya badalna hai + kyun.
 - AI se khud critic banwao: kamiyan batao, phir theek karo.
+## O – Aage kya
+Agla: **Mini project: apne kaam ke 5 RCTF prompts**. Kal revision cards mein is lesson ke sawaal dobara aayenge, unhe zaroor karna, taaki baat lambe samay tak yaad rahe.
 ===en===
 ## S – Story: expecting perfection from one prompt
 Sameer would ask AI for a report intro once, and if he didn't like it, open a new chat and start over. 20 minutes wasted. His senior Pooja would just write in the same chat: "Good, but the first line is too long. And put the number first." Two follow-ups and done.
@@ -162,6 +164,8 @@ The most powerful follow-up: ask the AI to look at its own answer like a **criti
 - The first answer is a draft; improve it with follow-ups in the same chat.
 - Follow-up formula: what's good + what to change + why.
 - Make the AI its own critic: list weaknesses, then fix them.
+## O – What's next
+Next: **Mini project: 5 RCTF prompts for your work**. Tomorrow this lesson's questions will come back in your revision cards; do them so it sticks for the long term.
 ===cheat-hi===
 **Pehla jawab = draft.** Usi chat mein sudharo.
 
