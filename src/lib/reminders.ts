@@ -99,7 +99,9 @@ export async function planReminders(now = new Date(), opts: { hourly?: boolean }
     // 1. expiry
     const expiring = started
       .map((e) => ({ e, d: istDiff(now, e.expiryAt) }))
-      .filter(({ e, d }) => EXPIRY_DAYS.includes(d) && fresh(`expiry-${d}-${e.id}`));
+      .filter(({ e, d }) => EXPIRY_DAYS.includes(d) && fresh(`expiry-${d}-${e.id}`))
+      // access already extended (upgrade or renewal) → no expiry warning
+      .filter(({ e }) => !list.some((o) => o.id !== e.id && o.courseNum === e.courseNum && o.expiryAt > e.expiryAt && o.startAt <= e.expiryAt));
     if (expiring.length) {
       out.push({
         ...base, kind: "expiry",
