@@ -348,6 +348,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "PayScale: KYC Analyst median ₹4.68 L", url: "https://www.payscale.com/research/IN/Job=Know_Your_Customer_(KYC)_Analyst/Salary", asOf: "2026" },
     ],
   },
+  55: {
+    whyItHelps: [
+      { hi: "Har company aur staffing agency recruiters hire karti hai: kisi bhi degree se entry.", en: "Every company and staffing agency hires recruiters: entry from any degree." },
+      { hi: "Boolean search, Naukri / LinkedIn sourcing aur screening: pehle din se kaam aane wali skills.", en: "Boolean search, Naukri / LinkedIn sourcing and screening: skills you use from day one." },
+      { hi: "25 profiles + submission tracker ka capstone: interview mein dikhane layak proof.", en: "A capstone of 25 profiles and a submission tracker: proof to show in interviews." },
+    ],
+    roles: ["HR Recruiter / IT Recruiter", "Talent Acquisition Executive", "Technical Recruiter", "US IT Recruiter", "Aage: Senior Recruiter, TA Lead"],
+    ctc: [
+      { title: "IT Recruiter", fresher: "₹1.1 - 3.6 L", mid: "₹2 - 5.2 L (3 saal)", senior: "Sr. Technical Recruiter: ₹3 - 9.2 L" },
+      { title: "Talent Acquisition Executive", fresher: "₹1.7 L+", mid: "₹1.7 - 6 L (0-5 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Recruitment mein incentives bhi milte hain; technical / niche hiring aur in-house TA roles mein pay zyada hota hai.", en: "Recruiting often adds incentives; technical or niche hiring and in-house TA roles pay more." },
+    companyTypes: ["Staffing aur recruitment agencies", "RPO companies", "IT services aur product companies (in-house TA)", "Startups", "US staffing firms (India offices)"],
+    exampleCompanies: ["NTT Data", "Publicis Sapient", "Accenture", "Wipro", "Careernet", "PepsiCo GBS"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: Associate Recruiter / Sourcer.", en: "0-1 yr: Associate Recruiter or Sourcer." },
+      { hi: "2-4 saal: Recruiter, Technical Recruiter, Senior Recruiter.", en: "2-4 yrs: Recruiter, Technical Recruiter, Senior Recruiter." },
+      { hi: "5+ saal: TA Lead / Manager, HRBP, ya apni staffing agency.", en: "5+ yrs: TA Lead or Manager, HRBP, or your own staffing agency." },
+    ],
+    sources: [
+      { label: "AmbitionBox: IT Recruiter fresher ₹1.1-3.6 L, 3 yrs ₹2-5.2 L (31.9k salaries); Sr. Technical Recruiter ₹3-9.2 L", url: "https://ambitionbox.com/profile/information-technology-recruiter-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Talent Acquisition Executive ₹1.7-6 L (14.5k salaries)", url: "https://ambitionbox.com/profile/talent-acquisition-executive-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
