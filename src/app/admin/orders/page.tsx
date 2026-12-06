@@ -34,10 +34,13 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
   ]);
   const gst = (paid._sum.cgst ?? 0) + (paid._sum.sgst ?? 0) + (paid._sum.igst ?? 0);
 
-  const item = (o: (typeof orders)[number]) =>
+  const baseItem = (o: (typeof orders)[number]) =>
     o.plan.type === "SINGLE" ? (o.courseNums.length > 1 ? `${o.courseNums.length} courses: ${o.courseNums.map((n) => byNum(n)?.title).join(", ")}` : byNum(o.courseNums[0])?.title)
       : o.plan.type === "PATH" ? `${CAREER_PATHS.find((p) => p.slug === o.pathSlug)?.name ?? "Career"} path`
       : o.plan.name;
+  const item = (o: (typeof orders)[number]) =>
+    o.extendsOrderId ? `Access extension +${o.extensionMonths}m: ${baseItem(o)}`
+      : o.extensionMonths > 0 ? `${baseItem(o)} + ${o.extensionMonths}m extension (₹${o.extensionPrice})` : baseItem(o);
 
   return (
     <AppShell user={user} nav={ADMIN_NAV} active="/admin/orders" title="Orders & payments"

@@ -322,11 +322,15 @@ model Order {
   referrerId      String?     // user who invited this buyer (invite-a-friend)
   rewardId        String?     // ReferralReward spent on this order (10% off)
   rewardDiscount  Int         @default(0) // ₹ taken off by that reward
+  extensionMonths Int         @default(0) // optional Learning Access Extension bought with this order
+  extensionPrice  Int         @default(0) // ₹ (GST-inclusive) charged for that extension, included in total
+  extendsOrderId  String?     // extension-only order: the earlier paid order whose access it extends
   createdAt       DateTime    @default(now())
   payments        Payment[]
   commission      Commission?
 
   @@index([userId])
+  @@index([extendsOrderId])
 }
 
 model Payment {

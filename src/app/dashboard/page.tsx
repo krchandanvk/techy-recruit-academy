@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireUser, isStaff } from "@/lib/auth";
-import { creditsLeft } from "@/lib/orders";
+import { creditsLeft, extendableOrders } from "@/lib/orders";
+import { extensionOptions } from "@/lib/extensions";
+import { paymentsEnabled } from "@/lib/razorpay";
+import ExtendAccess from "./ExtendAccess";
 import { AppShell, StatCard } from "@/components/AppShell";
 import { byNum, getCategory } from "@/data/courses";
 import { STUDENT_NAV } from "./nav";
@@ -14,9 +17,9 @@ export const metadata: Metadata = { title: "My dashboard", robots: { index: fals
 
 const fmt = fmtDate;
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string; picked?: string }> }) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string; paid?: string; picked?: string; extended?: string }> }) {
   const user = await requireUser("/dashboard");
-  const { denied, paid, picked } = await searchParams;
+  const { denied, paid, picked, extended } = await searchParams;
   const now = new Date();
 
   const [entitlements, certificates, credits, orders, offers] = await Promise.all([
@@ -26,6 +29,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     prisma.order.findMany({ where: { userId: user.id, status: "PAID" }, orderBy: { createdAt: "desc" }, include: { plan: true } }),
     pathUpgradeOffers(user.id),
   ]);
+  const canPay = paymentsEnabled() || isStaff(user);
+  const extendable = canPay ? await extendableOrders(user.id) : [];
   const dueCards = await prisma.revisionCard.count({ where: { userId: user.id, dueAt: { lte: now } } });
   // One card per course: renewals and upgrades stack extra entitlement rows, so
   // keep the row that runs longest. A course that is active is never "expired".
@@ -203,13 +208,36 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </ul>
         </>
       )}
+      {extended && (
+        <p role="status" className="mt-6 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-5 py-4 text-sm text-[#166534]">
+          Payment ho gaya! Aapka learning access badh gaya hai. Progress, notes, tests aur certificates waise hi hain. Invoice neeche hai.
+        </p>
+      )}
+      {extendable.length > 0 && (
+        <section id="extend" className="scroll-mt-4">
+          <h2 className="mt-8 font-display text-lg font-bold">Learning access badhao</h2>
+          <p className="mt-1 text-sm text-ink-2">Optional: apne plan ka access 6 mahine, 1 saal ya 2 saal badhao. Naya time current expiry ke baad judta hai.</p>
+          <ul className="card mt-3 divide-y divide-slate-100">
+            {extendable.map((o) => (
+              <ExtendAccess
+                key={o.orderId}
+                orderId={o.orderId}
+                label={`${o.planName} · ${o.label}`}
+                options={extensionOptions(o.planCode, o.qty)}
+                currentExpiry={o.currentExpiry!.toISOString()}
+                initialState={user.state ?? ""}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
       {orders.length > 0 && (
         <>
           <h2 className="mt-8 font-display text-lg font-bold">Payments aur invoices</h2>
           <ul className="card mt-3 divide-y divide-slate-100">
             {orders.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <span>{fmt(o.invoiceDate ?? o.createdAt)} · {o.plan.name} · ₹{o.total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                <span>{fmt(o.invoiceDate ?? o.createdAt)} · {o.plan.name}{o.extendsOrderId ? ` · access extension +${o.extensionMonths}m` : o.extensionMonths > 0 ? ` + ${o.extensionMonths}m extension` : ""} · ₹{o.total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 {o.invoiceNo && <Link href={`/invoice/${o.id}`} className="font-semibold text-coral-text">Invoice {o.invoiceNo}</Link>}
               </li>
             ))}

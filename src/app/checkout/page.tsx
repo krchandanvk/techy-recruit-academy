@@ -12,6 +12,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { T } from "@/components/T";
 import { byNum } from "@/data/courses";
 import CheckoutForm from "./CheckoutForm";
+import { extensionOptions } from "@/lib/extensions";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
@@ -84,8 +85,17 @@ export default async function CheckoutPage({
   const now = new Date();
   const owned = await prisma.entitlement.findMany({
     where: { userId: user.id, courseNum: { in: first.courseNums }, status: "ACTIVE", expiryAt: { gt: now } },
-    select: { courseNum: true },
+    select: { courseNum: true, expiryAt: true },
   });
+  // Access is counted from now, or (one course already active) from its current
+  // expiry, matching how the order is fulfilled.
+  const latestOwned = owned.reduce<Date | null>((d, e) => (!d || e.expiryAt > d ? e.expiryAt : d), null);
+  const accessStart = first.courseNums.length === 1 && latestOwned ? latestOwned : now;
+  const checkoutOption = {
+    ...option,
+    extensions: r.plan.gstInclusive ? extensionOptions(r.plan.code, r.qty) : [],
+    accessStart: accessStart.toISOString(),
+  };
 
   return (
     <>
@@ -130,7 +140,7 @@ export default async function CheckoutPage({
             </ul>
           </section>
           <CheckoutForm
-            option={option}
+            option={checkoutOption}
             hasReward={!!(await availableDiscount(user.id))}
             initialState={user.state ?? ""}
             courseSlug={sp.course ?? null}

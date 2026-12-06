@@ -25,6 +25,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
       : order.plan.type === "PATH" ? `Online Career Course: ${CAREER_PATHS.find((p) => p.slug === order.pathSlug)?.name ?? ""} (${order.courseNums.length} courses)`
       : order.plan.type === "PICK_N" ? `Online courses: Pick Any ${order.plan.credits} (course credits)`
       : "Online courses: All-Access (all courses)";
+  const extOnly = !!order.extendsOrderId;
+  const extBase = extOnly ? await prisma.order.findUnique({ where: { id: order.extendsOrderId! }, select: { invoiceNo: true } }) : null;
   const intra = order.cgst > 0;
   const upgradeFrom = order.upgradeFromId ? await prisma.order.findUnique({ where: { id: order.upgradeFromId }, select: { invoiceNo: true } }) : null;
   const date = (order.invoiceDate ?? order.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -69,7 +71,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
         <tbody>
           <tr>
             <td className={cell}>1</td>
-            <td className={cell}>{item}<br /><span className="text-ink-3">Access period: {months} months (plan {order.plan.code}){order.couponCode ? ` · Coupon ${order.couponCode}` : ""}</span>
+            <td className={cell}>{extOnly ? `Learning access extension (${order.extensionMonths} months): ${item}` : item}<br />
+              {extOnly ? (
+                <span className="text-ink-3">Extends existing access{extBase?.invoiceNo ? ` (invoice ${extBase.invoiceNo})` : ""} by {order.extensionMonths} months from its expiry (plan {order.plan.code})</span>
+              ) : (
+                <span className="text-ink-3">Access period: {months} months (plan {order.plan.code}){order.couponCode ? ` · Coupon ${order.couponCode}` : ""}</span>
+              )}
+              {!extOnly && order.extensionMonths > 0 && <><br /><span className="text-ink-3">Includes optional learning access extension: +{order.extensionMonths} months ({inr(order.extensionPrice)} incl. GST); total access {months + order.extensionMonths} months.</span></>}
               {order.upgradeCredit > 0 && <><br /><span className="text-ink-3">Upgrade: {inr(order.upgradeCredit, 2)} paid earlier{upgradeFrom?.invoiceNo ? ` (invoice ${upgradeFrom.invoiceNo})` : ""} adjusted.</span></>}</td>
             <td className={cell}>{COMPANY.sac}</td>
             <td className={`${cell} text-right`}>{inr(order.taxable, 2)}</td>

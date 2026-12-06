@@ -1,11 +1,12 @@
 import "server-only";
-import type { Plan } from "@prisma/client";
+import type { Plan, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { CAREER_PATHS, COURSES, getCourse } from "@/data/courses";
 import { recordCommission } from "@/lib/affiliates";
 import { settleReferral } from "@/lib/referrals";
 import { emailInviteReward, emailPaymentSuccess } from "@/lib/email";
 import { after } from "next/server";
+import { extensionAvailable } from "@/lib/extensions";
 
 export type PurchaseInput = { planCode: string; courseSlug?: string | null; courseSlugs?: string[] | null; pathSlug?: string | null };
 /** qty: how many units of the plan are bought (several single courses in one order). */
@@ -97,10 +98,12 @@ async function sendPaymentEmail(orderId: string) {
     o.plan.type === "SINGLE" && o.courseNums[0] ? `${o.courseNums.length > 1 ? singleOrderTitle(o.courseNums) : getCourseByNum(o.courseNums[0])} (${o.plan.name})`
     : path ? `${path.name} Career Course`
     : o.plan.name;
+  const fullLabel = o.extendsOrderId ? `Learning access extension (+${o.extensionMonths} months): ${label}`
+    : o.extensionMonths > 0 ? `${label} + ${o.extensionMonths}-month access extension` : label;
   await emailPaymentSuccess({
-    to: o.user.email, name: o.user.name.split(" ")[0], label,
+    to: o.user.email, name: o.user.name.split(" ")[0], label: fullLabel,
     amount: `₹${o.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`,
-    invoiceNo: o.invoiceNo, orderId: o.id, isCredits: o.plan.type === "PICK_N",
+    invoiceNo: o.invoiceNo, orderId: o.id, isCredits: o.plan.type === "PICK_N" && !o.extendsOrderId,
   });
 }
 
@@ -153,7 +156,15 @@ async function grantOrder(orderId: string, payment: { razorpayPaymentId: string;
     await recordCommission(tx, order);
     // Invite-a-friend: reward the inviter (friend's first order); spend a used 10% reward.
     const inviterId = await settleReferral(tx, order);
-    const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
+    // Extension-only order (bought later from the dashboard): push the existing
+    // access forward from its current expiry; progress, notes, tests and
+    // certificates are untouched because nothing is deleted or re-created.
+    if (order.extendsOrderId) {
+      await extendOrderAccess(tx, order.userId, order.extendsOrderId, order.extensionMonths);
+      return { granted: true, inviterId };
+    }
+    // Base plan months + coupon bonus + optional extension bought at checkout.
+    const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths + order.extensionMonths;
     const now = new Date();
 
     if (order.plan.type === "PICK_N" && order.plan.credits) {
@@ -205,4 +216,76 @@ export async function claimCredit(userId: string, courseNum: number) {
 export async function creditsLeft(userId: string) {
   const credits = await prisma.planCredit.findMany({ where: { userId, expiryAt: { gt: new Date() } } });
   return credits.reduce((n, c) => n + Math.max(0, c.total - c.used), 0);
+}
+
+/**
+ * Add months to everything an earlier order unlocked, counted from the current
+ * expiry (or from now if it has already ended). Pick Any 10: the credit pool
+ * and every course claimed from it. Other plans: each course's latest access.
+ */
+export async function extendOrderAccess(tx: Prisma.TransactionClient, userId: string, orderId: string, months: number) {
+  if (months <= 0) return false;
+  const now = new Date();
+  const credit = await tx.planCredit.findFirst({ where: { orderId, userId } });
+  if (credit) {
+    const from = credit.expiryAt > now ? credit.expiryAt : now;
+    await tx.planCredit.update({ where: { id: credit.id }, data: { expiryAt: addMonths(from, months) } });
+  }
+  const base = await tx.order.findFirst({ where: { id: orderId, userId }, select: { courseNums: true } });
+  const fromOrder = await tx.entitlement.findMany({ where: { userId, orderId }, select: { courseNum: true } });
+  const nums = [...new Set([...(base?.courseNums ?? []), ...fromOrder.map((e) => e.courseNum)])];
+  for (const courseNum of nums) {
+    const latest = await tx.entitlement.findFirst({
+      where: { userId, courseNum, status: { in: ["ACTIVE", "EXPIRED"] } },
+      orderBy: { expiryAt: "desc" },
+    });
+    if (!latest) continue;
+    const from = latest.expiryAt > now ? latest.expiryAt : now;
+    await tx.entitlement.update({ where: { id: latest.id }, data: { expiryAt: addMonths(from, months), status: "ACTIVE" } });
+  }
+  return !!credit || nums.length > 0;
+}
+
+export type ExtendableOrder = {
+  orderId: string; planCode: string; planName: string; label: string; qty: number;
+  currentExpiry: Date | null;
+};
+
+/**
+ * Paid orders on a current plan that can still get a Learning Access
+ * Extension, with the date their access ends today. Used by the dashboard and
+ * re-checked by the server before any extension order is created.
+ */
+export async function extendableOrders(userId: string, onlyOrderId?: string): Promise<ExtendableOrder[]> {
+  const orders = await prisma.order.findMany({
+    where: { userId, status: "PAID", upgradedToId: null, extendsOrderId: null, ...(onlyOrderId ? { id: onlyOrderId } : {}) },
+    include: { plan: true },
+    orderBy: { createdAt: "desc" },
+  });
+  const out: ExtendableOrder[] = [];
+  for (const o of orders) {
+    if (!o.plan.gstInclusive || !extensionAvailable(o.plan.code)) continue;
+    let currentExpiry: Date | null = null;
+    if (o.plan.type === "PICK_N") {
+      const c = await prisma.planCredit.findFirst({ where: { orderId: o.id, userId } });
+      currentExpiry = c?.expiryAt ?? null;
+    } else {
+      for (const n of o.courseNums) {
+        const latest = await prisma.entitlement.findFirst({
+          where: { userId, courseNum: n, status: { in: ["ACTIVE", "EXPIRED"] } },
+          orderBy: { expiryAt: "desc" },
+        });
+        if (latest && (!currentExpiry || latest.expiryAt > currentExpiry)) currentExpiry = latest.expiryAt;
+      }
+    }
+    if (!currentExpiry) continue;
+    const path = o.pathSlug ? CAREER_PATHS.find((p) => p.slug === o.pathSlug) : null;
+    const label =
+      o.plan.type === "SINGLE" ? singleOrderTitle(o.courseNums)
+      : path ? `${path.name} Career Course`
+      : o.plan.type === "PICK_N" ? `Pick Any ${o.plan.credits ?? 10}`
+      : "All-Access";
+    out.push({ orderId: o.id, planCode: o.plan.code, planName: o.plan.name, label, qty: o.plan.type === "SINGLE" ? Math.max(1, o.courseNums.length) : 1, currentExpiry });
+  }
+  return out;
 }

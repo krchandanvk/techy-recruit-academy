@@ -6,9 +6,11 @@ import { T } from "@/components/T";
 import { gstFromInclusive, inr } from "@/lib/pricing";
 import { useCurrency } from "@/components/Currency";
 import { INDIAN_STATES } from "@/lib/states";
+import ExtensionPicker, { type ExtensionOption } from "@/components/ExtensionPicker";
+import { addMonthsSafe, extensionLabel } from "@/lib/extensions";
 
 type Upgrade = { credit: number; price: number; fromLabel: string; validTill: string };
-type Option = { code: string; name: string; months: number; mrp: number; price: number; priceUsd: number | null; qty?: number; upgrade: Upgrade | null };
+type Option = { code: string; name: string; months: number; mrp: number; price: number; priceUsd: number | null; qty?: number; upgrade: Upgrade | null; extensions?: ExtensionOption[]; accessStart?: string };
 
 declare global {
   interface Window {
@@ -54,6 +56,7 @@ const ERR: Record<string, { hi: string; en: string }> = {
   upgrade_no_coupon: { hi: "Upgrade credit ke saath coupon nahi lagta.", en: "Coupons cannot be combined with upgrade credit." },
   usd_not_available: { hi: "USD payment abhi chalu nahi hai. INR mein pay karo.", en: "USD payments aren't available yet. Please pay in INR." },
   reward_unavailable: { hi: "Aapka 10% reward ab available nahi hai (shayad kisi aur order mein use ho gaya). Page refresh karo.", en: "Your 10% reward is no longer available (it may have been used on another order). Please refresh the page." },
+  extension_invalid: { hi: "Yeh extension option is plan pe available nahi hai. Page refresh karo.", en: "This extension option is not available for this plan. Please refresh the page." },
   reward_no_upgrade: { hi: "Upgrade credit ke saath 10% reward nahi lagta.", en: "The 10% reward can't be combined with upgrade credit." },
   generic: { hi: "Kuch gadbad ho gayi. Dobara try karo.", en: "Something went wrong. Please try again." },
 };
@@ -82,8 +85,17 @@ export default function CheckoutForm({
   // Every price is FINAL and includes 18% GST; the breakup is shown for the invoice.
   const basePrice = up ? up.price : coupon ? coupon.price : opt.price;
   const rewardOff = useReward && !up ? Math.round(basePrice * 0.1) : 0;
-  const price = basePrice - rewardOff;
+  const planPrice = basePrice - rewardOff;
+  // Optional Learning Access Extension: "No extension" by default, added at its
+  // fixed price after any discount on the base plan. The server recomputes it.
+  const [extMonths, setExtMonths] = useState(0);
+  const extOptions = opt.extensions ?? [];
+  const extPrice = extOptions.find((o) => o.months === extMonths)?.price ?? 0;
+  const price = planPrice + extPrice;
   const gst = useMemo(() => gstFromInclusive(price, state || "Other"), [price, state]);
+  const accessStart = useMemo(() => new Date(opt.accessStart ?? Date.now()), [opt.accessStart]);
+  const baseMonths = opt.months + (coupon && !up ? coupon.extraMonths : 0);
+  const validTill = addMonthsSafe(accessStart, baseMonths + extMonths).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
   async function applyCoupon(code = couponInput, planCode = opt.code) {
     setCouponErr(null);
@@ -114,7 +126,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, courseSlugs, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up, useReward: useReward && !up }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, courseSlugs, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up, useReward: useReward && !up, extensionMonths: extMonths || undefined }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -220,6 +232,14 @@ export default function CheckoutForm({
         </label>
       )}
 
+      <ExtensionPicker
+        options={extOptions}
+        value={extMonths}
+        onChange={setExtMonths}
+        startIso={accessStart.toISOString()}
+        baseMonths={baseMonths}
+      />
+
       <dl className="mt-5 space-y-2 rounded-2xl bg-page p-4 text-sm">
         <div className="flex justify-between"><dt>MRP</dt><dd className="text-ink-3"><s>{inr(opt.mrp)}</s></dd></div>
         <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - (up ? opt.price : basePrice))}</dd></div>
@@ -228,8 +248,14 @@ export default function CheckoutForm({
         {coupon && coupon.extraMonths > 0 && (
           <div className="flex justify-between"><dt><T hi="Extra free months" en="Extra free months" /></dt><dd className="text-[#166534]">+ {coupon.extraMonths}</dd></div>
         )}
+        {extPrice > 0 && (
+          <>
+            <div className="flex justify-between border-t border-slate-200 pt-2"><dt><T hi="Plan price" en="Plan price" /></dt><dd className="tabular-nums">{inr(planPrice, planPrice % 1 ? 2 : 0)}</dd></div>
+            <div className="flex justify-between"><dt><T hi={`Learning access extension (+${extensionLabel(extMonths).hi})`} en={`Learning access extension (+${extensionLabel(extMonths).en})`} /></dt><dd className="tabular-nums">+ {inr(extPrice)}</dd></div>
+          </>
+        )}
         <div className="flex justify-between border-t border-slate-200 pt-2 font-display text-lg font-bold">
-          <dt><T hi="Kul rakam (GST shamil)" en="Total (incl. GST)" /></dt>
+          <dt><T hi="Final payable (GST shamil)" en="Final payable (incl. GST)" /></dt>
           <dd className="tabular-nums">{inr(gst.total, 2)}</dd>
         </div>
         <div className="flex justify-between text-xs text-ink-3"><dt><T hi="Isme taxable value" en="Of which taxable value" /></dt><dd className="tabular-nums">{inr(gst.taxable, 2)}</dd></div>
@@ -238,6 +264,7 @@ export default function CheckoutForm({
         ) : (
           <div className="flex justify-between text-xs text-ink-3"><dt>{state ? "IGST 18%" : "GST 18%"}</dt><dd className="tabular-nums">{inr(gst.igst, 2)}</dd></div>
         )}
+        <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-semibold"><dt><T hi="Access valid till" en="Access valid till" /></dt><dd className="tabular-nums">{validTill}</dd></div>
         <p className="text-xs text-ink-3"><T hi="Checkout pe koi extra tax nahi lagta." en="No extra tax is added at checkout." /></p>
       </dl>
 

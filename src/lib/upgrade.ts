@@ -50,6 +50,7 @@ export async function quoteUpgrade(userId: string, target: Plan, targetCourseNum
       userId,
       status: "PAID",
       upgradedToId: null,
+      extendsOrderId: null, // extension-only orders are not a plan to upgrade from
       fulfilledAt: { gte: since },
       plan: { type: { in: types as never }, durationMonths: { lte: target.durationMonths } },
     },
@@ -77,7 +78,7 @@ export type UpgradeOffer = { pathSlug: string; pathName: string; fromLabel: stri
 export async function pathUpgradeOffers(userId: string): Promise<UpgradeOffer[]> {
   const since = new Date(Date.now() - UPGRADE_DAYS * 86_400_000);
   const singles = await prisma.order.findMany({
-    where: { userId, status: "PAID", upgradedToId: null, fulfilledAt: { gte: since }, plan: { type: "SINGLE" } },
+    where: { userId, status: "PAID", upgradedToId: null, extendsOrderId: null, fulfilledAt: { gte: since }, plan: { type: "SINGLE" } },
     include: { plan: true },
     orderBy: { fulfilledAt: "desc" },
   });

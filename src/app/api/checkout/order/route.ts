@@ -5,6 +5,7 @@ import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
 import { purchaseAllowed } from "@/lib/availability";
 import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
+import { extensionPrice } from "@/lib/extensions";
 import { COMPANY } from "@/lib/company";
 import { quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; courseSlugs?: string[]; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean; useReward?: boolean;
+    planCode?: string; courseSlug?: string; courseSlugs?: string[]; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean; useReward?: boolean; extensionMonths?: number;
   };
   // USD (international cards) stays off until GST treatment is confirmed and
   // Razorpay international payments are enabled.
@@ -80,6 +81,17 @@ export async function POST(req: NextRequest) {
     price -= rewardDiscount;
     rewardId = reward.id;
   }
+  // Optional Learning Access Extension: never preselected, priced only from the
+  // approved table on the server, added at full price after any discount on the
+  // base plan (coupons, rewards and upgrade credit apply to the base plan only).
+  const extMonths = body.extensionMonths === undefined || body.extensionMonths === null || body.extensionMonths === 0 ? 0 : Number(body.extensionMonths);
+  let extPrice = 0;
+  if (extMonths) {
+    const p = purchase.plan.gstInclusive ? extensionPrice(purchase.plan.code, extMonths, qty) : null;
+    if (p === null) return NextResponse.json({ error: "extension_invalid" }, { status: 400 });
+    extPrice = p;
+    price += extPrice;
+  }
   // The friend who invited this buyer (typed code wins over the ?invite= cookie).
   const referrerId = typedInvite ?? (await validInviter(req.cookies.get(REFERRAL.cookie)?.value, user.id));
   // A referral code typed at checkout wins over the ?ref= link cookie.
@@ -91,8 +103,8 @@ export async function POST(req: NextRequest) {
     data: {
       userId: user.id,
       planId: purchase.plan.id,
-      mrp: purchase.plan.mrp * qty,
-      discount: Math.max(0, Math.round(purchase.plan.mrp * qty - gst.total)),
+      mrp: purchase.plan.mrp * qty + extPrice,
+      discount: Math.max(0, Math.round(purchase.plan.mrp * qty + extPrice - gst.total)),
       taxable: gst.taxable,
       cgst: gst.cgst,
       sgst: gst.sgst,
@@ -111,6 +123,8 @@ export async function POST(req: NextRequest) {
       referrerId,
       rewardId,
       rewardDiscount,
+      extensionMonths: extMonths,
+      extensionPrice: extPrice,
     },
   });
 
@@ -123,7 +137,9 @@ export async function POST(req: NextRequest) {
         plan_id: purchase.plan.code,
         plan_name: purchase.plan.name,
         item: purchase.label.slice(0, 200),
-        validity_months: String(purchase.plan.durationMonths + purchase.plan.bonusMonths + extraMonths),
+        validity_months: String(purchase.plan.durationMonths + purchase.plan.bonusMonths + extraMonths + extMonths),
+        extension_months: String(extMonths),
+        extension_inr: String(extPrice),
         tax_mode: "GST_INCLUSIVE_18",
         legal_entity: COMPANY.legalName,
         gstin: COMPANY.gstin,
@@ -136,7 +152,7 @@ export async function POST(req: NextRequest) {
       amount: rzp.amount,
       currency: rzp.currency,
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim(),
-      description: `${purchase.label} (Inclusive of GST)`.slice(0, 250),
+      description: `${purchase.label}${extMonths ? ` + ${extMonths}-month access extension` : ""} (Inclusive of GST)`.slice(0, 250),
       prefill: { name: user.name, email: user.email, contact: user.mobile ?? "" },
     });
   } catch (e) {
