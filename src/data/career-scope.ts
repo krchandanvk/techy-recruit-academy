@@ -477,6 +477,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: SQL Developer starting ~₹2 L; highest ~₹12.4 L", url: "https://ambitionbox.com/profile/sql-developer-salary", asOf: "2025" },
     ],
   },
+  52: {
+    whyItHelps: [
+      { hi: "Campus placement aur product companies ke coding rounds mein DSA hi pehla filter hai.", en: "DSA is the first filter in campus placements and product-company coding rounds." },
+      { hi: "Python + 11 patterns: naya sawaal bhi pehchaan sakte ho, ratta nahi.", en: "Python + 11 patterns: you can recognise new questions instead of memorising." },
+      { hi: "100 solved problems + 2 projects GitHub pe: recruiter ko dikhane layak proof.", en: "100 solved problems + 2 projects on GitHub: proof you can show recruiters." },
+    ],
+    roles: ["Junior Python Developer", "Software Engineer Trainee / Graduate Engineer", "Backend Developer (junior)", "QA Automation (Python) Trainee", "Aage: Software Developer, Senior Developer"],
+    ctc: [
+      { title: "Junior Python Developer", fresher: "₹1 - 5.6 L (0-2 saal)", mid: "₹2.5 - 4.45 L (typical), avg ~₹3.24 L", senior: "top 10% ~₹10.2 L" },
+      { title: "Software Developer (aage ka raasta)", fresher: "₹3 - 7 L (Junior SDE)", mid: "₹5 - 11 L", senior: "₹7 - 15 L (Senior)" },
+    ],
+    ctcNote: { hi: "Service companies mein fresher pay kam se shuru hota hai; DSA strong ho to product companies aur startups kaafi zyada dete hain. Projects aur internships se farak padta hai.", en: "Fresher pay starts lower at service companies; with strong DSA, product companies and startups pay much more. Projects and internships make a difference." },
+    companyTypes: ["IT services companies (campus hiring)", "Product companies aur startups", "GCCs (global capability centres)", "Fintech, e-commerce, SaaS"],
+    exampleCompanies: ["TCS", "Infosys", "Wipro", "Zoho"],
+    cities: [...METRO, "Kolkata", "Coimbatore", "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior Developer / Graduate Engineer Trainee.", en: "0-2 yrs: Junior Developer or Graduate Engineer Trainee." },
+      { hi: "2-5 saal: Software Developer / Backend Engineer.", en: "2-5 yrs: Software Developer or Backend Engineer." },
+      { hi: "5+ saal: Senior Developer, Tech Lead.", en: "5+ yrs: Senior Developer, Tech Lead." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Jr Python Developer ₹1-5.6 L (0-2 yrs, 925 salaries)", url: "https://ambitionbox.com/profile/jr-python-developer-salary", asOf: "Feb 2025" },
+      { label: "Glassdoor: Junior Python Developer avg ~₹3.24 L; typical ₹2.5-4.45 L; 90th percentile ~₹10.2 L; trajectory Junior SDE ₹3-7 L, SDE ₹5-11 L, Senior ₹7-15 L", url: "https://www.glassdoor.co.in/Salaries/junior-python-developer-salary-SRCH_KO0,23_IP2.htm", asOf: "Jul 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
