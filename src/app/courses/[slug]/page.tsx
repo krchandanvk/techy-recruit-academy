@@ -76,13 +76,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </section>
           </div>
 
-          <aside aria-label="Plans" className="flex-[1_1_300px] lg:sticky lg:top-4">
+          <aside id="plans" aria-label="Plans" className="flex-[1_1_300px] scroll-mt-4 lg:sticky lg:top-4">
             <div className="card p-6">
               <h2 className="font-display text-xl font-bold"><T hi="Is course ke plans" en="Plans for this course" /></h2>
               <div className="mt-3 rounded-2xl border-2 border-coral-dark bg-coral-tint p-4">
                 <div className="flex items-center justify-between">
                   <span className="font-bold"><T hi="Single course · 6 mahine access" en="Single course · 6 months of access" /></span>
-                  <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">{SINGLE.discountLabel}</span>
+                  <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-xs font-bold text-[#166534]">{SINGLE.discountLabel}</span>
                 </div>
                 <div className="mt-1 text-sm text-ink-3"><s><Money inr={SINGLE.inr.original} usd={SINGLE.usd.original} /></s></div>
                 <div className="font-display text-2xl font-bold"><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /> <span className="text-sm font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span></div>
@@ -119,6 +119,25 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               </div>
             )}
           </aside>
+        </div>
+        {/* Mobile: price and enroll always one tap away (desktop has the sticky plans card) */}
+        <div className="h-20 lg:hidden" aria-hidden="true" />
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="font-display text-xl font-bold leading-tight"><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /> <span className="text-xs font-medium text-ink-3"><T hi="GST shamil" en="incl. GST" /></span></div>
+              <div className="text-xs text-ink-3"><s><Money inr={SINGLE.inr.original} usd={SINGLE.usd.original} /></s> <span className="font-bold text-green-700">{SINGLE.discountLabel}</span> · <T hi="6 mahine access" en="6 months access" /></div>
+            </div>
+            {ready && PAYMENTS ? (
+              <Link href={`/checkout?plan=single&course=${course.slug}`} className="inline-flex min-h-12 flex-none items-center rounded-2xl bg-coral-dark px-5 font-bold text-white">
+                <T hi="Enroll karo" en="Enroll now" />
+              </Link>
+            ) : (
+              <a href="#plans" className="inline-flex min-h-12 flex-none items-center rounded-2xl bg-navy px-5 font-bold text-white">
+                {ready ? <T hi="Plans dekho" en="See plans" /> : <T hi="Launch pe batana" en="Notify me" />}
+              </a>
+            )}
+          </div>
         </div>
       </main>
       <SiteFooter />

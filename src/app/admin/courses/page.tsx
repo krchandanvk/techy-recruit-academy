@@ -72,7 +72,7 @@ export default async function AdminCourses({
                   <td className="p-3">
                     <Link href={`/admin/courses/${c.num}`} className="font-semibold text-navy hover:text-coral-text">{c.title}</Link>
                     {PHASE1_NUMS.includes(c.num) && (
-                      <span className="ml-2 rounded-full bg-coral-tint px-2 py-0.5 text-[11px] font-bold text-coral-text">Phase 1</span>
+                      <span className="ml-2 rounded-full bg-coral-tint px-2 py-0.5 text-xs font-bold text-coral-text">Phase 1</span>
                     )}
                   </td>
                   <td className="p-3 text-ink-2">{c.category.name}</td>

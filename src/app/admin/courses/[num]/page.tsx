@@ -147,11 +147,11 @@ export default async function CourseBuilder({ params, searchParams }: { params: 
                     <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm">
                       <span className="text-ink-3">{mi + 1}.{li + 1}</span>
                       <span className="font-semibold">{l.title}</span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-ink-2">{TYPE_LABEL[l.type] ?? l.type}</span>
+                      <span className="rounded-full bg-white px-2 py-0.5 text-xs text-ink-2">{TYPE_LABEL[l.type] ?? l.type}</span>
                       {l.durationSec ? <span className="text-xs text-ink-3">{Math.round(l.durationSec / 60)} min</span> : null}
-                      {l.isFreePreview && <span className="rounded-full bg-coral-tint px-2 py-0.5 text-[11px] text-coral-text">Free preview</span>}
-                      {!l.bodyHi && <span className="text-[11px] text-[#92400E]">Content baaki</span>}
-                      {l.bodyHi && !l.bodyEn && <span className="text-[11px] text-ink-3">English baaki</span>}
+                      {l.isFreePreview && <span className="rounded-full bg-coral-tint px-2 py-0.5 text-xs text-coral-text">Free preview</span>}
+                      {!l.bodyHi && <span className="text-xs text-[#92400E]">Content baaki</span>}
+                      {l.bodyHi && !l.bodyEn && <span className="text-xs text-ink-3">English baaki</span>}
                     </summary>
                     <div className="border-t border-slate-200 p-3">
                       <Link href={`/admin/courses/${course.num}/lessons/${l.id}`} className="mb-3 inline-flex min-h-9 items-center rounded-lg bg-coral-dark px-3 text-xs font-bold text-white no-underline">

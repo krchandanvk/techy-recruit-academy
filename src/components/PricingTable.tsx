@@ -31,7 +31,7 @@ function Price({ t, big = false }: { t: Tier; big?: boolean }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <del className="text-sm text-ink-3"><Money inr={t.inr.original} usd={t.usd.original} /></del>
-        <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-bold text-[#166534]">{t.discountLabel}</span>
+        <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-xs font-bold text-[#166534]">{t.discountLabel}</span>
       </div>
       <p className={`font-display font-bold text-navy ${big ? "text-3xl" : "text-xl"}`}><Money inr={t.inr.final} usd={t.usd.final} /></p>
       <p className="text-xs text-ink-3"><T hi="GST shamil" en="incl. GST" /></p>
@@ -93,7 +93,7 @@ export function PricingTable({ heading = true, id, bundlesOpen = true }: { headi
               <tr key={t.id} className={`border-t border-slate-100 align-top ${t.isFeatured ? "bg-coral-tint/70" : ""}`}>
                 <td className="p-4">
                   <p className="font-display text-base font-bold"><T {...t.name} /></p>
-                  {t.badge && <span className="mt-1 inline-block rounded-full bg-navy px-2 py-0.5 text-[11px] font-semibold text-white">{t.badge}</span>}
+                  {t.badge && <span className="mt-1 inline-block rounded-full bg-navy px-2 py-0.5 text-xs font-semibold text-white">{t.badge}</span>}
                 </td>
                 <td className="p-4"><Perks t={t} /></td>
                 <td className="p-4 font-semibold"><T {...t.validity} /></td>
@@ -116,7 +116,7 @@ export function PricingTable({ heading = true, id, bundlesOpen = true }: { headi
                 <p className="font-display text-lg font-bold"><T {...t.name} /></p>
                 <p className="text-xs font-semibold text-ink-3"><T {...t.validity} /></p>
               </div>
-              {t.badge && <span className="rounded-full bg-navy px-2 py-0.5 text-[11px] font-semibold text-white">{t.badge}</span>}
+              {t.badge && <span className="rounded-full bg-navy px-2 py-0.5 text-xs font-semibold text-white">{t.badge}</span>}
             </div>
             <div className="mt-3"><Price t={t} big /></div>
             <p className="mt-1 text-xs text-ink-2">

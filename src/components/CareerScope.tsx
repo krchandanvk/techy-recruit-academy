@@ -20,7 +20,19 @@ export function CareerScopeBlock({ scope, compact = false }: { scope: CareerScop
       {scope.ctc && (
         <>
           <h3 className={h}><T hi="Salary (CTC/saal, approx)" en="Salary (CTC per year, approx)" /></h3>
-          <div className="mt-2 overflow-x-auto">
+          <ul className="mt-2 space-y-2 sm:hidden">
+            {scope.ctc.map((r) => (
+              <li key={r.title} className="rounded-xl bg-page p-3 text-sm">
+                <div className="font-semibold">{r.title}</div>
+                <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+                  <dt className="text-ink-3"><T hi="Fresher" en="Fresher" /></dt><dd>{r.fresher}</dd>
+                  <dt className="text-ink-3"><T hi="~3 saal" en="~3 yrs" /></dt><dd>{r.mid}</dd>
+                  <dt className="text-ink-3"><T hi="5+ saal" en="5+ yrs" /></dt><dd>{r.senior}</dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[480px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-300">

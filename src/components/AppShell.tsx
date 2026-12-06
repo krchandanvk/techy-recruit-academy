@@ -60,13 +60,13 @@ export function AppShell({
   return (
     <div className="min-h-screen md:flex">
       <aside className="bg-navy text-[#E2E4F3] md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col">
-        <div className="flex items-center gap-2 px-5 py-5">
+        <div className="flex items-center gap-2 px-4 py-3 md:px-5 md:py-5">
           <Logo />
           <Link href="/" className="font-display text-base font-bold text-coral no-underline">
             Techy Recruit Academy
           </Link>
         </div>
-        <nav aria-label={title} className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible">
+        <nav aria-label={title} className="no-scrollbar flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible">
           {nav.map((n) => {
             const isActive = active === n.href;
             return (
@@ -81,7 +81,7 @@ export function AppShell({
                 <Icon name={n.icon} />
                 <span>{n.label}</span>
                 {n.soon && (
-                  <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${isActive ? "bg-coral-tint text-coral-text" : "bg-navy-3 text-[#E2E4F3]"}`}>
+                  <span className={`ml-auto rounded-full px-2 py-0.5 text-xs ${isActive ? "bg-coral-tint text-coral-text" : "bg-navy-3 text-[#E2E4F3]"}`}>
                     Soon
                   </span>
                 )}
@@ -102,8 +102,8 @@ export function AppShell({
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3 md:px-8">
-          <h1 className="font-display text-xl font-bold">{title}</h1>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 md:px-8">
+          <h1 className="font-display text-lg font-bold md:text-xl">{title}</h1>
           <div className="flex items-center gap-2 text-sm">
             {extraLink && (
               <Link href={extraLink.href} className="rounded-xl px-3 py-2 font-semibold text-coral-text">
@@ -115,7 +115,7 @@ export function AppShell({
             </form>
           </div>
         </header>
-        <main className="px-5 py-6 md:px-8">{children}</main>
+        <main className="px-4 py-5 md:px-8 md:py-6">{children}</main>
       </div>
     </div>
   );

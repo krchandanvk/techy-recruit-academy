@@ -64,7 +64,7 @@ export function PathsPicker({ paths, payments, ready = [], pathsOpen = [] }: { p
                       ) : null}
                       <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-coral-tint text-xs font-bold text-coral-text">{i + 1}</span>
                       <Link href={`/courses/${c.slug}`} className="hover:underline">{c.title}</Link>
-                      {!ok && <span className="flex-none rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
+                      {!ok && <span className="flex-none rounded-full bg-[#FEF3C7] px-2 py-0.5 text-xs font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
                       <span className="ml-auto flex-none text-xs text-ink-3">{c.weeks} <T hi="hafte" en="weeks" /></span>
                     </div>
                   </li>

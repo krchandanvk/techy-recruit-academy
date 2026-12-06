@@ -25,13 +25,13 @@ function StepsRail({ sections, lang }: { sections: Section[]; lang: "hi" | "en" 
       <ol className="mt-2 space-y-1">
         {sections.map((s) => (
           <li key={s.id}>
-            <a href={`#${s.id}`} className="flex items-start gap-2 rounded-lg px-1 py-1 text-sm text-navy no-underline hover:bg-page">
+            <a href={`#${s.id}`} className="flex items-start gap-2 rounded-lg px-1 py-1.5 text-sm text-navy no-underline hover:bg-page">
               <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${s.step && "JHO".includes(s.step) ? "bg-coral-dark" : "bg-navy"}`}>
                 {s.step ?? "•"}
               </span>
               <span className="min-w-0">
                 {s.title}
-                {s.step && <span className="block text-[11px] text-ink-3">{STEPS[s.step][lang]}</span>}
+                {s.step && <span className="block text-xs text-ink-3">{STEPS[s.step][lang]}</span>}
               </span>
             </a>
           </li>
@@ -102,12 +102,12 @@ export default async function LessonPage({
             {lessons[idx].moduleTitle} · <T hi={`Lesson ${idx + 1} / ${lessons.length}`} en={`Lesson ${idx + 1} of ${lessons.length}`} /> · ~{readingMinutes(lesson.bodyHi)} min
             {lesson.isFreePreview && access !== "full" && <> · <span className="text-coral-text">Free preview</span></>}
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold leading-tight">{lesson.title}</h1>
+          <h1 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">{lesson.title}</h1>
 
           {!lesson.bodyHi ? (
             <p className="card mt-6 p-6 text-ink-2"><T hi="Is lesson ka content jald aa raha hai." en="This lesson's content is coming soon." /></p>
           ) : (
-            <div className="card mt-6 p-5 sm:p-8">
+            <div className="card mt-4 px-4 py-5 sm:mt-6 sm:p-8">
               <div className="t-hi"><div className="lesson-body" dangerouslySetInnerHTML={{ __html: hi.html }} /></div>
               <div className="t-en">
                 {!en && <p className="mb-4 rounded-lg bg-[#FEF3C7] px-3 py-2 text-sm text-[#92400E]">English version coming soon. Showing the Hinglish lesson.</p>}
@@ -167,7 +167,7 @@ export default async function LessonPage({
           ) : null}
 
           <div className="mt-6 flex justify-between text-sm">
-            {prev && canOpenLesson(access, prev.isFreePreview) ? <Link href={`/learn/${slug}/${prev.id}`} className="font-semibold text-coral-text">← {prev.title}</Link> : <span />}
+            {prev && canOpenLesson(access, prev.isFreePreview) ? <Link href={`/learn/${slug}/${prev.id}`} className="inline-flex min-h-11 max-w-full items-center rounded-xl px-1 font-semibold text-coral-text"><span className="truncate">← {prev.title}</span></Link> : <span />}
           </div>
         </article>
 

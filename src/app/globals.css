@@ -222,3 +222,7 @@ html[data-cur="usd"] .inr-only { display: none; }
   .cert { position: fixed; inset: 0; width: 297mm; height: 210mm; aspect-ratio: auto; box-shadow: none; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
 }
+
+/* Horizontal scrollers on mobile: keep swipe, hide the bar */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

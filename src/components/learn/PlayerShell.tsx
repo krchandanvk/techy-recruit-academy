@@ -18,24 +18,10 @@ export function PlayerShell({
 }: {
   user: User; course: LoadedCourse; access: Access; progress: ProgressMap; activeLessonId?: string; percent: number; children: React.ReactNode;
 }) {
-  return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
-          <Link href="/dashboard" className="text-sm font-semibold text-coral-text no-underline">← <T hi="Dashboard" en="Dashboard" /></Link>
-          <Link href={`/learn/${course.slug}`} className="min-w-0 flex-1 truncate font-display font-bold text-navy no-underline">{course.title}</Link>
-          <div className="flex items-center gap-2 text-xs text-ink-3" aria-label={`${percent}% complete`}>
-            <span className="h-2 w-24 overflow-hidden rounded-full bg-page"><span className="block h-full bg-coral-dark" style={{ width: `${percent}%` }} /></span>
-            {percent}%
-          </div>
-          <LangSwitch />
-        </div>
-      </header>
-
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[18rem_1fr]">
-        <nav aria-label="Lessons" className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          <details className="card p-3 lg:!block" open>
-            <summary className="cursor-pointer px-1 text-sm font-bold lg:hidden"><T hi="Saare lessons" en="All lessons" /></summary>
+  const allLessons = course.modules.flatMap((m) => m.lessons);
+  const activePos = activeLessonId ? allLessons.findIndex((l) => l.id === activeLessonId) + 1 : 0;
+  const list = (
+    <>
             <ol className="space-y-4 p-1">
               {course.modules.map((m, mi) => (
                 <li key={m.id}>
@@ -53,13 +39,13 @@ export function PlayerShell({
                             <Link
                               href={open ? `/learn/${course.slug}/${l.id}` : `/learn/${course.slug}`}
                               aria-current={active ? "page" : undefined}
-                              className={`flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm no-underline ${active ? "bg-navy text-white" : "text-navy hover:bg-page"}`}
+                              className={`flex items-start gap-2 rounded-lg px-2 py-2 text-sm no-underline lg:py-1.5 ${active ? "bg-navy text-white" : "text-navy hover:bg-page"}`}
                             >
-                              <span aria-hidden className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${done ? "bg-[#16A34A] text-white" : active ? "border border-white" : "border border-slate-300"}`}>
+                              <span aria-hidden className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs ${done ? "bg-[#16A34A] text-white" : active ? "border border-white" : "border border-slate-300"}`}>
                                 {done ? "✓" : !open ? "🔒" : ""}
                               </span>
                               <span className="min-w-0 flex-1">{l.title}</span>
-                              {l.type === "task" && <span className={`text-[10px] ${active ? "text-white/80" : "text-coral-text"}`}>Task</span>}
+                              {l.type === "task" && <span className={`text-xs ${active ? "text-white/80" : "text-coral-text"}`}>Task</span>}
                             </Link>
                           </li>
                         );
@@ -79,9 +65,39 @@ export function PlayerShell({
                 <span aria-hidden="true">🎓</span> <T hi="Final test aur certificate" en="Final test and certificate" />
               </Link>
             )}
+    </>
+  );
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+          <Link href="/dashboard" aria-label="Dashboard" className="inline-flex min-h-10 flex-none items-center rounded-lg px-1 text-sm font-semibold text-coral-text no-underline">←<span className="ml-1 hidden sm:inline"><T hi="Dashboard" en="Dashboard" /></span></Link>
+          <Link href={`/learn/${course.slug}`} className="min-w-0 flex-1 truncate font-display text-sm font-bold text-navy no-underline sm:text-base">{course.title}</Link>
+          <div className="flex flex-none items-center gap-2 text-xs text-ink-3" aria-label={`${percent}% complete`}>
+            <span className="hidden h-2 w-24 overflow-hidden rounded-full bg-page sm:block"><span className="block h-full bg-coral-dark" style={{ width: `${percent}%` }} /></span>
+            {percent}%
+          </div>
+          <div className="flex-none"><LangSwitch /></div>
+        </div>
+        <div className="h-1 bg-page sm:hidden" aria-hidden="true"><div className="h-full bg-coral-dark" style={{ width: `${percent}%` }} /></div>
+      </header>
+
+      <div className="mx-auto grid max-w-7xl gap-4 px-3 py-4 sm:gap-6 sm:px-4 sm:py-6 lg:grid-cols-[18rem_1fr]">
+        <nav aria-label="Lessons" className={`${activeLessonId ? "" : "order-2 lg:order-none"} lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto`}>
+          {/* Mobile: collapsed on lesson pages so the lesson comes first */}
+          <details className="card group p-3 lg:hidden" open={!activeLessonId}>
+            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 px-1 text-sm font-bold">
+              <span>
+                <T hi="Saare lessons" en="All lessons" />
+                {activePos > 0 && <span className="ml-2 font-medium text-ink-3"><T hi={`(${activePos} / ${allLessons.length})`} en={`(${activePos} of ${allLessons.length})`} /></span>}
+              </span>
+              <span aria-hidden="true" className="text-ink-3 transition-transform group-open:rotate-180">⌄</span>
+            </summary>
+            {list}
           </details>
+          <div className="card hidden p-3 lg:block">{list}</div>
         </nav>
-        <main id="main" className="min-w-0">{children}</main>
+        <main id="main" className={`min-w-0 ${activeLessonId ? "" : "order-1 lg:order-none"}`}>{children}</main>
       </div>
       {access === "full" && <Watermark user={user} />}
     </div>

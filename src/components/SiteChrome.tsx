@@ -4,6 +4,7 @@ import { T } from "@/components/T";
 import { LangSwitch } from "@/components/LangSwitch";
 import { CurrencySwitch } from "@/components/Currency";
 import { AccountButton } from "@/components/AccountButton";
+import { MobileMenu } from "@/components/MobileMenu";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -22,36 +23,44 @@ const NAV: { href: string; hi: string; en: string }[] = [
 ];
 
 export function SiteHeader({ active }: { active?: string }) {
+  const link = (n: (typeof NAV)[number], mobile: boolean) => (
+    <Link
+      key={n.href}
+      href={n.href}
+      aria-current={active === n.href ? "page" : undefined}
+      className={
+        (mobile ? "flex min-h-12 items-center rounded-xl px-4 text-base " : "rounded-full px-3 py-2.5 ") +
+        (active === n.href ? "bg-page font-semibold text-navy" : "text-[#E2E4F3] hover:text-white")
+      }
+    >
+      <T hi={n.hi} en={n.en} />
+    </Link>
+  );
   return (
-    <header className="mx-auto max-w-6xl px-4 pt-4">
-      <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[22px] bg-navy px-5 py-3">
-        <Link href="/" className="flex items-center gap-2 no-underline">
-          <Logo />
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-lg font-bold text-coral">Techy Recruit Academy</span>
-            <span className="text-[11px] font-medium tracking-wide text-[#E2E4F3]">{COMPANY.tagline}</span>
+    <header className="mx-auto max-w-6xl px-4 pt-3 sm:pt-4">
+      <nav aria-label="Main" className="relative flex items-center justify-between gap-3 rounded-[22px] bg-navy px-4 py-2.5 sm:px-5 sm:py-3">
+        <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
+          <Logo className="flex-none" />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-display text-base font-bold text-coral sm:text-lg">Techy Recruit Academy</span>
+            <span className="hidden text-xs font-medium tracking-wide text-[#E2E4F3] sm:block">{COMPANY.tagline}</span>
           </span>
         </Link>
-        <div className="flex flex-wrap text-sm">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active === n.href ? "page" : undefined}
-              className={
-                active === n.href
-                  ? "rounded-full bg-page px-3 py-2.5 font-semibold text-navy"
-                  : "px-3 py-2.5 text-[#E2E4F3] hover:text-white"
-              }
-            >
-              <T hi={n.hi} en={n.en} />
-            </Link>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="hidden text-sm lg:flex">{NAV.map((n) => link(n, false))}</div>
+        <div className="hidden items-center gap-2 lg:flex">
           <LangSwitch />
           <CurrencySwitch />
           <AccountButton />
+        </div>
+        <div className="flex flex-none items-center gap-2 lg:hidden">
+          <AccountButton compact />
+          <MobileMenu>
+            <div className="flex flex-col">{NAV.map((n) => link(n, true))}</div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-navy-3 px-1 pt-3">
+              <LangSwitch />
+              <CurrencySwitch />
+            </div>
+          </MobileMenu>
         </div>
       </nav>
     </header>
@@ -62,7 +71,7 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto mt-12 max-w-6xl px-4 pb-10 text-center text-xs leading-relaxed text-ink-3">
       <p className="mb-3 font-display text-base font-bold text-navy">{COMPANY.brand}: {COMPANY.tagline}</p>
-      <div className="mb-3 flex flex-wrap justify-center gap-4 text-sm">
+      <div className="mb-3 flex flex-wrap justify-center gap-x-2 text-sm [&>a]:inline-flex [&>a]:min-h-10 [&>a]:items-center [&>a]:px-2">
         <Link href="/legal/terms">Terms &amp; Conditions</Link>
         <Link href="/legal/privacy">Privacy Policy</Link>
         <Link href="/legal/refund">Refund &amp; Cancellation</Link>

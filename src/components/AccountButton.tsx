@@ -10,14 +10,14 @@ import { T } from "@/components/T";
 // If the session has expired, /dashboard simply redirects to /login.
 const hasSession = () => document.cookie.split(";").some((c) => /^\s*sb-[^=]+-auth-token(\.\d+)?=./.test(c));
 
-export function AccountButton() {
+export function AccountButton({ compact = false }: { compact?: boolean }) {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => setSignedIn(hasSession()), []);
 
-  const cls = "inline-flex min-h-11 items-center rounded-xl bg-coral-dark px-4 text-sm font-bold text-white";
+  const cls = `inline-flex min-h-11 items-center rounded-xl bg-coral-dark text-sm font-bold text-white ${compact ? "px-3" : "px-4"}`;
   return signedIn ? (
-    <Link href="/dashboard" className={cls}><T hi="Mera dashboard" en="My dashboard" /></Link>
+    <Link href="/dashboard" className={cls}>{compact ? <T hi="Dashboard" en="Dashboard" /> : <T hi="Mera dashboard" en="My dashboard" />}</Link>
   ) : (
-    <Link href="/login" className={cls}><T hi="Login / Sign up" en="Log in / Sign up" /></Link>
+    <Link href="/login" className={cls}>{compact ? <T hi="Login" en="Log in" /> : <T hi="Login / Sign up" en="Log in / Sign up" />}</Link>
   );
 }

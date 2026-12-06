@@ -11,7 +11,7 @@ export function CourseCard({ course, ready = true }: { course: Course; ready?: b
   const scope = scopeFor(course);
   const start = scope.ctc?.[0];
   return (
-    <article className="card flex flex-col gap-3 p-5">
+    <article className="card flex w-full flex-col gap-3 p-5">
       <div className="flex items-center justify-between">
         <span className="rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: cat.tint, color: cat.text }}>
           {cat.name}

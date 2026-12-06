@@ -244,7 +244,7 @@ export function CourseFinder({ ready = [], pathsOpen = [], bundlesOpen = false }
                         <input type="checkbox" checked={on} disabled={!ok} onChange={() => toggle(c.num)} className="mt-0.5 h-5 w-5 shrink-0 accent-coral" />
                         <span className="flex-1">
                           <span className="font-semibold text-white">{i + 1}. {c.title}</span>
-                          {!ok && <span className="ml-2 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
+                          {!ok && <span className="ml-2 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-xs font-bold text-[#92400E]"><T hi="Jald aa raha hai" en="Coming soon" /></span>}
                           <span className="block text-[#C9CCE6]">
                             {paced(c.weeks)} <T hi="hafte" en="weeks" /> <T hi={`(roz ${TIME_LABEL[time]?.hi})`} en={`(${TIME_LABEL[time]?.en} a day)`} /> · {c.level}
                           </span>

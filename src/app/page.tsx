@@ -64,30 +64,30 @@ const TRUST: { t: B; d: B; href: string; label: B }[] = [
 export default async function Home() {
   const avail = await getAvailability();
   const readySet = new Set(avail.ready);
-  const launch = PHASE1_NUMS.map(byNum);
+  const launch = PHASE1_NUMS.map(byNum).sort((a, b) => Number(readySet.has(b.num)) - Number(readySet.has(a.num)));
 
   return (
     <>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4">
         {/* Hero */}
-        <section className="relative mt-6 overflow-hidden rounded-3xl bg-coral px-6 py-12 sm:px-10">
+        <section className="relative mt-4 overflow-hidden rounded-3xl bg-coral px-5 py-8 sm:mt-6 sm:px-10 sm:py-12">
           <div aria-hidden="true" className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#F4897E]" />
-          <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white">Built by Techy Recruit&apos;s Hiring Team • Launching Soon</span>
-          <p className="relative mt-4 font-display text-xl font-bold text-navy sm:text-2xl">{COMPANY.tagline}</p>
-          <h1 className="relative mt-2 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">
+          <span className="relative inline-block rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white"><T hi={`Techy Recruit ki hiring team ne banaya • ${avail.ready.length} courses live`} en={`Built by Techy Recruit's hiring team • ${avail.ready.length} courses live`} /></span>
+          <p className="relative mt-4 font-display text-lg font-bold text-navy sm:text-2xl">{COMPANY.tagline}</p>
+          <h1 className="relative mt-2 max-w-3xl font-display text-[1.9rem] font-bold leading-tight sm:text-5xl">
             <T hi="Seekho woh skills jinke liye hiring managers sach mein hire karte hain." en="Learn the exact skills hiring managers actually hire for." />
           </h1>
-          <p className="relative mt-3 max-w-2xl text-lg leading-relaxed">
+          <p className="relative mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">
             <T
               hi={`Real hiring managers ke banaye job-ready courses, Hinglish aur English mein. Roz 15 minute, portfolio project, QR-verified certificate, aur All-Access pe eligible students ko company referral.`}
               en={`Job-ready courses built by real hiring managers, in Hinglish and English. 15 minutes a day, a portfolio project, a QR-verified certificate, and company referrals for eligible All-Access students.`}
             />{" "}
             <T hi="Shuruaat" en="Starting at" /> <strong><Money inr={SINGLE.inr.final} usd={SINGLE.usd.final} /></strong> <T hi="(GST shamil) se." en="(incl. GST)." />
           </p>
-          <div className="relative mt-6 flex flex-wrap gap-3">
-            <a href="#course-finder" className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Mera course dhundho" en="Find my course" /></a>
-            <Link href="/courses" className="inline-flex min-h-12 items-center rounded-2xl bg-white px-6 font-bold text-navy"><T hi="Saare courses dekho" en="Browse all courses" /></Link>
+          <div className="relative mt-6 grid gap-3 sm:flex sm:flex-wrap">
+            <a href="#course-finder" className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Mera course dhundho" en="Find my course" /></a>
+            <Link href="/courses" className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-6 font-bold text-navy"><T hi="Saare courses dekho" en="Browse all courses" /></Link>
           </div>
           <p className="relative mt-5 text-sm font-semibold text-navy">
             <T hi="Topgallant Techyrecruit (est. 2019) ka backing • Har syllabus hiring managers ki screening checklists se banaya gaya" en="Backed by Topgallant Techyrecruit (est. 2019) • Every syllabus built from hiring manager screening checklists" />
@@ -95,9 +95,9 @@ export default async function Home() {
         </section>
 
         {/* How a course works */}
-        <section aria-labelledby="journey-title" className="mt-14">
+        <section aria-labelledby="journey-title" className="mt-10 sm:mt-14">
           <h2 id="journey-title" className="font-display text-2xl font-bold sm:text-3xl"><T hi="Course kaise chalta hai" en="How a course works" /></h2>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {JOURNEY.map(({ t, d }, i) => (
               <li key={t.en} className="relative border-t-4 border-coral pt-4">
                 <span className="font-display text-sm font-bold text-coral-text">Step {i + 1}</span>
@@ -109,7 +109,7 @@ export default async function Home() {
         </section>
 
         {/* SAMJHO + what's included */}
-        <section aria-labelledby="method-title" className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section aria-labelledby="method-title" className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-[1.4fr_1fr]">
           <div className="card p-6 sm:p-8">
             <h2 id="method-title" className="font-display text-2xl font-bold"><T hi="Har lesson ek hi tareeke se: SAMJHO" en="Every lesson, one method: SAMJHO" /></h2>
             <p className="mt-1 text-sm text-ink-2"><T hi="Ratne ki jagah samajhne pe zor. Har course mein yahi 6 steps." en="Understanding over memorising. The same 6 steps in every course." /></p>
@@ -143,15 +143,20 @@ export default async function Home() {
         {/* Launch courses */}
         <section className="mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl"><T hi="Sabse pehle launch hone wale courses" en="Launching first" /></h2>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl"><T hi="Popular courses" en="Popular courses" /></h2>
             <Link href="/courses" className="text-sm font-semibold text-coral-text"><T hi={`Saare ${COURSES.length} courses dekho`} en={`See all ${COURSES.length} courses`} /></Link>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {launch.map((c) => <CourseCard key={c.num} course={c} ready={readySet.has(c.num)} />)}
+          <p className="mt-1 text-sm text-ink-3 sm:hidden"><T hi="Side mein swipe karo →" en="Swipe sideways →" /></p>
+          <div className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+            {launch.map((c) => (
+              <div key={c.num} className="flex w-[85%] flex-none snap-start sm:w-auto">
+                <CourseCard course={c} ready={readySet.has(c.num)} />
+              </div>
+            ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {CATEGORIES.map((c) => (
-              <Link key={c.id} href={`/courses?category=${c.id}`} className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold shadow-sm">
+              <Link key={c.id} href={`/courses?category=${c.id}`} className="flex-none whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-sm font-semibold shadow-sm">
                 {c.name}
               </Link>
             ))}
@@ -204,11 +209,11 @@ export default async function Home() {
         <section className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-coral px-6 py-10 sm:px-10">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-bold sm:text-3xl"><T hi="Aaj free account banao" en="Create your free account today" /></h2>
-            <p className="mt-2 leading-relaxed"><T hi="Account banane ka koi charge nahi. Launch hote hi free preview lessons aur launch offer sabse pehle aapko milega." en="Creating an account is free. You will be first to get free preview lessons and the launch offer." /></p>
+            <p className="mt-2 leading-relaxed"><T hi="Account banane ka koi charge nahi. Free preview lessons se shuru karo, pasand aaye tab enroll karo." en="Creating an account is free. Start with the free preview lessons and enroll when you're ready." /></p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/login" className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Free account banao" en="Create free account" /></Link>
-            <a href="#course-finder" className="inline-flex min-h-12 items-center rounded-2xl bg-white px-6 font-bold text-navy"><T hi="Course dhundho" en="Find a course" /></a>
+          <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+            <Link href="/login" className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-navy px-6 font-bold text-white"><T hi="Free account banao" en="Create free account" /></Link>
+            <a href="#course-finder" className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-6 font-bold text-navy"><T hi="Course dhundho" en="Find a course" /></a>
           </div>
         </section>
       </main>
