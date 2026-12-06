@@ -30,7 +30,7 @@ Building ki boundary, lift, bijli ki wiring aur gate pe guard = makaan maalik (A
  "center": "Shared Responsibility",
  "branches": [
   {"label": "AWS: security OF the cloud", "children": ["Data centers ki physical security", "Hardware, network", "Virtualization layer", "Managed services ka infra"]},
-  {"label": "Customer: security IN the cloud", "children": ["Data aur encryption", "IAM: kisko kya access", "OS patching (EC2 pe)", "Security groups, firewall settings", "App ka code"]}
+  {"label": "Customer: security IN the cloud", "children": ["Data aur encryption", "IAM: kisko kya access", "OS patch + security groups (EC2)", "App ka code"]}
  ]
 }
 ```
@@ -127,7 +127,7 @@ The building's boundary, lift, electrical wiring and gate guard = the landlord (
  "center": "Shared Responsibility",
  "branches": [
   {"label": "AWS: security OF the cloud", "children": ["Physical data center security", "Hardware, network", "Virtualization layer", "Infrastructure of managed services"]},
-  {"label": "Customer: security IN the cloud", "children": ["Data and encryption", "IAM: who gets what access", "OS patching (on EC2)", "Security groups, firewall settings", "Application code"]}
+  {"label": "Customer: security IN the cloud", "children": ["Data and encryption", "IAM: who gets what access", "OS patches + security groups (EC2)", "Application code"]}
  ]
 }
 ```
