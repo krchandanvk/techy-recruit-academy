@@ -35,12 +35,12 @@ export async function ensureRefCode(user: { id: string; name: string; refCode?: 
   for (let i = 0; i < 8; i++) {
     const code = `${base}${Math.floor(1000 + Math.random() * 9000)}`;
     try {
-      const u = await prisma.user.update({ where: { id: user.id, refCode: null }, data: { refCode: code } });
-      return u.refCode!;
+      await prisma.user.updateMany({ where: { id: user.id, refCode: null }, data: { refCode: code } });
     } catch {
-      const again = await prisma.user.findUnique({ where: { id: user.id }, select: { refCode: true } });
-      if (again?.refCode) return again.refCode;
+      // code already taken by someone else: try another
     }
+    const again = await prisma.user.findUnique({ where: { id: user.id }, select: { refCode: true } });
+    if (again?.refCode) return again.refCode;
   }
   throw new Error("REF_CODE_FAILED");
 }
