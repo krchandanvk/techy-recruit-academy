@@ -576,6 +576,30 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Masai School (AmbitionBox data, Nov 2026): Junior BA ₹4.2-4.7 L; Associate BA ₹7.1-7.9 L; BA ₹9.6-10.6 L (1-9 yrs, ~1.5 lakh salaries); Senior BA ₹15.4-17.1 L", url: "https://www.masaischool.com/resources/business-analyst-salary-in-india", asOf: "Dec 2026" },
     ],
   },
+  14: {
+    whyItHelps: [
+      { hi: "Docker, Kubernetes aur CI/CD: cloud aur DevOps jobs ki sabse common maang.", en: "Docker, Kubernetes and CI/CD are the most common requirements in cloud and DevOps jobs." },
+      { hi: "Git, Linux, Terraform aur monitoring: ek DevOps engineer ka poora toolkit.", en: "Git, Linux, Terraform and monitoring: a DevOps engineer's complete toolkit." },
+      { hi: "Code → Docker → K8s pipeline GitHub pe: interview mein architecture ke saath dikhane layak.", en: "A code → Docker → K8s pipeline on GitHub: something to walk through, architecture and all, in interviews." },
+    ],
+    roles: ["Junior DevOps Engineer", "Cloud / Platform Engineer (junior)", "Build & Release Engineer", "Junior SRE", "Aage: DevOps Engineer, SRE, Platform Lead"],
+    ctc: [
+      { title: "DevOps Engineer", fresher: "₹1 - 7 L (Junior DevOps, fresher)", mid: "₹5.8 - 6.4 L (1-3 saal); ₹8.8 - 9.7 L (2-6 saal)", senior: "₹19.4 - 21.4 L (Senior, 4-10 saal)" },
+    ],
+    ctcNote: { hi: "Kubernetes, ek cloud (AWS / Azure) aur certification (CKA / AWS / AZ-104) se pay jaldi badhta hai; product companies aur GCCs zyada dete hain.", en: "Kubernetes, one cloud (AWS / Azure) and a certification (CKA / AWS / AZ-104) raise pay quickly; product companies and GCCs pay more." },
+    companyTypes: ["IT services aur cloud consulting", "Product companies, SaaS, fintech", "GCCs aur MNCs", "Telecom aur e-commerce"],
+    exampleCompanies: ["Ericsson", "Accenture", "Argusoft", "Devtron"],
+    cities: [...METRO, "Noida", "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior DevOps / Build & Release / Cloud Support.", en: "0-2 yrs: Junior DevOps, Build & Release or Cloud Support." },
+      { hi: "2-5 saal: DevOps Engineer / SRE (pipelines, K8s, IaC).", en: "2-5 yrs: DevOps Engineer or SRE (pipelines, K8s, IaC)." },
+      { hi: "5+ saal: Senior DevOps, Platform / SRE Lead, Cloud Architect.", en: "5+ yrs: Senior DevOps, Platform or SRE Lead, Cloud Architect." },
+    ],
+    sources: [
+      { label: "Masai School (AmbitionBox data, Dec 2026): DevOps Engineer ₹8.8-9.7 L (2-6 yrs, ~1.3 lakh salaries); 1-3 yrs ₹5.8-6.4 L; Senior DevOps ₹19.4-21.4 L (4-10 yrs)", url: "https://www.masaischool.com/resources/devops-engineer-salary-in-india", asOf: "Dec 2026" },
+      { label: "AmbitionBox: Junior DevOps Engineer fresher ₹1-7 L", url: "https://ambitionbox.com/profile/junior-devops-engineer-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
