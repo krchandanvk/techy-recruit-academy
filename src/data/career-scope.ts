@@ -527,6 +527,32 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Jr. Data Scientist fresher ₹1.2-17 L (wide); highest ~₹17.2 L", url: "https://ambitionbox.com/profile/jr-dot-data-scientist-salary", asOf: "2025" },
     ],
   },
+  9: {
+    whyItHelps: [
+      { hi: "Power BI / Tableau / Looker Studio: BI aur MIS jobs mein sabse zyada maangi jaane wali tools.", en: "Power BI / Tableau / Looker Studio are the most requested tools in BI and MIS jobs." },
+      { hi: "Sahi chart, KPI design aur storytelling: data ko decision tak le jaana.", en: "The right chart, KPI design and storytelling: taking data all the way to a decision." },
+      { hi: "Executive dashboard + 5-slide deck: interview mein screen share karne layak portfolio.", en: "An executive dashboard + a 5-slide deck: a portfolio you can screen-share in interviews." },
+    ],
+    roles: ["Power BI / Tableau Developer", "Dashboard / Reporting Analyst", "BI Analyst", "MIS Analyst", "Aage: Senior BI Developer, BI Lead"],
+    ctc: [
+      { title: "Power BI Developer", fresher: "~₹3.5 L se shuru", mid: "₹3.5 - 9.3 L (2-5 saal)", senior: "top ~₹18.8 L" },
+      { title: "Power BI & Tableau Developer", fresher: "—", mid: "₹3.8 - 24 L (1-8 saal)", senior: "early-career median ~₹6.2 L (PayScale, Power BI skills)" },
+    ],
+    ctcNote: { hi: "SQL + Power BI (DAX) + business samajh ho to pay zyada; PL-300 certification aur public portfolio se interview calls badhte hain.", en: "SQL + Power BI (DAX) + business understanding pays more; the PL-300 certification and a public portfolio bring more interview calls." },
+    companyTypes: ["IT services aur consulting (BI practice)", "Analytics firms", "GCCs aur MNCs", "Retail, BFSI, healthcare (MIS / reporting teams)"],
+    exampleCompanies: ["EY GDS", "Infosys", "Cognizant", "Celebal Technologies"],
+    cities: [...METRO, "Noida", "Jaipur"],
+    growth: [
+      { hi: "0-2 saal: MIS / Reporting Analyst, Junior Power BI Developer.", en: "0-2 yrs: MIS or Reporting Analyst, Junior Power BI Developer." },
+      { hi: "2-5 saal: BI Developer / BI Analyst (data model, DAX, stakeholders).", en: "2-5 yrs: BI Developer or BI Analyst (data models, DAX, stakeholders)." },
+      { hi: "5+ saal: Senior BI Developer, BI Lead, Analytics Manager.", en: "5+ yrs: Senior BI Developer, BI Lead, Analytics Manager." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Power BI Developer ₹3.5-9.3 L (2-5 yrs, 25k salaries); starting ~₹3.5 L; highest ~₹18.8 L", url: "https://ambitionbox.com/profile/power-bi-developer-salary", asOf: "Feb 2025" },
+      { label: "AmbitionBox: Power BI and Tableau Developer ₹3.8-24 L (1-8 yrs)", url: "https://ambitionbox.com/profile/power-bi-and-tableau-developer-salary", asOf: "2025" },
+      { label: "PayScale: Early-career BI Developer (Power BI skills) median ~₹6.2 L", url: "https://www.payscale.com/research/IN/Job=Business_Intelligence_(BI)_Developer/Salary/30d32add/Early-Career-Microsoft-Power-BI", asOf: "2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
