@@ -553,6 +553,29 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "PayScale: Early-career BI Developer (Power BI skills) median ~₹6.2 L", url: "https://www.payscale.com/research/IN/Job=Business_Intelligence_(BI)_Developer/Salary/30d32add/Early-Career-Microsoft-Power-BI", asOf: "2026" },
     ],
   },
+  10: {
+    whyItHelps: [
+      { hi: "Problem framing, KPIs aur recommendations: Business Analyst aur strategy roles ka core kaam.", en: "Problem framing, KPIs and recommendations: the core work of Business Analyst and strategy roles." },
+      { hi: "A/B testing, forecasting aur case solving: interview aur asli kaam dono mein kaam aata hai.", en: "A/B testing, forecasting and case solving help in both interviews and real work." },
+      { hi: "Business case + management deck: MBA placements aur BA interviews ke liye portfolio.", en: "A business case + management deck: a portfolio for MBA placements and BA interviews." },
+    ],
+    roles: ["Business Analyst / Associate Business Analyst", "Strategy / Business Operations Analyst", "Product Analyst", "Growth / Revenue Analyst", "Aage: Senior BA, Strategy Manager, Product Manager"],
+    ctc: [
+      { title: "Business Analyst", fresher: "₹4.2 - 4.7 L (Junior BA, 0-4 saal)", mid: "₹9.6 - 10.6 L (BA, 1-9 saal)", senior: "₹15.4 - 17.1 L (Senior BA)" },
+    ],
+    ctcNote: { hi: "Associate BA ka typical band ~₹7.1-7.9 L. MBA, SQL / Excel aur case-solving skills se GCCs, consulting aur product companies zyada dete hain.", en: "The typical Associate BA band is ~₹7.1-7.9 L. With an MBA, SQL / Excel and case-solving skills, GCCs, consulting and product companies pay more." },
+    companyTypes: ["Consulting aur analytics firms", "Product companies, startups", "GCCs aur IT services", "BFSI, retail, FMCG"],
+    exampleCompanies: ["Deloitte", "EY GDS", "Fractal Analytics", "Accenture"],
+    cities: [...METRO, "Kolkata"],
+    growth: [
+      { hi: "0-2 saal: Associate / Junior Business Analyst.", en: "0-2 yrs: Associate or Junior Business Analyst." },
+      { hi: "2-5 saal: Business Analyst, Strategy / Product Analyst.", en: "2-5 yrs: Business Analyst, Strategy or Product Analyst." },
+      { hi: "5+ saal: Senior BA, Strategy Manager, Product Manager.", en: "5+ yrs: Senior BA, Strategy Manager, Product Manager." },
+    ],
+    sources: [
+      { label: "Masai School (AmbitionBox data, Nov 2026): Junior BA ₹4.2-4.7 L; Associate BA ₹7.1-7.9 L; BA ₹9.6-10.6 L (1-9 yrs, ~1.5 lakh salaries); Senior BA ₹15.4-17.1 L", url: "https://www.masaischool.com/resources/business-analyst-salary-in-india", asOf: "Dec 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
