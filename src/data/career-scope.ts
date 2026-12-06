@@ -502,6 +502,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Glassdoor: Junior Python Developer avg ~₹3.24 L; typical ₹2.5-4.45 L; 90th percentile ~₹10.2 L; trajectory Junior SDE ₹3-7 L, SDE ₹5-11 L, Senior ₹7-15 L", url: "https://www.glassdoor.co.in/Salaries/junior-python-developer-salary-SRCH_KO0,23_IP2.htm", asOf: "Jul 2026" },
     ],
   },
+  7: {
+    whyItHelps: [
+      { hi: "Python + Pandas data analyst aur data science jobs ki sabse common maang hai.", en: "Python + Pandas is the most common requirement for data analyst and data science jobs." },
+      { hi: "EDA, statistics aur scikit-learn: data se insight aur prediction, dono.", en: "EDA, statistics and scikit-learn: both insights and predictions from data." },
+      { hi: "End-to-end prediction project GitHub pe: interview mein sabse strong proof.", en: "An end-to-end prediction project on GitHub: the strongest proof in interviews." },
+    ],
+    roles: ["Data Analyst (Python)", "Junior Data Scientist / Associate Data Scientist", "Data Science Intern / Trainee", "Business / Product Analyst", "Aage: Data Scientist, ML Engineer"],
+    ctc: [
+      { title: "Junior Data Scientist", fresher: "₹3.7 - 8.5 L (entry-level, median ~₹4.8 L)", mid: "avg ~₹6.1 L", senior: "top ~₹17 L (Jr. Data Scientist)" },
+    ],
+    ctcNote: { hi: "Fresher range bahut wide hai: service companies kam, product / analytics firms aur GCCs zyada dete hain. SQL + statistics + ek strong project se farak padta hai.", en: "The fresher range is very wide: service companies pay less, product / analytics firms and GCCs pay more. SQL + statistics + one strong project make the difference." },
+    companyTypes: ["Analytics aur consulting firms", "Product companies, fintech, e-commerce", "IT services aur GCCs", "Banks aur insurance (risk, analytics teams)"],
+    exampleCompanies: ["Fractal Analytics", "Tiger Analytics", "Infosys", "Accenture"],
+    cities: [...METRO, "Kolkata", "Remote"],
+    growth: [
+      { hi: "0-2 saal: Data Analyst / Junior Data Scientist.", en: "0-2 yrs: Data Analyst or Junior Data Scientist." },
+      { hi: "2-5 saal: Data Scientist (models, experiments, stakeholders).", en: "2-5 yrs: Data Scientist (models, experiments, stakeholders)." },
+      { hi: "5+ saal: Senior / Lead Data Scientist, ML Engineer.", en: "5+ yrs: Senior or Lead Data Scientist, ML Engineer." },
+    ],
+    sources: [
+      { label: "PayScale: Entry-level Junior Data Scientist base median ~₹4.8 L (25-75%: ₹3.7-8.5 L)", url: "https://www.payscale.com/research/IN/Job=Junior_Data_Scientist/Salary/8ef5ecb9/Entry-Level", asOf: "2026" },
+      { label: "PayScale: Junior Data Scientist average ~₹6.1 L", url: "https://www.payscale.com/research/IN/Job=Junior_Data_Scientist/Salary", asOf: "2026" },
+      { label: "AmbitionBox: Jr. Data Scientist fresher ₹1.2-17 L (wide); highest ~₹17.2 L", url: "https://ambitionbox.com/profile/jr-dot-data-scientist-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
