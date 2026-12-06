@@ -449,6 +449,34 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Automation Specialist ₹4.8-30 L (3-12 yrs, 680 salaries; includes IT / test automation roles)", url: "https://ambitionbox.com/profile/automation-specialist-salary", asOf: "Mar 2025" },
     ],
   },
+  8: {
+    whyItHelps: [
+      { hi: "SQL data analyst, BI analyst aur MIS jobs ka pehla filter hai: lagbhag har JD mein maanga jaata hai.", en: "SQL is the first filter for data analyst, BI analyst and MIS jobs: almost every JD asks for it." },
+      { hi: "Joins, GROUP BY, CTE aur window functions: SQL interview ke sabse common topics.", en: "Joins, GROUP BY, CTEs and window functions are the most common SQL interview topics." },
+      { hi: "20 business sawaal wala GitHub project: interview mein dikhane layak proof.", en: "A GitHub project answering 20 business questions: proof you can show in interviews." },
+    ],
+    roles: ["SQL / Data Analyst", "BI Analyst", "MIS Executive / Analyst", "Reporting Analyst", "Aage: Senior BI Analyst, Analytics Engineer"],
+    ctc: [
+      { title: "BI Analyst", fresher: "₹1.8 - 7.2 L (entry-level base, median ~₹3.9 L)", mid: "₹3 - 16 L (1-9 saal)", senior: "top ~₹40 L (Business Intelligence Analyst)" },
+      { title: "SQL Developer", fresher: "~₹2 L se shuru", mid: "—", senior: "top ~₹12.4 L" },
+    ],
+    ctcNote: { hi: "SQL ke saath Excel, Power BI / Tableau aur business samajh ho to pay zyada; analytics firms, GCCs aur product companies better pay karti hain.", en: "SQL plus Excel, Power BI / Tableau and business understanding pays more; analytics firms, GCCs and product companies pay better." },
+    companyTypes: ["Analytics aur consulting firms", "E-commerce, fintech aur SaaS", "IT services aur GCCs", "Banks, insurance aur retail (MIS teams)"],
+    exampleCompanies: ["Fractal Analytics", "Tiger Analytics", "TCS", "Oracle"],
+    cities: [...METRO, "Kolkata", "Ahmedabad"],
+    growth: [
+      { hi: "0-2 saal: MIS / Reporting / Junior Data Analyst.", en: "0-2 yrs: MIS, Reporting or Junior Data Analyst." },
+      { hi: "2-5 saal: BI Analyst, Senior Data Analyst (dashboards, KPIs, stakeholders).", en: "2-5 yrs: BI Analyst, Senior Data Analyst (dashboards, KPIs, stakeholders)." },
+      { hi: "5+ saal: Analytics Lead, Analytics Engineer, BI Manager.", en: "5+ yrs: Analytics Lead, Analytics Engineer, BI Manager." },
+    ],
+    sources: [
+      { label: "AmbitionBox: BI Analyst ₹3-16 L (1-9 yrs, 1.4k salaries)", url: "https://ambitionbox.com/profile/bi-analyst-salary", asOf: "Mar 2025" },
+      { label: "PayScale: Entry-level BI Analyst base ₹1.8-7.2 L, median ~₹3.9 L", url: "https://www.payscale.com/research/IN/Job=Business_Intelligence_(BI)_Analyst/Salary/41aed6cc/Entry-Level-Business-Intelligence", asOf: "2026" },
+      { label: "PayScale: Early-career BI Analyst median ~₹6.2 L (₹3.3 L-1 M)", url: "https://www.payscale.com/research/IN/Job=Business_Intelligence_(BI)_Analyst/Salary/12ca4b61/Early-Career", asOf: "2026" },
+      { label: "AmbitionBox: Business Intelligence Analyst highest ~₹40 L", url: "https://ambitionbox.com/profile/business-intelligence-analyst-salary", asOf: "Jan 2025" },
+      { label: "AmbitionBox: SQL Developer starting ~₹2 L; highest ~₹12.4 L", url: "https://ambitionbox.com/profile/sql-developer-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
