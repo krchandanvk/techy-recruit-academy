@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { canOpenLesson, courseAccess, courseProgress, flatLessons, loadCourse } from "@/lib/learn";
+import { canOpenLesson, courseAccess, courseProgress, flatLessons, loadCourse, myCourses } from "@/lib/learn";
 import { renderLesson, readingMinutes, STEPS, type Section } from "@/lib/markdown";
 import { PlayerShell } from "@/components/learn/PlayerShell";
 import { LessonFinish } from "@/components/learn/LessonFinish";
@@ -179,7 +179,7 @@ export default async function LessonPage({
         </aside>
       </div>
       <p className="print-blocked p-10 text-center">Printing is disabled for course content.</p>
-      <StudyTools lessonId={lessonId} initialNote={note?.content ?? ""} />
+      <StudyTools lessonId={lessonId} initialNote={note?.content ?? ""} courses={await myCourses(user)} currentSlug={slug} />
     </PlayerShell>
   );
 }

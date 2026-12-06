@@ -2,12 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { T } from "@/components/T";
 import { saveNote } from "@/app/learn/actions";
+import Link from "next/link";
 
-type Tab = "notes" | "calc" | "cal";
+export type ToolCourse = { slug: string; title: string; done: number; total: number };
+
+type Tab = "notes" | "courses" | "calc" | "cal";
 
 // Floating study tools on lesson pages: My Notes (saved per lesson),
 // a calculator and a calendar with the current date and time.
-export function StudyTools({ lessonId, initialNote }: { lessonId?: string; initialNote: string }) {
+export function StudyTools({ lessonId, initialNote, courses = [], currentSlug }: { lessonId?: string; initialNote: string; courses?: ToolCourse[]; currentSlug?: string }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>(lessonId ? "notes" : "calc");
 
@@ -17,12 +20,14 @@ export function StudyTools({ lessonId, initialNote }: { lessonId?: string; initi
         <div role="dialog" aria-label="Study tools" className="mb-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
           <div className="flex border-b border-slate-200 text-sm" role="tablist">
             {lessonId && <TabBtn id="notes" tab={tab} setTab={setTab}><T hi="📝 Notes" en="📝 Notes" /></TabBtn>}
-            <TabBtn id="calc" tab={tab} setTab={setTab}><T hi="🧮 Calculator" en="🧮 Calculator" /></TabBtn>
+            {courses.length > 0 && <TabBtn id="courses" tab={tab} setTab={setTab}><T hi="📚 Courses" en="📚 Courses" /></TabBtn>}
+            <TabBtn id="calc" tab={tab} setTab={setTab}><T hi="🧮 Calc" en="🧮 Calc" /></TabBtn>
             <TabBtn id="cal" tab={tab} setTab={setTab}><T hi="📅 Calendar" en="📅 Calendar" /></TabBtn>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="px-3 text-ink-3">✕</button>
           </div>
           <div className="p-3">
             {tab === "notes" && lessonId && <Notes lessonId={lessonId} initial={initialNote} />}
+            {tab === "courses" && <CourseList courses={courses} currentSlug={currentSlug} />}
             {tab === "calc" && <Calculator />}
             {tab === "cal" && <Calendar />}
           </div>
@@ -143,5 +148,31 @@ function Calendar() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** One-tap switch between the learner's courses, with progress. */
+function CourseList({ courses, currentSlug }: { courses: ToolCourse[]; currentSlug?: string }) {
+  return (
+    <ul className="max-h-80 space-y-1.5 overflow-y-auto">
+      {courses.map((c) => {
+        const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
+        const here = c.slug === currentSlug;
+        return (
+          <li key={c.slug}>
+            <Link href={`/learn/${c.slug}`} aria-current={here ? "page" : undefined}
+              className={`block rounded-xl border px-3 py-2 text-sm no-underline ${here ? "border-coral-dark bg-coral-tint" : "border-slate-200 hover:border-navy"}`}>
+              <span className="block font-semibold text-navy">{c.title}</span>
+              <span className="mt-1 flex items-center gap-2 text-xs text-ink-3">
+                <span className="h-1.5 flex-1 rounded-full bg-slate-200" aria-hidden="true">
+                  <span className="block h-1.5 rounded-full bg-coral-dark" style={{ width: `${pct}%` }} />
+                </span>
+                {c.done}/{c.total} · {pct}%
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

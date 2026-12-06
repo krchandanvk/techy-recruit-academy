@@ -53,3 +53,38 @@ export async function courseProgress(userId: string, lessonIds: string[]) {
   const lastViewed = rows.filter((r) => r.lastViewedAt).sort((a, b) => b.lastViewedAt!.getTime() - a.lastViewedAt!.getTime())[0];
   return { byLesson, done, total: lessonIds.length, percent: lessonIds.length ? Math.round((done / lessonIds.length) * 100) : 0, lastViewedId: lastViewed?.lessonId ?? null };
 }
+
+export type MyCourse = { slug: string; title: string; done: number; total: number };
+
+/**
+ * The courses a learner can open right now, with lesson progress, for the Study Tools course list.
+ * Staff see every ready course; learners see their active (not expired) courses that have lessons.
+ */
+export async function myCourses(user: User): Promise<MyCourse[]> {
+  const now = new Date();
+  const staff = isStaff(user);
+  const nums = staff
+    ? undefined
+    : [...new Set((await prisma.entitlement.findMany({
+        where: { userId: user.id, status: "ACTIVE", startAt: { lte: now }, expiryAt: { gt: now } },
+        select: { courseNum: true },
+      })).map((e) => e.courseNum))];
+  if (nums && nums.length === 0) return [];
+  const courses = await prisma.course.findMany({
+    where: {
+      ...(nums ? { num: { in: nums } } : { status: "PUBLISHED" }),
+      modules: { some: { lessons: { some: {} } } },
+    },
+    orderBy: { num: "asc" },
+    select: { num: true, slug: true, title: true, modules: { select: { lessons: { select: { id: true } } } } },
+  });
+  const lessonIds = courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.id)));
+  const done = new Set((await prisma.progress.findMany({
+    where: { userId: user.id, lessonId: { in: lessonIds }, completedAt: { not: null } },
+    select: { lessonId: true },
+  })).map((p) => p.lessonId));
+  return courses.map((c) => {
+    const ids = c.modules.flatMap((m) => m.lessons.map((l) => l.id));
+    return { slug: c.slug, title: c.title, total: ids.length, done: ids.filter((id) => done.has(id)).length };
+  });
+}
