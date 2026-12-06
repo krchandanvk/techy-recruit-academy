@@ -4,9 +4,12 @@ import type { Course } from "@/data/courses";
 import { getCategory } from "@/data/courses";
 import { SINGLE } from "@/lib/pricing";
 import { Money } from "@/components/Money";
+import { scopeFor } from "@/data/career-scope";
 
 export function CourseCard({ course, ready = true }: { course: Course; ready?: boolean }) {
   const cat = getCategory(course.category);
+  const scope = scopeFor(course);
+  const start = scope.ctc?.[0];
   return (
     <article className="card flex flex-col gap-3 p-5">
       <div className="flex items-center justify-between">
@@ -29,7 +32,14 @@ export function CourseCard({ course, ready = true }: { course: Course; ready?: b
         <span className="rounded-lg bg-page px-2 py-1">{course.weeks} <T hi={course.weeks === 1 ? "hafta" : "hafte"} en={course.weeks === 1 ? "week" : "weeks"} /></span>
         <span className="rounded-lg bg-page px-2 py-1">Hinglish + English</span>
       </div>
-      <p className="text-sm text-ink-2"><T hi="Free certificate · projects · daily reminders" en="Free certificate · projects · daily reminders" /></p>
+      <p className="text-sm text-ink-2"><strong className="text-navy"><T hi="Job roles: " en="Job roles: " /></strong>{scope.roles.slice(0, 2).join(", ")}</p>
+      {start && start.fresher !== "—" && (
+        <p className="text-sm text-ink-2"><strong className="text-navy"><T hi="Shuruaati salary: " en="Starting salary: " /></strong>{start.fresher} <span className="text-xs text-ink-3">({start.title})</span></p>
+      )}
+      <p className="text-sm text-ink-2">
+        <T hi="Free certificate · projects · daily reminders" en="Free certificate · projects · daily reminders" />
+        {" · "}<Link href={`/courses/${course.slug}#brochure`} className="font-semibold underline"><T hi="Brochure" en="Brochure" /></Link>
+      </p>
       <div className="mt-auto flex items-end justify-between gap-2">
         <div>
           <div className="text-xs text-ink-3">

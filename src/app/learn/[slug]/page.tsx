@@ -7,6 +7,8 @@ import { readingMinutes } from "@/lib/markdown";
 import { fmtDate } from "@/lib/dates";
 import { PlayerShell } from "@/components/learn/PlayerShell";
 import { T } from "@/components/T";
+import { CourseBrochure } from "@/components/CourseBrochure";
+import { COURSES } from "@/data/courses";
 
 export const metadata: Metadata = { title: "Course", robots: { index: false } };
 
@@ -23,6 +25,7 @@ export default async function CourseHome({ params }: { params: Promise<{ slug: s
   const nextUp = lessons.find((l) => open(l) && !prog.byLesson.get(l.id)?.completedAt);
   const resume = prog.lastViewedId ? lessons.find((l) => l.id === prog.lastViewedId && !prog.byLesson.get(l.id)?.completedAt) : undefined;
   const target = resume ?? nextUp;
+  const info = COURSES.find((c) => c.num === course.num);
   const totalMin = lessons.reduce((n, l) => n + (l.durationSec ? Math.round(l.durationSec / 60) : readingMinutes(l.bodyHi)), 0);
 
   return (
@@ -64,6 +67,19 @@ export default async function CourseHome({ params }: { params: Promise<{ slug: s
           </div>
         )}
       </section>
+
+      {info && (
+        <details className="card group mt-4 p-6" open={prog.done === 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+            <span>
+              <span className="block font-display text-lg font-bold"><T hi="Course brochure: fayde, scope, job roles, growth" en="Course brochure: benefits, scope, job roles, growth" /></span>
+              <span className="block text-sm text-ink-2"><T hi="Shuru karne se pehle jaan lo yeh course aapko kahan le ja sakta hai." en="Before you start, see where this course can take you." /></span>
+            </span>
+            <span aria-hidden className="text-xl text-ink-3 transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="mt-5"><CourseBrochure course={info} showModules={false} /></div>
+        </details>
+      )}
 
       {lessons.length === 0 && (
         <section className="card mt-4 p-6">

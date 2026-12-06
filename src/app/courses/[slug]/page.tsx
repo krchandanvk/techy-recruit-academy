@@ -9,8 +9,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
 import { SINGLE, tier } from "@/lib/pricing";
 import { Money } from "@/components/Money";
-import { careerScope } from "@/data/career-scope";
-import { CareerScopeBlock } from "@/components/CareerScope";
+import { CourseBrochure } from "@/components/CourseBrochure";
 import { ShareCourse } from "@/components/ShareCourse";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
@@ -57,34 +56,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <span className="rounded-lg bg-white px-3 py-1.5"><T hi="Free certificate" en="Free certificate" /></span>
             </div>
 
-            <section className="card mt-6 p-6">
-              <h2 className="font-display text-xl font-bold"><T hi="Aap kya seekhoge" en="What you will learn" /></h2>
-              <ol className="mt-3 grid gap-2 sm:grid-cols-2">
-                {course.modules.map((m, i) => (
-                  <li key={m} className="flex gap-3 rounded-xl bg-page p-3 text-sm">
-                    <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-navy text-xs font-bold text-white">{i + 1}</span>
-                    {m}
-                  </li>
-                ))}
-              </ol>
+            <section className="card mt-6 p-6" id="brochure">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-xl font-bold"><T hi="Course brochure: fayde, scope, job roles, salary" en="Course brochure: benefits, scope, job roles, salary" /></h2>
+                <Link href={`/courses/${course.slug}/brochure`} className="text-sm font-semibold underline"><T hi="PDF download" en="Download PDF" /></Link>
+              </div>
+              <div className="mt-4"><CourseBrochure course={course} pdfLink={false} /></div>
             </section>
-
-            <section className="card mt-4 p-6">
-              <h2 className="font-display text-xl font-bold">Capstone project</h2>
-              <p className="mt-2 text-ink-2">{course.capstone}</p>
-              <h2 className="mt-5 font-display text-xl font-bold">Career outcome</h2>
-              <p className="mt-2 text-ink-2">{course.outcome}</p>
-            </section>
-
-            {careerScope(course.num) && (
-              <section className="card mt-4 p-6" id="career">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-xl font-bold"><T hi="Career scope aur salary" en="Career scope and salary" /></h2>
-                  <Link href="/brochure" className="text-sm font-semibold underline"><T hi="Poora brochure (PDF)" en="Full brochure (PDF)" /></Link>
-                </div>
-                <div className="mt-3"><CareerScopeBlock scope={careerScope(course.num)!} /></div>
-              </section>
-            )}
 
             <section className="card mt-4 p-6">
               <h2 className="font-display text-xl font-bold"><T hi="Har course mein milega" en="Included in every course" /></h2>

@@ -128,6 +128,266 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
     ],
     sources: [],
   },
+  11: {
+    whyItHelps: [
+      { hi: "Cloud har company mein hai: AWS basics se IT mein entry-level cloud jobs ka raasta khulta hai.", en: "Cloud is in every company: AWS basics open entry-level cloud jobs in IT." },
+      { hi: "AWS Cloud Practitioner exam ki taiyari: resume pe recognised certification.", en: "Prepares you for the AWS Cloud Practitioner exam, a recognised certification for your resume." },
+      { hi: "S3 website + architecture diagram: interview mein dikhane layak project.", en: "An S3 website and architecture diagram you can show in interviews." },
+    ],
+    roles: ["Cloud Support Associate", "Associate Cloud Support Engineer", "IT Support / NOC Engineer (cloud)", "Cloud Operations Executive", "Aage: Cloud / DevOps Engineer"],
+    ctc: [
+      { title: "Cloud Support Associate", fresher: "~₹3 L (avg start)", mid: "₹3 - 6.6 L (jaise Accenture)", senior: "Top employers: ₹6 - 19 L (Amazon, 0-3 saal)" },
+      { title: "Associate Cloud Support Engineer", fresher: "₹2.5 L+", mid: "₹2.5 - 9.8 L (0-4 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Cloud Practitioner entry level hai; Solutions Architect / SysOps cert aur Linux (#15) jodne se salary jaldi badhti hai.", en: "Cloud Practitioner is entry level; adding Solutions Architect or SysOps and Linux (#15) grows pay faster." },
+    companyTypes: ["IT services aur consulting", "Cloud partners aur MSPs", "Product companies", "Data centres aur NOC teams"],
+    exampleCompanies: ["Amazon", "Accenture", "Capgemini", "Cognizant", "IBM", "Wipro", "LTIMindtree", "DXC Technology"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: Cloud Support Associate, NOC / IT support (cloud).", en: "0-1 yr: Cloud Support Associate, NOC or IT support (cloud)." },
+      { hi: "2-4 saal: Cloud Engineer, SysOps (Associate cert + Linux + scripting).", en: "2-4 yrs: Cloud Engineer, SysOps (Associate cert, Linux, scripting)." },
+      { hi: "5+ saal: Senior Cloud / DevOps Engineer, Solutions Architect.", en: "5+ yrs: Senior Cloud or DevOps Engineer, Solutions Architect." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Cloud Support Associate avg start ~₹3 L; Accenture ₹3-6.6 L", url: "https://ambitionbox.com/profile/cloud-support-associate-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Amazon CSA ₹6-19 L (0-3 yrs)", url: "https://ambitionbox.com/salaries/amazon-salaries/cloud-support-associate", asOf: "2025" },
+      { label: "AmbitionBox: Associate Cloud Support Engineer ₹2.5-9.8 L", url: "https://ambitionbox.com/profile/associate-cloud-support-engineer-salary", asOf: "2025" },
+    ],
+  },
+  15: {
+    whyItHelps: [
+      { hi: "Duniya ke zyada tar servers Linux pe chalte hain: cloud, DevOps, security sab ka base.", en: "Most servers run Linux: it is the base for cloud, DevOps and security." },
+      { hi: "Web server + backup script: practical proof jo interview mein kaam aata hai.", en: "A web server and backup script: practical proof for interviews." },
+      { hi: "IT Support se System Admin role mein jaane ka seedha raasta.", en: "A direct route from IT support to a System Admin role." },
+    ],
+    roles: ["Jr. Linux System Administrator", "Linux System Administrator", "IT Support Engineer", "NOC Engineer", "Aage: DevOps / Cloud Engineer"],
+    ctc: [
+      { title: "Jr. Linux System Admin", fresher: "₹1.2 - 3.6 L", mid: "₹1.2 - 5.6 L (3 saal)", senior: "—" },
+      { title: "Linux System Administrator", fresher: "—", mid: "₹2.2 - 8 L (1-6 saal)", senior: "top ~₹14 L" },
+    ],
+    ctcNote: { hi: "Sirf Linux se start low hota hai; AWS (#11), scripting aur DevOps tools jodne se growth tez.", en: "Linux alone starts low; adding AWS (#11), scripting and DevOps tools speeds up growth." },
+    companyTypes: ["IT services aur hosting companies", "Data centres", "Product companies", "BPO / managed services"],
+    exampleCompanies: ["Bosch", "SAP", "Justdial", "Global Payments"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: IT Support / Jr. Linux Admin (L1).", en: "0-1 yr: IT support or Jr. Linux Admin (L1)." },
+      { hi: "2-4 saal: Linux System Admin (L2), automation scripts.", en: "2-4 yrs: Linux System Admin (L2), automation scripts." },
+      { hi: "5+ saal: Senior Admin, DevOps / SRE (cloud + containers).", en: "5+ yrs: Senior Admin, DevOps or SRE (cloud and containers)." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Linux System Administrator ₹2.1-8 L (13.7k salaries), highest ~₹14 L", url: "https://ambitionbox.com/profile/linux-system-administrator-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Jr. Linux System Administrator fresher ₹1.2-3.6 L", url: "https://ambitionbox.com/profile/jr-dot-linux-system-administrator-salary", asOf: "2025" },
+    ],
+  },
+  16: {
+    whyItHelps: [
+      { hi: "Har company ko security chahiye: SOC teams freshers ko bhi hire karti hain.", en: "Every company needs security: SOC teams hire freshers too." },
+      { hi: "Security+ exam ki taiyari: global recognised certification.", en: "Prepares you for Security+, a globally recognised certification." },
+      { hi: "SIEM logs se incident report: real SOC kaam jaisa portfolio.", en: "An incident report from SIEM logs: a portfolio piece like real SOC work." },
+    ],
+    roles: ["SOC Analyst L1", "Junior Security Analyst", "Information Security Analyst", "IT Security Support", "Aage: Security Engineer, Pen Tester"],
+    ctc: [
+      { title: "Junior SOC Analyst", fresher: "~₹4.9 L (median)", mid: "₹2.4 - 7.3 L (range)", senior: "—" },
+      { title: "SOC Analyst", fresher: "₹3 L+", mid: "₹3 - 8.9 L", senior: "Security Engineer band" },
+    ],
+    ctcNote: { hi: "Security mein certifications aur hands-on lab bahut matter karte hain; consulting firms (PwC, Deloitte) mein pay zyada.", en: "In security, certifications and hands-on labs matter a lot; consulting firms (PwC, Deloitte) pay more." },
+    companyTypes: ["Big 4 aur consulting", "IT services (managed SOC)", "BFSI", "Security product companies"],
+    exampleCompanies: ["PwC", "Deloitte", "KPMG India", "Sify Technologies"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: SOC Analyst L1 (alerts monitor, tickets).", en: "0-1 yr: SOC Analyst L1 (monitoring alerts, tickets)." },
+      { hi: "2-4 saal: SOC L2, Incident Responder, Security Analyst.", en: "2-4 yrs: SOC L2, Incident Responder, Security Analyst." },
+      { hi: "5+ saal: Security Engineer, Threat Hunter, Security Consultant.", en: "5+ yrs: Security Engineer, Threat Hunter, Security Consultant." },
+    ],
+    sources: [
+      { label: "AmbitionBox: SOC Analyst ₹3-8.9 L (9.1k salaries)", url: "https://ambitionbox.com/profile/soc-analyst-salary", asOf: "2025" },
+      { label: "PayScale: Junior SOC Analyst median ₹4.86 L (₹2.4-7.3 L)", url: "https://www.payscale.com/research/IN/Job=Junior_SOC_Analyst/Salary", asOf: "2026" },
+    ],
+  },
+  24: {
+    whyItHelps: [
+      { hi: "Bina coding ke websites banao: chhote businesses ko hamesha website chahiye.", en: "Build websites without coding: small businesses always need one." },
+      { hi: "3 client-style websites = ready portfolio, freelancing turant shuru.", en: "Three client-style websites make a ready portfolio to start freelancing right away." },
+      { hi: "Job ya side income: dono raaste khule.", en: "A job or side income: both routes are open." },
+    ],
+    roles: ["WordPress Developer", "Web Designer (no-code)", "WooCommerce / E-commerce Executive", "Freelance Website Builder"],
+    ctc: [
+      { title: "WordPress Developer", fresher: "₹1.8 - 3.7 L (₹15-31K/mahina)", mid: "~₹4 L (avg)", senior: "₹10 L+ (senior / specialised)" },
+    ],
+    ctcNote: { hi: "Freelancing mein per-project income: ₹ rate portfolio aur reviews ke saath badhta hai, koi guarantee nahi.", en: "Freelance income is per project: rates grow with your portfolio and reviews, with no guarantee." },
+    companyTypes: ["Web agencies", "Digital marketing agencies", "Startups aur SMEs", "Freelance clients (India + abroad)"],
+    cities: [...METRO, "Ahmedabad", "Kahin se bhi (remote)"],
+    growth: [
+      { hi: "0-1 saal: junior WordPress dev ya pehle freelance clients.", en: "0-1 yr: junior WordPress developer or first freelance clients." },
+      { hi: "2-4 saal: custom themes, WooCommerce stores, retainers.", en: "2-4 yrs: custom themes, WooCommerce stores, retainers." },
+      { hi: "5+ saal: senior dev (PHP/JS seekho) ya apni web agency.", en: "5+ yrs: senior developer (learn PHP or JS) or your own web agency." },
+    ],
+    sources: [
+      { label: "Glassdoor: WordPress Developer base ₹15K-31K/mo, avg ₹22K/mo (795 salaries)", url: "https://www.glassdoor.co.in/Salaries/wordpress-developer-salary-SRCH_KO0,19.htm", asOf: "Jun 2026" },
+      { label: "upGrad: avg ~₹4 L, senior/specialised ₹10 L+", url: "https://www.upgrad.com/blog/wordpress-developers-salary-in-india", asOf: "Jul 2025" },
+    ],
+  },
+  26: {
+    whyItHelps: [
+      { hi: "Har business online customer dhundhta hai: digital marketing ki demand har industry mein.", en: "Every business looks for customers online: digital marketing is in demand in every industry." },
+      { hi: "30-day marketing plan + execution report: interview aur clients dono ke liye proof.", en: "A 30-day marketing plan and execution report: proof for interviews and clients." },
+      { hi: "Job, freelancing ya apna business grow karna: teeno ke kaam ka.", en: "Useful for a job, freelancing or growing your own business." },
+    ],
+    roles: ["Digital Marketing Executive", "SEO Executive / Analyst", "Social Media Executive / Manager", "Performance Marketing (Ads) Executive", "Freelance Digital Marketer"],
+    ctc: [
+      { title: "Digital Marketing Executive", fresher: "~₹1.2 L se start", mid: "₹3.3 - 3.7 L (typical)", senior: "DM Manager: ₹10.9 - 12.1 L" },
+      { title: "SEO Executive", fresher: "—", mid: "₹2.6 - 2.9 L (typical)", senior: "Sr. SEO: ₹3.5 - 3.8 L+" },
+      { title: "Social Media Manager", fresher: "—", mid: "₹5.6 - 6.2 L (1-8 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Agencies kam pay karti hain, internet companies zyada. Ads (Google/Meta) aur analytics skill se salary jaldi badhti hai.", en: "Agencies pay less, internet companies more. Ads (Google, Meta) and analytics skills raise pay faster." },
+    companyTypes: ["Digital marketing agencies", "E-commerce aur D2C brands", "Internet companies", "EdTech", "SMEs"],
+    exampleCompanies: ["Amazon", "Google Operations Center"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: Digital Marketing / SEO / Social Media Executive.", en: "0-1 yr: Digital Marketing, SEO or Social Media Executive." },
+      { hi: "2-4 saal: Specialist (Performance, SEO, Social), Team Lead.", en: "2-4 yrs: Specialist (performance, SEO, social), Team Lead." },
+      { hi: "5+ saal: Digital Marketing Manager, Growth Manager, apni agency.", en: "5+ yrs: Digital Marketing Manager, Growth Manager, your own agency." },
+    ],
+    sources: [
+      { label: "AmbitionBox via Masai: DM Executive ₹3.3-3.7 L, SEO Exec ₹2.6-2.9 L, DM Manager ₹10.9-12.1 L, Social Media Manager ₹5.6-6.2 L", url: "https://www.masaischool.com/resources/digital-marketing-salary-in-india", asOf: "Dec 2026" },
+      { label: "AmbitionBox: DM Executive avg start ~₹1.2 L", url: "https://ambitionbox.com/profile/digital-marketing-executive-salary", asOf: "2025" },
+    ],
+  },
+  33: {
+    whyItHelps: [
+      { hi: "Har trading, retail aur CA firm mein Tally chahiye: commerce grads ke liye seedhi job skill.", en: "Every trading firm, retailer and CA office needs Tally: a direct job skill for commerce graduates." },
+      { hi: "GST, payroll aur inventory practical: pehle din se kaam kar sakte ho.", en: "Practical GST, payroll and inventory: you can work from day one." },
+      { hi: "QuickBooks se US bookkeeping / outsourcing jobs ka raasta.", en: "QuickBooks opens US bookkeeping and outsourcing jobs." },
+    ],
+    roles: ["Tally Operator / Data Entry (Accounts)", "Accounts Executive / Accountant", "GST Assistant (CA firm)", "US Bookkeeper (QuickBooks)", "Freelance Accountant"],
+    ctc: [
+      { title: "Tally Accountant", fresher: "₹1.5 - 2 L (job posts)", mid: "₹0.2 - 4.5 L (range, 0-8 saal)", senior: "Accounts Manager band" },
+    ],
+    ctcNote: { hi: "Sirf Tally se salary limited hoti hai; GST filing, Excel aur US bookkeeping (QuickBooks) jodne se zyada options.", en: "Tally alone limits pay; adding GST filing, Excel and US bookkeeping (QuickBooks) widens options." },
+    companyTypes: ["Trading aur distribution firms", "CA / accounting firms", "Retail aur manufacturing", "Finance outsourcing (KPO) companies"],
+    cities: [...METRO, "Jaipur", "Indore", "Har shehar (SMEs)"],
+    growth: [
+      { hi: "0-1 saal: Tally Operator, Junior Accountant.", en: "0-1 yr: Tally Operator, Junior Accountant." },
+      { hi: "2-4 saal: Accountant, GST Executive, US bookkeeping.", en: "2-4 yrs: Accountant, GST Executive, US bookkeeping." },
+      { hi: "5+ saal: Senior Accountant, Accounts Manager (CA Inter/CMA se aur aage).", en: "5+ yrs: Senior Accountant, Accounts Manager (further with CA Inter or CMA)." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Tally Accountant ₹0.2-4.5 L (2.6k salaries); Indore job post ₹1.5-2 L", url: "https://ambitionbox.com/profile/tally-accountant-salary", asOf: "Feb 2025" },
+    ],
+  },
+  37: {
+    whyItHelps: [
+      { hi: "Har brand ko roz social posts, ads aur banners chahiye: designers ki lagatar demand.", en: "Every brand needs daily social posts, ads and banners: steady demand for designers." },
+      { hi: "Brand identity kit: portfolio jo client aur recruiter dono ko dikhega.", en: "A brand identity kit: a portfolio both clients and recruiters can see." },
+      { hi: "Job, freelancing ya content creation: teeno mein kaam aata hai.", en: "Useful in a job, freelancing or content creation." },
+    ],
+    roles: ["Graphic Designer", "Social Media Designer", "Creative / Visual Designer", "Freelance Designer", "Aage: UI/UX Designer"],
+    ctc: [
+      { title: "Graphic Designer", fresher: "~₹1.8 L (avg)", mid: "~₹2.9 L avg (₹1.4 - 6.5 L)", senior: "~₹3.3 L avg (5 saal), top ₹7 L+" },
+    ],
+    ctcNote: { hi: "Design mein portfolio salary decide karta hai; motion graphics ya UI/UX jodne se pay kaafi badhta hai.", en: "In design, your portfolio decides pay; adding motion graphics or UI/UX raises it a lot." },
+    companyTypes: ["Advertising aur digital agencies", "E-commerce aur D2C brands", "Media aur publishing", "IT / GCC creative teams"],
+    exampleCompanies: ["Accenture", "Cognizant", "Amazon", "PepsiCo GBS", "Sanofi"],
+    cities: [...METRO, "Kahin se bhi (remote / freelance)"],
+    growth: [
+      { hi: "0-1 saal: Junior Graphic / Social Media Designer.", en: "0-1 yr: Junior Graphic or Social Media Designer." },
+      { hi: "2-4 saal: Graphic Designer, Visual Designer, freelance retainers.", en: "2-4 yrs: Graphic Designer, Visual Designer, freelance retainers." },
+      { hi: "5+ saal: Senior / Lead Designer, Art Director, UI/UX.", en: "5+ yrs: Senior or Lead Designer, Art Director, UI/UX." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Graphic Designer ₹1.1-7.2 L (67.5k salaries)", url: "https://ambitionbox.com/profile/graphic-designer-salary", asOf: "2025" },
+      { label: "Naukri (AmbitionBox data): fresher avg ₹1.8 L, 3 yrs ₹2.9 L, 5 yrs ₹3.3 L", url: "https://www.naukri.com/blog/graphic-designer-salary-in-india/", asOf: "2025" },
+    ],
+  },
+  51: {
+    whyItHelps: [
+      { hi: "Har software release se pehle testing: QA freshers ke liye IT ka sabse aasaan entry gate.", en: "Every software release needs testing: QA is one of the easiest entry gates into IT for freshers." },
+      { hi: "50 test cases + automation scripts GitHub pe: recruiter turant dekh sakta hai.", en: "50 test cases and automation scripts on GitHub that recruiters can check at once." },
+      { hi: "Manual se automation (Selenium / Playwright) pe jaane se salary tez badhti hai.", en: "Moving from manual to automation (Selenium, Playwright) grows pay faster." },
+    ],
+    roles: ["QA / Test Engineer (Manual)", "Automation Test Engineer", "API Tester", "QA Analyst", "Aage: SDET, QA Lead"],
+    ctc: [
+      { title: "QA / Test Automation Engineer", fresher: "~₹3.1 L (median)", mid: "~₹5.5 L (median, early career)", senior: "~₹18.8 L (10+ saal, avg)" },
+    ],
+    ctcNote: { hi: "Sirf manual testing pe pay kam rehta hai; automation, API aur coding (Java/Python) se range upar jaati hai.", en: "Manual-only testing pays less; automation, API testing and coding (Java, Python) push the range up." },
+    companyTypes: ["IT services aur consulting", "Product companies aur SaaS", "BFSI aur fintech", "E-commerce", "Testing service companies"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: Manual QA / Test Engineer.", en: "0-1 yr: Manual QA or Test Engineer." },
+      { hi: "2-4 saal: Automation Engineer, API testing, CI pipelines.", en: "2-4 yrs: Automation Engineer, API testing, CI pipelines." },
+      { hi: "5+ saal: SDET, QA Lead, Test Architect.", en: "5+ yrs: SDET, QA Lead, Test Architect." },
+    ],
+    sources: [
+      { label: "PayScale: QA/Test Automation Engineer entry-level median ₹3.08 L, early career ₹5.48 L", url: "https://www.payscale.com/research/IN/Job=Quality_Assurance_(QA)_%2F_Test_Automation_Engineer/Salary", asOf: "2026" },
+      { label: "PayScale: experienced Test Automation avg ₹18.8 L", url: "https://www.payscale.com/research/IN/Job=Test_%2F_Quality_Assurance_(QA)_Engineer_(Computer_Software)/Salary/85be6ad8/Experienced-Test-Automation", asOf: "2026" },
+    ],
+  },
+  54: {
+    whyItHelps: [
+      { hi: "Banks, NBFCs, fintech aur insurance mein operations ki sabse zyada fresher hiring hoti hai.", en: "Banks, NBFCs, fintech and insurers hire freshers in operations in large numbers." },
+      { hi: "Kisi bhi degree se entry: KYC, loan aur claims ka practical kaam pehle din se.", en: "Entry from any degree: practical KYC, loan and claims work from day one." },
+      { hi: "KYC + loan file case aur ops report: interview mein dikhane layak proof.", en: "A KYC and loan file case plus an ops report: proof to show in interviews." },
+    ],
+    roles: ["KYC Analyst / AML KYC Analyst", "Banking Operations Executive", "Loan Processing / Credit Ops Executive", "Insurance Claims / Policy Ops Executive", "Payments Operations Executive"],
+    ctc: [
+      { title: "KYC Analyst", fresher: "~₹2.2 L (avg start)", mid: "₹2.1 - 7 L (1-6 saal)", senior: "Senior KYC: ₹3.3 - 9 L" },
+    ],
+    ctcNote: { hi: "Global banks aur Big 4 (KPMG, PwC) ke KYC/AML roles zyada pay karte hain; CAMS jaisa AML cert growth mein madad karta hai.", en: "Global banks and the Big 4 (KPMG, PwC) pay more for KYC and AML roles; an AML certification such as CAMS helps growth." },
+    companyTypes: ["Private aur global banks", "NBFCs aur fintech", "Insurance companies", "Big 4 aur consulting (KYC/AML teams)", "BFSI BPO / KPO"],
+    exampleCompanies: ["Deutsche Bank", "HSBC", "Barclays", "JPMorgan Chase", "NatWest", "KPMG India", "PwC", "EY", "Capgemini", "Groww"],
+    cities: [...METRO, "Kolkata", "Indore"],
+    growth: [
+      { hi: "0-1 saal: KYC Analyst, Banking / Loan Ops Executive.", en: "0-1 yr: KYC Analyst, Banking or Loan Ops Executive." },
+      { hi: "2-4 saal: Senior KYC / AML Analyst, Process Expert, Team Lead.", en: "2-4 yrs: Senior KYC or AML Analyst, Process Expert, Team Lead." },
+      { hi: "5+ saal: Ops Manager, Compliance / AML Investigations, Quality Lead.", en: "5+ yrs: Ops Manager, Compliance or AML Investigations, Quality Lead." },
+    ],
+    sources: [
+      { label: "AmbitionBox: KYC Analyst ₹2.1-7 L (7.2k salaries)", url: "https://ambitionbox.com/profile/kyc-analyst-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: AML KYC Analyst avg start ~₹2.2 L", url: "https://ambitionbox.com/profile/aml-kyc-analyst-salary", asOf: "2025" },
+      { label: "AmbitionBox: Senior KYC Analyst ₹3.3-9 L", url: "https://ambitionbox.com/profile/senior-kyc-analyst-salary", asOf: "Jan 2025" },
+      { label: "PayScale: KYC Analyst median ₹4.68 L", url: "https://www.payscale.com/research/IN/Job=Know_Your_Customer_(KYC)_Analyst/Salary", asOf: "2026" },
+    ],
+  },
 };
+
+const CATEGORY_EMPLOYERS: Record<string, string[]> = {
+  ai: ["AI startups", "IT services aur consulting", "Product companies"],
+  data: ["Analytics firms", "IT services", "BFSI", "E-commerce"],
+  cloud: ["IT services aur consulting", "Cloud partners aur MSPs", "Product companies"],
+  security: ["Big 4 aur consulting", "Managed SOC providers", "BFSI"],
+  dev: ["IT services", "Product companies aur SaaS", "Startups"],
+  marketing: ["Digital agencies", "E-commerce aur D2C brands", "SMEs"],
+  finance: ["CA firms", "Finance KPOs", "Trading aur manufacturing firms"],
+  creative: ["Agencies", "Media aur brands", "Freelance clients"],
+  business: ["BFSI", "BPO / KPO", "Startups aur SMEs", "IT services"],
+  emerging: ["IT services aur consulting", "Product companies", "Startups"],
+};
+
+interface CourseLike { num: number; category: string; outcome: string; capstone: string }
+
+// Always returns a scope: researched data where we have it, otherwise a safe
+// fallback built from the course's own outcome and capstone (no salary numbers).
+export function scopeFor(c: CourseLike): CareerScope {
+  const known = CAREER_SCOPE[c.num];
+  if (known) return known;
+  const roles = c.outcome.split(/[;,]/).map((r) => r.trim()).filter((r) => r && !/prep$/i.test(r));
+  return {
+    whyItHelps: [
+      { hi: `Is course ke baad: ${c.outcome}.`, en: `After this course: ${c.outcome}.` },
+      { hi: `Portfolio project: ${c.capstone}.`, en: `Portfolio project: ${c.capstone}.` },
+      { hi: "Har lesson practical hai: interview mein bolne aur dikhane layak skill.", en: "Every lesson is practical: skills you can talk about and show in interviews." },
+    ],
+    roles: roles.length ? roles : [c.outcome],
+    ctcNote: { hi: "Is course ki salary research jald add hogi; tab tak upar diye roles ke liye Naukri/AmbitionBox pe current range dekhein.", en: "Salary research for this course is coming soon; meanwhile check current ranges for these roles on Naukri or AmbitionBox." },
+    companyTypes: CATEGORY_EMPLOYERS[c.category] ?? ["IT services", "Startups aur SMEs"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: entry-level role, capstone ko portfolio mein rakho.", en: "0-1 yr: an entry-level role, with the capstone in your portfolio." },
+      { hi: "2-4 saal: specialist ya senior role; related course se skill badhao.", en: "2-4 yrs: specialist or senior role; add skills with a related course." },
+      { hi: "5+ saal: lead ya manager track.", en: "5+ yrs: lead or manager track." },
+    ],
+    sources: [],
+  };
+}
 
 export const careerScope = (num: number): CareerScope | undefined => CAREER_SCOPE[num];

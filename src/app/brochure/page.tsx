@@ -5,7 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { PrintButton } from "@/components/PrintButton";
 import { CareerScopeBlock } from "@/components/CareerScope";
 import { COURSES, getCategory } from "@/data/courses";
-import { careerScope } from "@/data/career-scope";
+import { scopeFor } from "@/data/career-scope";
 import { getReadyNums } from "@/lib/availability";
 
 export const revalidate = 300;
@@ -42,7 +42,7 @@ export default async function BrochurePage() {
         </p>
 
         {live.map((c) => {
-          const scope = careerScope(c.num);
+          const scope = scopeFor(c);
           const cat = getCategory(c.category);
           return (
             <section key={c.num} className="card mt-6 p-6 print:break-before-page print:border-0 print:shadow-none">
@@ -50,6 +50,7 @@ export default async function BrochurePage() {
               <h2 className="mt-1 font-display text-2xl font-bold">
                 <Link href={`/courses/${c.slug}`} className="hover:underline">#{c.num} {c.title}</Link>
               </h2>
+              <Link href={`/courses/${c.slug}/brochure`} className="text-sm font-semibold underline print:hidden"><T hi="Sirf is course ka brochure" en="This course only" /></Link>
               <p className="mt-1 text-sm text-ink-2"><T hi="Kiske liye: " en="For: " />{c.audience}</p>
 
               <h3 className="mt-4 font-display text-lg font-bold"><T hi="Kya seekhoge" en="What you learn" /></h3>
@@ -59,7 +60,7 @@ export default async function BrochurePage() {
               <p className="mt-3 text-ink-2"><strong>Capstone: </strong>{c.capstone}</p>
 
               <div className="mt-5 border-t border-slate-200 pt-5">
-                {scope ? <CareerScopeBlock scope={scope} compact /> : <p className="text-ink-2"><strong>Career outcome: </strong>{c.outcome}</p>}
+                <CareerScopeBlock scope={scope} compact />
               </div>
             </section>
           );
