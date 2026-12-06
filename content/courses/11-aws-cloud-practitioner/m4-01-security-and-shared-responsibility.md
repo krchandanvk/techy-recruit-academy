@@ -100,7 +100,7 @@ Jitni zyada managed service, utni kam customer ki zimmedari, par **data aur acce
 - Managed service = customer ka kaam kam, par data aur access hamesha customer ka.
 - Shield (DDoS), WAF (web attacks), KMS (keys), GuardDuty (threats), Inspector (vulnerabilities), Macie (PII), Artifact (compliance reports).
 ## O – Aage kya
-Agla module: **Billing, pricing aur support plans**. Revision cards mein is lesson ke sawaal kal aayenge.
+Agla module: **Well-Architected Framework aur exam strategy**. Revision cards mein is lesson ke sawaal kal aayenge.
 ===en===
 ## S – Story: "AWS let us get hacked!"
 A company's customer data leaked. The manager said, "It was on AWS, so it's AWS's fault." The investigation showed the company had turned on public access for the S3 bucket itself, and the files weren't encrypted. AWS's data centers, hardware and network were perfectly secure. The mistake was on the **customer's side**. The **shared responsibility model** explains exactly this.
@@ -197,7 +197,7 @@ The more managed the service, the less the customer handles, but **data and acce
 - Managed services mean less customer work, but data and access always stay with the customer.
 - Shield (DDoS), WAF (web attacks), KMS (keys), GuardDuty (threats), Inspector (vulnerabilities), Macie (PII), Artifact (compliance reports).
 ## O – What's next
-Next module: **Billing, pricing and support plans**. This lesson's questions will show up in your revision cards tomorrow.
+Next module: **The Well-Architected Framework and exam strategy**. This lesson's questions will show up in your revision cards tomorrow.
 ===cheat-hi===
 **Shared responsibility**
 

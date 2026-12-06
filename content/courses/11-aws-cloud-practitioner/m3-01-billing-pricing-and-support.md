@@ -91,7 +91,7 @@ Bill banane wali 3 cheezein: **compute** (kitni der chala), **storage** (kitna r
 - Organizations = consolidated billing + volume discount + SCP.
 - Support: Basic (free) → Developer → Business (24x7) → Enterprise On-Ramp → Enterprise (dedicated TAM).
 ## O – Aage kya
-Agla lesson: **Well-Architected Framework aur exam strategy**. Revision cards mein is lesson ke sawaal kal aayenge.
+Agla module: **Security aur shared responsibility model**: AWS ki zimmedari kya, aapki kya. Revision cards mein is lesson ke sawaal kal aayenge.
 ===en===
 ## S – Story: the forgotten server
 A student created a large EC2 instance and a NAT Gateway for practice, then forgot about them during exam stress. A month later: thousands charged to the card. Had he set an **AWS Budgets** alert, an email would have arrived in the first week. In companies this work is called **FinOps**: tracking, understanding and reducing cloud spend.
@@ -179,7 +179,7 @@ Three things drive the bill: **compute** (how long it ran), **storage** (how muc
 - Organizations = consolidated billing + volume discounts + SCPs.
 - Support: Basic (free) → Developer → Business (24x7) → Enterprise On-Ramp → Enterprise (designated TAM).
 ## O – What's next
-Next lesson: **The Well-Architected Framework and exam strategy**. This lesson's questions will show up in your revision cards tomorrow.
+Next module: **Security and the shared responsibility model**: what AWS is responsible for, and what you are. This lesson's questions will show up in your revision cards tomorrow.
 ===cheat-hi===
 **Billing + support**
 

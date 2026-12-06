@@ -88,7 +88,7 @@ Aur: **SNS** (notifications/pub-sub), **SQS** (message queue, systems ko alag ra
 - Lambda = event-driven serverless, use ke hisaab se bill; Fargate = serverless containers.
 - CloudWatch = monitoring; CloudTrail = audit; Trusted Advisor = best-practice checks.
 ## O – Aage kya
-Agla lesson: **Security aur shared responsibility model**: AWS ki zimmedari kya, aapki kya. Revision cards mein is lesson ke sawaal kal aayenge.
+Agla module: **Billing, pricing aur support plans**. Revision cards mein is lesson ke sawaal kal aayenge.
 ===en===
 ## S – Story: the 2 am backup
 A company ran MySQL on its own EC2. Backups, patching, a full disk: all on one engineer. One night the disk filled up, the site went down, and the engineer was up at 2 am. They moved the database to **Amazon RDS**: automatic backups, patching and a Multi-AZ standby. They also moved image-resize code to **Lambda**, which runs only when a file is uploaded. Less server work, calmer nights.
@@ -173,7 +173,7 @@ Also: **SNS** (notifications/pub-sub), **SQS** (message queues that decouple sys
 - Lambda = event-driven serverless, billed per use; Fargate = serverless containers.
 - CloudWatch = monitoring; CloudTrail = audit; Trusted Advisor = best-practice checks.
 ## O – What's next
-Next lesson: **Security and the shared responsibility model**: what AWS is responsible for, and what you are. This lesson's questions will show up in your revision cards tomorrow.
+Next module: **Billing, pricing and support plans**. This lesson's questions will show up in your revision cards tomorrow.
 ===cheat-hi===
 **Databases + more**
 
