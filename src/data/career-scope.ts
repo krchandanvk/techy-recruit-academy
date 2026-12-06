@@ -398,6 +398,29 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Business Development Executive ₹1.7-7 L (85k salaries), highest ~₹26.5 L", url: "https://ambitionbox.com/profile/business-development-executive-salary", asOf: "Mar 2025" },
     ],
   },
+  57: {
+    whyItHelps: [
+      { hi: "BPO / KPO aur customer support mein 12th pass aur graduates ki sabse zyada hiring: jaldi pehli job.", en: "BPO / KPO and customer support hire 12th-pass students and graduates in large numbers: a fast first job." },
+      { hi: "Voice, chat, email aur ticketing skills: har company ke support team mein kaam aati hain.", en: "Voice, chat, email and ticketing skills are useful in every company's support team." },
+      { hi: "Mock call + chat + email scorecard: voice test aur interview ki pakki taiyari.", en: "A mock call, chat and email scorecard: solid preparation for voice tests and interviews." },
+    ],
+    roles: ["Customer Support Executive", "Process Associate (Voice / Non-voice)", "Chat / Email Support Executive", "Technical Support Associate", "Aage: Team Leader, Quality Analyst, Trainer"],
+    ctc: [
+      { title: "Customer Support Executive", fresher: "₹1.1 - 3.9 L", mid: "₹1.2 - 4.5 L (0-5 saal)", senior: "top ~₹8.5 L" },
+    ],
+    ctcNote: { hi: "English communication, night shift / international process aur technical support mein pay zyada hota hai; Team Leader aur Quality roles se growth.", en: "Strong English, night shift or international processes and technical support pay more; growth comes through Team Leader and Quality roles." },
+    companyTypes: ["BPO / KPO aur customer experience companies", "E-commerce, fintech aur telecom", "SaaS aur IT companies (support teams)", "Banks aur insurance (contact centres)"],
+    exampleCompanies: ["Teleperformance", "Concentrix", "iEnergizer", "DHL Supply Chain"],
+    cities: [...METRO, "Noida", "Jaipur", "Indore", "Kolkata"],
+    growth: [
+      { hi: "0-1 saal: Customer Support / Process Associate (voice, chat, email).", en: "0-1 yr: Customer Support or Process Associate (voice, chat, email)." },
+      { hi: "2-4 saal: Senior Associate, SME, Quality Analyst, Trainer.", en: "2-4 yrs: Senior Associate, SME, Quality Analyst, Trainer." },
+      { hi: "5+ saal: Team Leader, Operations Manager, CX / Workforce Management.", en: "5+ yrs: Team Leader, Operations Manager, CX or Workforce Management." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Customer Support Executive fresher ₹1.1-3.9 L; ₹1.2-4.5 L (0-5 yrs, 39k salaries); highest ~₹8.5 L", url: "https://ambitionbox.com/profile/customer-support-executive-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
