@@ -421,6 +421,34 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Customer Support Executive fresher ₹1.1-3.9 L; ₹1.2-4.5 L (0-5 yrs, 39k salaries); highest ~₹8.5 L", url: "https://ambitionbox.com/profile/customer-support-executive-salary", asOf: "Mar 2025" },
     ],
   },
+  3: {
+    whyItHelps: [
+      { hi: "Har company repetitive kaam (leads, reports, data entry) automate karna chahti hai: ops, HR aur marketing mein seedha faayda.", en: "Every company wants to automate repetitive work (leads, reports, data entry): a direct advantage in ops, HR and marketing roles." },
+      { hi: "Zapier, Make, n8n, webhooks aur AI steps: AI automation agencies aur startups mein demand wali skills.", en: "Zapier, Make, n8n, webhooks and AI steps are in-demand skills at AI automation agencies and startups." },
+      { hi: "Lead-to-CRM demo video: interview aur freelance clients ko dikhane wala portfolio project.", en: "A lead-to-CRM demo video: a portfolio project to show in interviews and to freelance clients." },
+    ],
+    roles: ["Automation Specialist / Executive", "AI Automation Specialist (n8n / Make / Zapier)", "Operations / Sales Ops Executive", "Freelance automation builder", "Aage: Automation Engineer, Solutions Consultant"],
+    ctc: [
+      { title: "Automation Specialist (no-code / AI)", fresher: "₹2.4 - 3.6 L (job posts ₹20-30k / month)", mid: "₹5.4 - 12 L (1-3 saal, job post)", senior: "₹12 - 13.75 L (3+ saal Zapier expert, job post)" },
+      { title: "Automation Specialist (overall, IT companies)", fresher: "—", mid: "₹4.8 L se (3 saal)", senior: "₹30 L tak (12 saal)" },
+    ],
+    ctcNote: { hi: "Fresher roles aksar contract / startup mein hote hain; n8n + APIs + AI steps aur ek strong portfolio se pay jaldi badhta hai. Freelance mein project ya ghante ke hisaab se kamaai hoti hai.", en: "Fresher roles are often contract or startup jobs; n8n + APIs + AI steps and a strong portfolio raise pay quickly. Freelancers earn per project or per hour." },
+    companyTypes: ["AI / automation agencies", "SaaS aur D2C startups", "IT services aur consulting", "Kisi bhi company ki ops, sales ops aur HR teams"],
+    exampleCompanies: ["Uplers (clients)", "Workato", "HubCredo", "Shivalik Design"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: Automation / Ops Executive, chhote workflows aur integrations.", en: "0-1 yr: Automation or Ops Executive, small workflows and integrations." },
+      { hi: "1-3 saal: AI Automation Specialist: APIs, n8n, AI agents, client projects.", en: "1-3 yrs: AI Automation Specialist: APIs, n8n, AI agents, client projects." },
+      { hi: "3+ saal: Automation Engineer, Solutions Consultant, apni automation agency.", en: "3+ yrs: Automation Engineer, Solutions Consultant, or your own automation agency." },
+    ],
+    sources: [
+      { label: "HubCredo (foundit): Clay & n8n Expert, fresher, ₹20,000-30,000 / month", url: "https://www.foundit.in/job/clay-n8n-expert-hubcredo-india-39220470", asOf: "2026" },
+      { label: "MidChains (Hub71 jobs): AI Automation Specialist, Chandigarh, ₹20k-30k / month", url: "https://jobs.hub71.com/companies/midchains-2/jobs/82239737-ai-automation-specialist", asOf: "Jun 2026" },
+      { label: "Cutshort: AI Automation Specialist (n8n, Zapier, Make), 1-3 yrs, ₹5.4-12 L", url: "https://cutshort.io/job/AI-Automation-Specialist-Faridabad-Shivalik-Design-Pvt-Ltd-8d8eWWLp", asOf: "Oct 2026" },
+      { label: "foundit: Automation Specialist (Zapier Expert), 3+ yrs, ₹12-13.75 L", url: "https://foundit.in/job/automation-specialist-zapier-expert-uplers-india-32606140", asOf: "Nov 2024" },
+      { label: "AmbitionBox: Automation Specialist ₹4.8-30 L (3-12 yrs, 680 salaries; includes IT / test automation roles)", url: "https://ambitionbox.com/profile/automation-specialist-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
