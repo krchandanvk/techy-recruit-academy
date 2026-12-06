@@ -9,6 +9,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { COURSES, getCourse, getCategory, CAREER_PATHS } from "@/data/courses";
 import { SINGLE, tier } from "@/lib/pricing";
 import { Money } from "@/components/Money";
+import { careerScope } from "@/data/career-scope";
+import { CareerScopeBlock } from "@/components/CareerScope";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
@@ -72,6 +74,16 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <h2 className="mt-5 font-display text-xl font-bold">Career outcome</h2>
               <p className="mt-2 text-ink-2">{course.outcome}</p>
             </section>
+
+            {careerScope(course.num) && (
+              <section className="card mt-4 p-6" id="career">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xl font-bold"><T hi="Career scope aur salary" en="Career scope and salary" /></h2>
+                  <Link href="/brochure" className="text-sm font-semibold underline"><T hi="Poora brochure (PDF)" en="Full brochure (PDF)" /></Link>
+                </div>
+                <div className="mt-3"><CareerScopeBlock scope={careerScope(course.num)!} /></div>
+              </section>
+            )}
 
             <section className="card mt-4 p-6">
               <h2 className="font-display text-xl font-bold"><T hi="Har course mein milega" en="Included in every course" /></h2>

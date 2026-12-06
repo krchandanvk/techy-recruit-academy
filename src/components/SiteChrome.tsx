@@ -67,6 +67,7 @@ export function SiteFooter() {
         <Link href="/legal/privacy">Privacy Policy</Link>
         <Link href="/legal/refund">Refund &amp; Cancellation</Link>
         <Link href="/legal/delivery">Delivery Policy</Link>
+        <Link href="/brochure">Course Brochure</Link>
         <Link href="/affiliate">Affiliate Program</Link>
         <Link href="/contact">Contact Us</Link>
         <a href={COMPANY.mainSite}>Techy Recruit</a>
