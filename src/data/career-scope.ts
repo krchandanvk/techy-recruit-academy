@@ -373,6 +373,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Talent Acquisition Executive ₹1.7-6 L (14.5k salaries)", url: "https://ambitionbox.com/profile/talent-acquisition-executive-salary", asOf: "Mar 2025" },
     ],
   },
+  56: {
+    whyItHelps: [
+      { hi: "Har company ko revenue chahiye: sales aur BD mein freshers ki sabse zyada hiring hoti hai, kisi bhi degree se.", en: "Every company needs revenue: sales and BD hire the most freshers, from any degree." },
+      { hi: "Fixed salary ke upar incentives: achha performer jaldi zyada kamata hai.", en: "Incentives on top of fixed pay: good performers earn more, faster." },
+      { hi: "100-lead list, outreach sequence aur mock call: interview mein dikhane layak proof.", en: "A 100-lead list, outreach sequence and mock call: proof to show in interviews." },
+    ],
+    roles: ["Business Development Executive (BDE)", "Inside Sales Executive", "Sales Development Representative (SDR)", "Customer Success / Account Executive", "Aage: Account Manager, Sales Manager"],
+    ctc: [
+      { title: "Inside Sales Executive", fresher: "₹1.5 - 6.5 L", mid: "₹1.8 - 7.2 L (0-7 saal)", senior: "—" },
+      { title: "Business Development Executive", fresher: "₹1.7 L+", mid: "₹1.7 - 7 L (0-11 saal)", senior: "top ~₹26.5 L" },
+    ],
+    ctcNote: { hi: "Sales mein incentives / commission alag se milte hain; SaaS, software aur internet companies mein range upar hoti hai.", en: "Sales adds incentives or commission on top; SaaS, software and internet companies pay higher ranges." },
+    companyTypes: ["SaaS aur software product companies", "EdTech aur fintech", "IT services", "Logistics aur B2B services", "Staffing aur consulting firms"],
+    exampleCompanies: ["PhonePe", "Vyapar", "Codeyoung", "EY", "Teleperformance"],
+    cities: METRO,
+    growth: [
+      { hi: "0-1 saal: SDR / Inside Sales / BDE: calls, emails, meetings book karna.", en: "0-1 yr: SDR, Inside Sales or BDE: calls, emails, booking meetings." },
+      { hi: "2-4 saal: Account Executive, Senior BDE: deals close karna.", en: "2-4 yrs: Account Executive, Senior BDE: closing deals." },
+      { hi: "5+ saal: Sales Manager, Key Account Manager, Head of Sales.", en: "5+ yrs: Sales Manager, Key Account Manager, Head of Sales." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Inside Sales Executive fresher ₹1.5-6.5 L; ₹1.8-7.2 L (0-7 yrs, 7.6k salaries)", url: "https://ambitionbox.com/profile/inside-sales-executive-salary", asOf: "2025" },
+      { label: "AmbitionBox: Business Development Executive ₹1.7-7 L (85k salaries), highest ~₹26.5 L", url: "https://ambitionbox.com/profile/business-development-executive-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
