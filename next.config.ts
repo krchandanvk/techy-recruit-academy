@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/admin/courses/[num]": ["./content/courses/**/*"],
+    "/dashboard/career": ["./content/career/**/*"],
+    "/dashboard/career/[slug]": ["./content/career/**/*"],
     "/certificate/[id]/pdf": ["./assets/fonts/**/*", "./assets/signature-director.png"],
   },
 };
