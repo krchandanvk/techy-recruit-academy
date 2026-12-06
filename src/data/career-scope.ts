@@ -600,6 +600,30 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Junior DevOps Engineer fresher ₹1-7 L", url: "https://ambitionbox.com/profile/junior-devops-engineer-salary", asOf: "2025" },
     ],
   },
+  21: {
+    whyItHelps: [
+      { hi: "HTML se deploy tak: frontend, backend aur database, teeno ek course mein.", en: "From HTML to deploy: frontend, backend and database, all in one course." },
+      { hi: "React + Node + MongoDB / SQL: India ki developer jobs mein sabse common stack.", en: "React + Node + MongoDB / SQL: the most common stack in Indian developer jobs." },
+      { hi: "Live job portal (login ke saath): resume pe link aur interview mein demo.", en: "A live job portal (with login): a link on your resume and a demo in interviews." },
+    ],
+    roles: ["Full-Stack Developer (MERN / PERN)", "Frontend Developer (React)", "Backend Developer (Node.js)", "Software Engineer Trainee", "Aage: Senior Full-Stack Developer, Tech Lead"],
+    ctc: [
+      { title: "Full-Stack Developer", fresher: "₹4.2 - 4.6 L (0-1 saal)", mid: "₹9.1 - 10.1 L (0-7 saal band)", senior: "₹19.4 - 21.5 L (Senior, 6-9 saal)" },
+    ],
+    ctcNote: { hi: "Headline band mein 3-6 saal wale zyada gine jaate hain; fresher ke liye ₹4.2-4.6 L dekho. Live projects, DSA basics aur ek strong stack se product companies zyada dete hain.", en: "The headline band leans on 3-6 year profiles; freshers should read ₹4.2-4.6 L. Live projects, DSA basics and one strong stack get higher offers from product companies." },
+    companyTypes: ["Product startups aur SaaS", "IT services aur digital agencies", "E-commerce, fintech, edtech", "Freelance / remote clients"],
+    exampleCompanies: ["TCS", "Zoho", "Freshworks", "Infosys"],
+    cities: [...METRO, "Indore", "Jaipur", "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior Full-Stack / Frontend / Backend Developer.", en: "0-2 yrs: Junior Full-Stack, Frontend or Backend Developer." },
+      { hi: "2-5 saal: Full-Stack Developer / SDE-2 (features end-to-end).", en: "2-5 yrs: Full-Stack Developer or SDE-2 (features end to end)." },
+      { hi: "5+ saal: Senior Developer, Tech Lead, Architect.", en: "5+ yrs: Senior Developer, Tech Lead, Architect." },
+    ],
+    sources: [
+      { label: "Masai School (AmbitionBox data, Dec 2026): Full Stack Developer ₹9.1-10.1 L (0-7 yrs, 54.8k salaries); freshers 0-1 yr ₹4.2-4.6 L; Senior (6-9 yrs) ₹19.4-21.5 L", url: "https://www.masaischool.com/resources/full-stack-developer-salary-in-india", asOf: "Dec 2026" },
+      { label: "Glassdoor: Full Stack Developer average ~₹6.4 L; 90th percentile ~₹17.2 L", url: "https://www.glassdoor.co.in/Salaries/full-stack-developer-salary-SRCH_KO0,20_P4.htm", asOf: "Jul 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
