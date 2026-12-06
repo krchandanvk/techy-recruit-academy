@@ -624,6 +624,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Glassdoor: Full Stack Developer average ~₹6.4 L; 90th percentile ~₹17.2 L", url: "https://www.glassdoor.co.in/Salaries/full-stack-developer-salary-SRCH_KO0,20_P4.htm", asOf: "Jul 2026" },
     ],
   },
+  25: {
+    whyItHelps: [
+      { hi: "Design thinking, research aur testing: UX jobs ki asli maang, sirf sundar screens nahi.", en: "Design thinking, research and testing: what UX jobs really ask for, not just pretty screens." },
+      { hi: "Figma (auto layout, components, prototypes): industry ka standard design tool.", en: "Figma (auto layout, components, prototypes): the industry's standard design tool." },
+      { hi: "2 case studies + Behance portfolio: hiring managers ko soch dikhane ka tareeka.", en: "2 case studies + a Behance portfolio: the way to show hiring managers your thinking." },
+    ],
+    roles: ["UI/UX Designer (junior)", "UX Designer", "UI / Visual Designer", "Junior Product Designer", "Aage: Senior UX / Product Designer, Design Lead"],
+    ctc: [
+      { title: "UX Designer", fresher: "₹5 - 5.8 L (Junior UX, 0-3 saal)", mid: "₹12.5 - 13.9 L (UX Designer, 1-10 saal)", senior: "₹14.3 - 15.8 L (Product Designer, 1-8 saal)" },
+      { title: "UI Designer", fresher: "₹1 - 4.7 L (Junior UI UX, fresher)", mid: "₹6 - 6.6 L (1-9 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Strong case studies wala portfolio sabse bada factor hai. Product companies aur GCCs zyada dete hain; agency / service roles mein shuruaat kam se ho sakti hai.", en: "A portfolio with strong case studies is the biggest factor. Product companies and GCCs pay more; agency / service roles can start lower." },
+    companyTypes: ["Product startups aur SaaS", "Design aur digital agencies", "IT services aur GCCs (UX teams)", "Fintech, e-commerce, edtech"],
+    exampleCompanies: ["Deloitte", "Ericsson", "Zoho", "Freshworks"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior UI/UX / Visual Designer.", en: "0-2 yrs: Junior UI/UX or Visual Designer." },
+      { hi: "2-5 saal: UX / Product Designer (research se launch tak).", en: "2-5 yrs: UX or Product Designer (research through launch)." },
+      { hi: "5+ saal: Senior / Lead Product Designer, Design Manager.", en: "5+ yrs: Senior or Lead Product Designer, Design Manager." },
+    ],
+    sources: [
+      { label: "Masai School (AmbitionBox data, Nov 2026): Junior UX Designer ₹5-5.8 L (0-3 yrs); UI Designer ₹6-6.6 L (1-9 yrs); UX Designer ₹12.5-13.9 L (1-10 yrs); Product Designer ₹14.3-15.8 L (1-8 yrs)", url: "https://www.masaischool.com/resources/ui-ux-designer-salary-in-india", asOf: "Dec 2026" },
+      { label: "AmbitionBox: Junior UI UX Designer fresher ₹1-4.7 L", url: "https://www.ambitionbox.com/profile/junior-ui-ux-designer-salary", asOf: "Jul 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
