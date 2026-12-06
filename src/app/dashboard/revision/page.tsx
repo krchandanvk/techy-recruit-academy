@@ -20,7 +20,7 @@ export default async function RevisionPage() {
   // Only courses the student can still open (expired content stays locked).
   const activeNums = isStaff(user)
     ? null
-    : (await prisma.entitlement.findMany({ where: { userId: user.id, status: "ACTIVE", expiryAt: { gt: now } }, select: { courseNum: true } })).map((e) => e.courseNum);
+    : (await prisma.entitlement.findMany({ where: { userId: user.id, status: "ACTIVE", startAt: { lte: now }, expiryAt: { gt: now } }, select: { courseNum: true } })).map((e) => e.courseNum);
   const courseFilter = activeNums ? { lesson: { module: { course: { num: { in: activeNums } } } } } : {};
 
   const [due, total, next] = await Promise.all([

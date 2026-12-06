@@ -124,9 +124,12 @@ export async function reviewCard(questionId: string, answer: number) {
   const user = await requireUser();
   const card = await prisma.revisionCard.findUnique({
     where: { userId_questionId: { userId: user.id, questionId } },
-    include: { question: true },
+    include: { question: { include: { lesson: { select: { module: { select: { course: { select: { num: true } } } } } } } } },
   });
   if (!card) throw new Error("not_found");
+  // Revision follows course access: expired or revoked courses stay locked here too.
+  const { access } = await courseAccess(user, card.question.lesson.module.course.num);
+  if (access !== "full") throw new Error("no_access");
   const right = answer === card.question.correct;
   const box = right ? Math.min(card.box + 1, BOX_DAYS.length) : 1;
   await prisma.revisionCard.update({

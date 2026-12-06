@@ -14,7 +14,9 @@ export async function courseAccess(user: User, courseNum: number): Promise<{ acc
   if (isStaff(user)) return { access: "full", expiryAt: null };
   const now = new Date();
   const ents = await prisma.entitlement.findMany({ where: { userId: user.id, courseNum }, orderBy: { expiryAt: "desc" } });
-  const active = ents.find((e) => e.status === "ACTIVE" && e.expiryAt > now);
+  // Open only between start and expiry: a renewal stacked after the current
+  // access must not unlock early (e.g. if the current access is revoked).
+  const active = ents.find((e) => e.status === "ACTIVE" && e.startAt <= now && e.expiryAt > now);
   if (active) return { access: "full", expiryAt: active.expiryAt };
   return { access: ents.length > 0 ? "expired" : "preview", expiryAt: ents[0]?.expiryAt ?? null };
 }
