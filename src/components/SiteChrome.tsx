@@ -42,7 +42,7 @@ export function SiteHeader({ active }: { active?: string }) {
         <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
           <Logo className="flex-none" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-display text-base font-bold text-coral sm:text-lg">Techy Recruit Academy</span>
+            <span className="font-display text-[15px] font-bold leading-tight text-coral sm:text-lg">Techy Recruit Academy</span>
             <span className="hidden text-xs font-medium tracking-wide text-[#E2E4F3] sm:block">{COMPANY.tagline}</span>
           </span>
         </Link>
