@@ -71,6 +71,7 @@ model User {
   state          String?  // for GST place of supply
   talentPoolOptIn Boolean @default(false) // share profile with Techy Recruit
   emailReminders Boolean  @default(true) // study, inactivity and expiry reminder emails
+  refCode        String?  @unique // invite-a-friend code (?invite=CODE)
   createdAt      DateTime @default(now())
   sessions       Session[]
   orders         Order[]
@@ -318,6 +319,9 @@ model Order {
   upgradeCredit   Float       @default(0) // earlier order's taxable amount taken off this price
   upgradeFromId   String?     // the earlier order this upgrade adjusts
   upgradedToId    String?     @unique // set on the earlier order once an upgrade has used it
+  referrerId      String?     // user who invited this buyer (invite-a-friend)
+  rewardId        String?     // ReferralReward spent on this order (10% off)
+  rewardDiscount  Int         @default(0) // ₹ taken off by that reward
   createdAt       DateTime    @default(now())
   payments        Payment[]
   commission      Commission?
@@ -478,4 +482,22 @@ model Waitlist {
 
   @@unique([email, courseNum])
   @@index([courseNum])
+}
+
+/// Invite-a-friend: a friend's first paid order earns the referrer one reward,
+/// which they choose: 10% off their next purchase, or +1 month on a plan.
+/// status: PENDING (not chosen) | DISCOUNT (10% off waiting) | USED | EXTENDED | VOID
+model ReferralReward {
+  id              String    @id @default(cuid())
+  referrerId      String
+  friendId        String
+  orderId         String    @unique // the friend's paid order
+  status          String    @default("PENDING")
+  extendedOrderId String?   // plan (order) that got +1 month
+  usedOrderId     String?   @unique // order where the 10% was spent
+  createdAt       DateTime  @default(now())
+  chosenAt        DateTime?
+  usedAt          DateTime?
+
+  @@index([referrerId])
 }

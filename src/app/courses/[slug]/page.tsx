@@ -11,6 +11,7 @@ import { SINGLE, tier } from "@/lib/pricing";
 import { Money } from "@/components/Money";
 import { careerScope } from "@/data/career-scope";
 import { CareerScopeBlock } from "@/components/CareerScope";
+import { ShareCourse } from "@/components/ShareCourse";
 
 const PAYMENTS = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
@@ -128,6 +129,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <StaffCourseLink slug={course.slug} />
               <p className="mt-2 text-center text-xs text-ink-3"><T hi="No-refund policy · pehle free preview lessons dekh lo" en="No-refund policy · watch the free preview lessons first" /></p>
             </div>
+            {ready && <div className="mt-4"><ShareCourse slug={course.slug} title={course.title} /></div>}
             {paths.length > 0 && (
               <div className="card mt-4 p-6">
                 <h2 className="font-display text-lg font-bold"><T hi="Career Course mein sasta" en="Cheaper in a Career Course" /></h2>

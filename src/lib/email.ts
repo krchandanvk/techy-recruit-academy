@@ -85,6 +85,17 @@ export function emailPaymentSuccess(p: { to: string; name: string; label: string
   });
 }
 
+export function emailInviteReward(p: { to: string; name: string }) {
+  return sendEmail(p.to, "Aapke dost ne enroll kiya: reward chuno", {
+    heading: `Badhai ho ${p.name}!`,
+    lines: [
+      "Aapke invite link se ek dost ne Techy Recruit Academy mein course kharida.",
+      "Aapka reward taiyaar hai. Chuno: agli kharid pe 10% off, ya apne kisi plan pe 1 mahina extra (chahe plan chal raha ho ya expire ho chuka ho).",
+    ],
+    cta: { label: "Reward chuno", href: url("/dashboard/invite") },
+  });
+}
+
 export function emailAffiliateApplied(p: { to: string; name: string }) {
   return sendEmail(p.to, "Affiliate application mil gayi", {
     heading: `Shukriya ${p.name}!`,

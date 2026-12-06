@@ -7,6 +7,7 @@ import { parseCourseSlugs, resolvePurchase } from "@/lib/orders";
 import { purchaseAllowed } from "@/lib/availability";
 import { paymentsEnabled } from "@/lib/razorpay";
 import { quoteUpgrade } from "@/lib/upgrade";
+import { availableDiscount } from "@/lib/referrals";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { T } from "@/components/T";
 import { byNum } from "@/data/courses";
@@ -130,6 +131,7 @@ export default async function CheckoutPage({
           </section>
           <CheckoutForm
             option={option}
+            hasReward={!!(await availableDiscount(user.id))}
             initialState={user.state ?? ""}
             courseSlug={sp.course ?? null}
             courseSlugs={courseSlugs}

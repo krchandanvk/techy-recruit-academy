@@ -9,6 +9,7 @@ import { COMPANY } from "@/lib/company";
 import { quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
+import { REFERRAL, availableDiscount, rewardDiscountOn, validInviter } from "@/lib/referrals";
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
-    planCode?: string; courseSlug?: string; courseSlugs?: string[]; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean;
+    planCode?: string; courseSlug?: string; courseSlugs?: string[]; pathSlug?: string; state?: string; currency?: string; noRefundAccepted?: boolean; coupon?: string; upgrade?: boolean; useReward?: boolean;
   };
   // USD (international cards) stays off until GST treatment is confirmed and
   // Razorpay international payments are enabled.
@@ -42,10 +43,12 @@ export async function POST(req: NextRequest) {
   let couponCode: string | null = null;
   let extraMonths = 0;
   let typedReferral: string | null = null;
+  let typedInvite: string | null = null;
   if (body.coupon) {
     const q = await quoteCode(body.coupon, purchase.plan, user.id);
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
     if ("referral" in q) typedReferral = q.referral;
+    else if ("invite" in q) typedInvite = q.invite;
     else {
       price = q.price * qty;
       couponCode = q.code;
@@ -66,6 +69,19 @@ export async function POST(req: NextRequest) {
     upgradeCredit = up.credit;
     upgradeFromId = up.fromOrderId;
   }
+  // Invite-a-friend reward: 10% off this order (not with upgrade credit).
+  let rewardId: string | null = null;
+  let rewardDiscount = 0;
+  if (body.useReward) {
+    if (upgradeFromId) return NextResponse.json({ error: "reward_no_upgrade" }, { status: 400 });
+    const reward = await availableDiscount(user.id);
+    if (!reward) return NextResponse.json({ error: "reward_unavailable" }, { status: 400 });
+    rewardDiscount = rewardDiscountOn(price);
+    price -= rewardDiscount;
+    rewardId = reward.id;
+  }
+  // The friend who invited this buyer (typed code wins over the ?invite= cookie).
+  const referrerId = typedInvite ?? (await validInviter(req.cookies.get(REFERRAL.cookie)?.value, user.id));
   // A referral code typed at checkout wins over the ?ref= link cookie.
   const affiliateCode = typedReferral ?? (await validAffiliate(req.cookies.get("tra_ref")?.value, user.id));
   const gst = gstFromInclusive(price, state);
@@ -92,6 +108,9 @@ export async function POST(req: NextRequest) {
       extraMonths,
       upgradeCredit,
       upgradeFromId,
+      referrerId,
+      rewardId,
+      rewardDiscount,
     },
   });
 

@@ -1,6 +1,7 @@
 import "server-only";
 import type { Coupon, Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { validInviter } from "@/lib/referrals";
 
 export const COUPON_TYPES = {
   percent_mrp: "Percent off MRP",
@@ -70,7 +71,10 @@ export async function validAffiliate(raw: string | undefined, buyerId?: string) 
   return a.code;
 }
 
-export type CodeQuote = CouponQuote | { ok: true; referral: string; code: string; price: number; extraMonths: 0; note: { hi: string; en: string } };
+export type CodeQuote =
+  | CouponQuote
+  | { ok: true; referral: string; code: string; price: number; extraMonths: 0; note: { hi: string; en: string } }
+  | { ok: true; invite: string; code: string; price: number; extraMonths: 0; note: { hi: string; en: string } };
 
 /**
  * What the buyer typed in "Coupon or referral code": a coupon first, else an
@@ -80,7 +84,16 @@ export async function quoteCode(raw: string, plan: Plan, userId?: string): Promi
   const q = await quoteCoupon(raw, plan, userId);
   if (q.ok || q.reason !== "invalid") return q;
   const ref = await validAffiliate(raw, userId);
-  if (!ref) return q;
+  if (!ref) {
+    // A friend's invite code: no price change; the friend who invited earns a reward.
+    const inviter = await validInviter(raw, userId);
+    if (!inviter) return q;
+    const code = normaliseCode(raw);
+    return {
+      ok: true, invite: inviter, code, price: plan.price, extraMonths: 0,
+      note: { hi: `Invite code ${code} laga. Aapke dost ko reward milega; aapko pehle se sabse kam (final) price mil raha hai.`, en: `Invite code ${code} applied. Your friend gets a reward; you already get the lowest final price.` },
+    };
+  }
   return {
     ok: true, referral: ref, code: ref, price: plan.price, extraMonths: 0,
     note: { hi: `Referral code ${ref} laga. Aapko pehle se sabse kam (final) price mil raha hai.`, en: `Referral code ${ref} applied. You already get the lowest final price.` },

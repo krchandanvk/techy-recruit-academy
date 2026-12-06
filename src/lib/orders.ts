@@ -3,7 +3,8 @@ import type { Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { CAREER_PATHS, COURSES, getCourse } from "@/data/courses";
 import { recordCommission } from "@/lib/affiliates";
-import { emailPaymentSuccess } from "@/lib/email";
+import { settleReferral } from "@/lib/referrals";
+import { emailInviteReward, emailPaymentSuccess } from "@/lib/email";
 import { after } from "next/server";
 
 export type PurchaseInput = { planCode: string; courseSlug?: string | null; courseSlugs?: string[] | null; pathSlug?: string | null };
@@ -80,6 +81,10 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
   // Confirmation email once, after the response (never blocks or breaks access).
   if (result.granted) {
     try { after(() => sendPaymentEmail(orderId)); } catch { await sendPaymentEmail(orderId); }
+    const inviterId = "inviterId" in result ? result.inviterId : null;
+    if (inviterId) {
+      try { after(() => sendInviteRewardEmail(inviterId)); } catch { await sendInviteRewardEmail(inviterId); }
+    }
   }
   return result;
 }
@@ -97,6 +102,12 @@ async function sendPaymentEmail(orderId: string) {
     amount: `₹${o.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`,
     invoiceNo: o.invoiceNo, orderId: o.id, isCredits: o.plan.type === "PICK_N",
   });
+}
+
+async function sendInviteRewardEmail(inviterId: string) {
+  const u = await prisma.user.findUnique({ where: { id: inviterId } });
+  if (!u) return;
+  await emailInviteReward({ to: u.email, name: u.name.split(" ")[0] });
 }
 
 const getCourseByNum = (n: number) => COURSES.find((c) => c.num === n)?.title ?? `Course ${n}`;
@@ -140,6 +151,8 @@ async function grantOrder(orderId: string, payment: { razorpayPaymentId: string;
     }
     // Affiliate referral: 10% of the ex-GST value, once per order.
     await recordCommission(tx, order);
+    // Invite-a-friend: reward the inviter (friend's first order); spend a used 10% reward.
+    const inviterId = await settleReferral(tx, order);
     const months = order.plan.durationMonths + order.plan.bonusMonths + order.extraMonths;
     const now = new Date();
 
@@ -147,7 +160,7 @@ async function grantOrder(orderId: string, payment: { razorpayPaymentId: string;
       await tx.planCredit.create({
         data: { userId: order.userId, orderId: order.id, total: order.plan.credits, expiryAt: addMonths(now, months) },
       });
-      return { granted: true };
+      return { granted: true, inviterId };
     }
 
     for (const courseNum of order.courseNums) {
@@ -160,7 +173,7 @@ async function grantOrder(orderId: string, payment: { razorpayPaymentId: string;
         data: { userId: order.userId, courseNum, source: order.upgradeFromId ? "UPGRADE" : "ORDER", orderId: order.id, startAt, expiryAt: addMonths(startAt, months) },
       });
     }
-    return { granted: true };
+    return { granted: true, inviterId };
   });
 }
 

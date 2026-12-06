@@ -53,15 +53,17 @@ const ERR: Record<string, { hi: string; en: string }> = {
   upgrade_unavailable: { hi: "Upgrade credit ab nahi mil sakta (30 din nikal gaye ya pehle use ho chuka). Page refresh karo.", en: "Upgrade credit is no longer available (30 days passed or already used). Please refresh the page." },
   upgrade_no_coupon: { hi: "Upgrade credit ke saath coupon nahi lagta.", en: "Coupons cannot be combined with upgrade credit." },
   usd_not_available: { hi: "USD payment abhi chalu nahi hai. INR mein pay karo.", en: "USD payments aren't available yet. Please pay in INR." },
+  reward_unavailable: { hi: "Aapka 10% reward ab available nahi hai (shayad kisi aur order mein use ho gaya). Page refresh karo.", en: "Your 10% reward is no longer available (it may have been used on another order). Please refresh the page." },
+  reward_no_upgrade: { hi: "Upgrade credit ke saath 10% reward nahi lagta.", en: "The 10% reward can't be combined with upgrade credit." },
   generic: { hi: "Kuch gadbad ho gayi. Dobara try karo.", en: "Something went wrong. Please try again." },
 };
 
 const validity = (m: number) => (m % 12 === 0 ? { hi: `${m / 12} saal`, en: m === 12 ? "1 year" : `${m / 12} years` } : { hi: `${m} mahine`, en: `${m} months` });
 
 export default function CheckoutForm({
-  option: opt, initialState, courseSlug, courseSlugs = [], pathSlug,
+  option: opt, initialState, courseSlug, courseSlugs = [], pathSlug, hasReward = false,
 }: {
-  option: Option; initialState: string; courseSlug: string | null; courseSlugs?: string[]; pathSlug: string | null;
+  option: Option; initialState: string; courseSlug: string | null; courseSlugs?: string[]; pathSlug: string | null; hasReward?: boolean;
 }) {
   const router = useRouter();
   const currency = useCurrency();
@@ -75,8 +77,12 @@ export default function CheckoutForm({
   const [applying, setApplying] = useState(false);
 
   const up = opt.upgrade;
+  // Invite-a-friend reward: 10% off (same rounding as the server), not with upgrade credit.
+  const [useReward, setUseReward] = useState(hasReward && !up);
   // Every price is FINAL and includes 18% GST; the breakup is shown for the invoice.
-  const price = up ? up.price : coupon ? coupon.price : opt.price;
+  const basePrice = up ? up.price : coupon ? coupon.price : opt.price;
+  const rewardOff = useReward && !up ? Math.round(basePrice * 0.1) : 0;
+  const price = basePrice - rewardOff;
   const gst = useMemo(() => gstFromInclusive(price, state || "Other"), [price, state]);
 
   async function applyCoupon(code = couponInput, planCode = opt.code) {
@@ -108,7 +114,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode: opt.code, courseSlug, courseSlugs, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up }),
+        body: JSON.stringify({ planCode: opt.code, courseSlug, courseSlugs, pathSlug, state, currency: "INR", noRefundAccepted: true, coupon: up ? undefined : coupon?.code, upgrade: !!up, useReward: useReward && !up }),
       });
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
@@ -203,9 +209,21 @@ export default function CheckoutForm({
       </div>
       )}
 
+      {hasReward && !up && (
+        <label className="mt-5 flex items-start gap-3 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-sm">
+          <input type="checkbox" checked={useReward} onChange={(e) => setUseReward(e.target.checked)} className="mt-1 h-4 w-4 shrink-0" />
+          <span>
+            <strong><T hi="Invite reward: 10% off" en="Invite reward: 10% off" /></strong>
+            <br />
+            <T hi="Aapke dost ne aapke link se enroll kiya tha. Yeh reward is order pe use karo." en="A friend enrolled through your link. Use this reward on this order." />
+          </span>
+        </label>
+      )}
+
       <dl className="mt-5 space-y-2 rounded-2xl bg-page p-4 text-sm">
         <div className="flex justify-between"><dt>MRP</dt><dd className="text-ink-3"><s>{inr(opt.mrp)}</s></dd></div>
-        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - (up ? opt.price : price))}</dd></div>
+        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - (up ? opt.price : basePrice))}</dd></div>
+        {rewardOff > 0 && <div className="flex justify-between"><dt><T hi="Invite reward (10%)" en="Invite reward (10%)" /></dt><dd className="text-[#166534]">− {inr(rewardOff)}</dd></div>}
         {up && <div className="flex justify-between"><dt><T hi="Upgrade credit" en="Upgrade credit" /></dt><dd className="text-[#166534]">− {inr(up.credit, 2)}</dd></div>}
         {coupon && coupon.extraMonths > 0 && (
           <div className="flex justify-between"><dt><T hi="Extra free months" en="Extra free months" /></dt><dd className="text-[#166534]">+ {coupon.extraMonths}</dd></div>
