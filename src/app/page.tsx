@@ -8,6 +8,7 @@ import { SINGLE } from "@/lib/pricing";
 import { Money } from "@/components/Money";
 import { PricingTable } from "@/components/PricingTable";
 import { T } from "@/components/T";
+import { LangSwitch } from "@/components/LangSwitch";
 import { getAvailability } from "@/lib/availability";
 
 // Refreshed every 5 minutes (and on admin publish) so "Coming soon" stays correct.
@@ -69,6 +70,9 @@ export default async function Home() {
   return (
     <>
       <SiteHeader />
+      <div className="flex justify-end px-4 pt-2 lg:hidden">
+        <LangSwitch dark={false} />
+      </div>
       <main className="mx-auto max-w-6xl px-4">
         {/* Hero */}
         <section className="relative mt-4 overflow-hidden rounded-3xl bg-coral px-5 py-8 sm:mt-6 sm:px-10 sm:py-12">
