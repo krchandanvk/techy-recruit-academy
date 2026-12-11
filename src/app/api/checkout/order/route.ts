@@ -11,6 +11,7 @@ import { couponMinimumPrice, quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
 import { REFERRAL, availableDiscount, rewardDiscountOn, validInviter } from "@/lib/referrals";
+import { affiliateBuyerDiscountOn } from "@/lib/affiliates";
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
     }
   }
   if (couponCode) price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
-  else price = Math.max(purchase.plan.floorPrice * qty, price);
+  else if (!typedReferral) price = Math.max(purchase.plan.floorPrice * qty, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
@@ -71,6 +72,10 @@ export async function POST(req: NextRequest) {
     upgradeCredit = up.credit;
     upgradeFromId = up.fromOrderId;
   }
+  // A valid affiliate link gives the buyer 10% off when no admin coupon is used.
+  // Admin coupons and affiliate discounts do not stack; affiliate attribution still earns commission.
+  const affiliateCode = typedReferral ?? (await validAffiliate(req.cookies.get("tra_ref")?.value, user.id));
+  if (affiliateCode && !typedReferral && !couponCode && !upgradeFromId) price -= affiliateBuyerDiscountOn(price);
   // Invite-a-friend reward: 10% off this order (not with upgrade credit).
   let rewardId: string | null = null;
   let rewardDiscount = 0;
@@ -95,8 +100,6 @@ export async function POST(req: NextRequest) {
   }
   // The friend who invited this buyer (typed code wins over the ?invite= cookie).
   const referrerId = typedInvite ?? (await validInviter(req.cookies.get(REFERRAL.cookie)?.value, user.id));
-  // A referral code typed at checkout wins over the ?ref= link cookie.
-  const affiliateCode = typedReferral ?? (await validAffiliate(req.cookies.get("tra_ref")?.value, user.id));
   const gst = gstFromInclusive(price, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
