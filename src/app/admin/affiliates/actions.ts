@@ -16,6 +16,8 @@ export async function reviewAffiliate(fd: FormData) {
   const id = s(fd, "id");
   const decision = s(fd, "decision");
   const note = s(fd, "note", 300) || null;
+  const requestedRate = Number.parseInt(s(fd, "commissionValue"), 10);
+  const commissionValue = Number.isInteger(requestedRate) && requestedRate >= 1 && requestedRate <= 100 ? requestedRate : AFFILIATE.rate;
   const a = await prisma.affiliate.findUniqueOrThrow({ where: { id } });
 
   if (decision === "approve") {
@@ -25,7 +27,7 @@ export async function reviewAffiliate(fd: FormData) {
     if (clash) redirect("/admin/affiliates?error=exists");
     await prisma.affiliate.update({
       where: { id },
-      data: { code, status: "APPROVED", active: true, approvedAt: a.approvedAt ?? new Date(), reviewNote: note, commissionType: "percent", commissionValue: a.commissionValue || AFFILIATE.rate },
+      data: { code, status: "APPROVED", active: true, approvedAt: a.approvedAt ?? new Date(), reviewNote: note, commissionType: "percent", commissionValue },
     });
     await log(admin.id, "affiliate.approve", { id, code }, `Approved affiliate ${a.name} (${code})`);
     if (a.email && a.status !== "APPROVED") await emailAffiliateApproved({ to: a.email, name: a.name.split(" ")[0], code, rate: a.commissionValue || AFFILIATE.rate });
@@ -66,4 +68,20 @@ export async function voidCommission(fd: FormData) {
   const c = await prisma.commission.update({ where: { id }, data: { status: "VOID" } });
   await log(admin.id, "commission.void", { id, orderId: c.orderId }, `Cancelled commission on order ${c.orderId}`);
   revalidatePath("/admin/affiliates");
+}
+
+
+/** Admin-controlled percentage commission for an existing affiliate. */
+export async function updateAffiliateCommission(fd: FormData) {
+  const admin = await requireRole(MANAGER_ROLES);
+  const id = s(fd, "id");
+  const requestedRate = Number.parseInt(s(fd, "commissionValue"), 10);
+  if (!Number.isInteger(requestedRate) || requestedRate < 1 || requestedRate > 100) redirect("/admin/affiliates?error=rate");
+  const affiliate = await prisma.affiliate.update({
+    where: { id },
+    data: { commissionType: "percent", commissionValue: requestedRate },
+  });
+  await log(admin.id, "affiliate.commission.update", { id, rate: requestedRate }, `Set ${affiliate.name} commission to ${requestedRate}%`);
+  revalidatePath("/admin/affiliates");
+  redirect("/admin/affiliates?saved=1");
 }
