@@ -7,11 +7,12 @@ import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
 import { extensionPrice } from "@/lib/extensions";
 import { COMPANY } from "@/lib/company";
-import { couponMinimumPrice, quoteCode, validAffiliate } from "@/lib/coupons";
+import { quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
 import { REFERRAL, availableDiscount, rewardDiscountOn, validInviter } from "@/lib/referrals";
 import { affiliateBuyerDiscountOn } from "@/lib/affiliates";
+import { fulfilFreeOrder } from "@/lib/orders";
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
@@ -59,15 +60,10 @@ export async function POST(req: NextRequest) {
       extraMonths = q.extraMonths;
     }
   }
-  // Percentage coupons (1–99%) must retain the exact discounted selling price;
-  // do not re-apply the plan floor after quoteCode has validated the coupon.
-  if (couponCode && couponType === "percent_mrp") {
-    price = Math.max(1 * qty, price);
-  } else if (couponCode) {
-    price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
-  } else if (!typedReferral) {
-    price = Math.max(purchase.plan.floorPrice * qty, price);
-  }
+  // Admin coupon values are authoritative: percentage and flat discounts may
+  // reduce the plan price all the way to zero. Never re-apply the plan floor.
+  if (couponCode) price = Math.max(0, price);
+  else if (!typedReferral) price = Math.max(purchase.plan.floorPrice * qty, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
@@ -109,6 +105,7 @@ export async function POST(req: NextRequest) {
   }
   // The friend who invited this buyer (typed code wins over the ?invite= cookie).
   const referrerId = typedInvite ?? (await validInviter(req.cookies.get(REFERRAL.cookie)?.value, user.id));
+  price = Math.max(0, price);
   const gst = gstFromInclusive(price, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
@@ -140,6 +137,11 @@ export async function POST(req: NextRequest) {
       extensionPrice: extPrice,
     },
   });
+
+  if (gst.total === 0) {
+    await fulfilFreeOrder(order.id);
+    return NextResponse.json({ free: true, orderId: order.id });
+  }
 
   try {
     const rzp = await createRazorpayOrder({
