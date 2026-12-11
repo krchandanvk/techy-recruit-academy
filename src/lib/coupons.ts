@@ -24,9 +24,16 @@ export type CouponQuote =
 
 export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
 
-function appliesToPlan(c: Coupon, plan: Plan) {
-  if (!c.appliesTo || c.appliesTo === "all") return true;
-  return c.appliesTo.split(",").map((x) => x.trim()).some((x) => x === plan.type || x === plan.code);
+type CouponRules = { plans?: string[]; validFrom?: string | null; eligibility?: "all" | "new" | "existing"; emails?: string[]; minCart?: number };
+
+function couponRules(c: Coupon): CouponRules | null {
+  if (!c.appliesTo?.startsWith("{")) return null;
+  try { return JSON.parse(c.appliesTo) as CouponRules; } catch { return null; }
+}
+
+function appliesToPlan(c: Coupon, plan: Plan, rules: CouponRules | null) {
+  const plans = rules?.plans?.length ? rules.plans : (!c.appliesTo || c.appliesTo === "all" || rules ? [] : c.appliesTo.split(",").map((x) => x.trim()));
+  return plans.length === 0 || plans.some((x) => x === plan.type || x === plan.code);
 }
 
 /**
@@ -35,19 +42,34 @@ function appliesToPlan(c: Coupon, plan: Plan) {
  * the selling price to zero. Extra-month coupons remain non-monetary. The same
  * quote is recomputed by the order endpoint.
  */
-export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string): Promise<CouponQuote> {
+export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, cartValue = plan.price): Promise<CouponQuote> {
   const code = normaliseCode(rawCode);
   const c = code ? await prisma.coupon.findUnique({ where: { code } }) : null;
   if (!c || !c.active) return { ok: false, reason: "invalid" };
-  if (c.validTill && c.validTill < new Date()) return { ok: false, reason: "expired" };
-  if (!appliesToPlan(c, plan)) return { ok: false, reason: "not_for_plan" };
+  const now = new Date();
+  if (c.validTill && c.validTill < now) return { ok: false, reason: "expired" };
+  const rules = couponRules(c);
+  if (rules?.validFrom && new Date(rules.validFrom) > now) return { ok: false, reason: "invalid" };
+  if (!appliesToPlan(c, plan, rules)) return { ok: false, reason: "not_for_plan" };
+  if (rules?.minCart && cartValue < rules.minCart) return { ok: false, reason: "not_for_plan" };
+  if (userId && rules) {
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+    if (rules.emails?.length && !rules.emails.some((email) => email.toLowerCase() === user?.email.toLowerCase())) return { ok: false, reason: "not_for_plan" };
+    if (rules.eligibility && rules.eligibility !== "all") {
+      const priorPaid = await prisma.order.count({ where: { userId, status: "PAID" } });
+      if (rules.eligibility === "new" && priorPaid > 0) return { ok: false, reason: "not_for_plan" };
+      if (rules.eligibility === "existing" && priorPaid === 0) return { ok: false, reason: "not_for_plan" };
+    }
+  }
 
+  const reservationSince = new Date(Date.now() - 30 * 60 * 1000);
+  const activeReservations = { OR: [{ status: "PAID" as const }, { status: "PENDING" as const, createdAt: { gte: reservationSince } }] };
   if (c.maxUses != null) {
-    const used = await prisma.order.count({ where: { couponCode: code, status: "PAID" } });
+    const used = await prisma.order.count({ where: { couponCode: code, ...activeReservations } });
     if (used >= c.maxUses) return { ok: false, reason: "used_up" };
   }
   if (userId && c.perUserLimit > 0) {
-    const mine = await prisma.order.count({ where: { couponCode: code, status: "PAID", userId } });
+    const mine = await prisma.order.count({ where: { couponCode: code, userId, ...activeReservations } });
     if (mine >= c.perUserLimit) return { ok: false, reason: "already_used" };
   }
 
@@ -95,8 +117,8 @@ export type CodeQuote =
  * What the buyer typed in "Coupon or referral code": a coupon first, else an
  * affiliate referral code (10% buyer discount); invite code rewards the inviter.
  */
-export async function quoteCode(raw: string, plan: Plan, userId?: string): Promise<CodeQuote> {
-  const q = await quoteCoupon(raw, plan, userId);
+export async function quoteCode(raw: string, plan: Plan, userId?: string, cartValue = plan.price): Promise<CodeQuote> {
+  const q = await quoteCoupon(raw, plan, userId, cartValue);
   if (q.ok || q.reason !== "invalid") return q;
   const ref = await validAffiliate(raw, userId);
   if (!ref) {
