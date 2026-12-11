@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { validInviter } from "@/lib/referrals";
 import { AFFILIATE, affiliateBuyerDiscountOn } from "@/lib/affiliates";
 
-export const MAX_COUPON_DISCOUNT_PERCENT = 10;
+export const MAX_COUPON_DISCOUNT_PERCENT = 99;
 
 export function couponMinimumPrice(plan: Plan) {
   return Math.ceil(plan.price * (1 - MAX_COUPON_DISCOUNT_PERCENT / 100));
@@ -17,7 +17,7 @@ export const COUPON_TYPES = {
 } as const;
 
 export type CouponQuote =
-  | { ok: true; code: string; price: number; extraMonths: number; note: { hi: string; en: string } }
+  | { ok: true; code: string; type: string; price: number; extraMonths: number; note: { hi: string; en: string } }
   | { ok: false; reason: "invalid" | "expired" | "used_up" | "not_for_plan" | "already_used" };
 
 export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
@@ -29,7 +29,7 @@ function appliesToPlan(c: Coupon, plan: Plan) {
 
 /**
  * Coupons discount the already-advertised GST-inclusive selling price.
- * A hard 10% maximum discount protects plan economics; extra-month coupons
+ * Admins may set percentage coupons up to 99%; flat coupons retain the 10% price floor; extra-month coupons
  * remain non-monetary. The same quote is recomputed by the order endpoint.
  */
 export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string): Promise<CouponQuote> {
@@ -53,13 +53,13 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
   let extraMonths = 0;
   if (c.type === "percent_mrp") {
     const requested = Math.round(plan.price * Math.min(c.value, MAX_COUPON_DISCOUNT_PERCENT) / 100);
-    price = plan.price - Math.min(maxDiscount, requested);
+    price = plan.price - requested;
   } else if (c.type === "flat") {
     price = plan.price - Math.min(maxDiscount, c.value);
   } else if (c.type === "extra_month") {
     extraMonths = Math.max(0, Math.min(c.value, 12));
   }
-  price = Math.max(couponMinimumPrice(plan), Math.min(plan.price, price));
+  price = c.type === "percent_mrp" ? Math.max(1, Math.min(plan.price, price)) : Math.max(couponMinimumPrice(plan), Math.min(plan.price, price));
 
   const discount = plan.price - price;
   const note =
@@ -68,7 +68,7 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
       : discount > 0
         ? { hi: `${code} laga: ₹${discount} discount`, en: `${code} applied: ₹${discount} off` }
         : { hi: `${code} laga, lekin is plan par monetary discount available nahi hai.`, en: `${code} applied, but no monetary discount is available for this plan.` };
-  return { ok: true, code, price, extraMonths, note };
+  return { ok: true, code, type: c.type, price, extraMonths, note };
 }
 
 /**
