@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   let typedReferral: string | null = null;
   let typedInvite: string | null = null;
   if (body.coupon) {
-    const q = await quoteCode(body.coupon, purchase.plan, user.id, purchase.plan.price * qty);
+    const q = await quoteCode(body.coupon, purchase.plan, user.id, purchase.plan.price * qty, { courseSlugs: body.courseSlugs?.length ? body.courseSlugs : body.courseSlug ? [body.courseSlug] : [], pathSlug: purchase.pathSlug });
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
     if ("referral" in q) { typedReferral = q.referral; price = q.price * qty; }
     else if ("invite" in q) typedInvite = q.invite;
