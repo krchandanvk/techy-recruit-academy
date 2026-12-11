@@ -145,7 +145,7 @@ export default async function AffiliateDashboard({ searchParams }: { searchParam
 
       <section className="card mt-4 overflow-x-auto">
         <table className="w-full min-w-[620px] text-left text-sm">
-          <thead className="text-xs text-ink-3"><tr><th className="p-3">Date</th><th className="p-3">Plan</th><th className="p-3 text-right">Order (GST ke bina)</th><th className="p-3 text-right">Commission</th><th className="p-3">Status</th></tr></thead>
+          <thead className="text-xs text-ink-3"><tr><th className="p-3">Date</th><th className="p-3">Plan</th><th className="p-3 text-right">Order (GST ke bina)</th><th className="p-3 text-right">Commission</th><th className="p-3">Status</th><th className="p-3">Payout reference</th></tr></thead>
           <tbody>
             {aff.commissions.map((c) => (
               <tr key={c.id} className="border-t border-slate-100">
@@ -153,7 +153,7 @@ export default async function AffiliateDashboard({ searchParams }: { searchParam
                 <td className="p-3">{c.order.plan.name}</td>
                 <td className="p-3 text-right tabular-nums">{inr(c.base, 2)}</td>
                 <td className="p-3 text-right font-semibold tabular-nums">{inr(c.amount, 2)}</td>
-                <td className="p-3">{label(c)}{c.status === "PAID" && c.paidAt ? ` · ${fmtDate(c.paidAt)}` : ""}</td>
+                <td className="p-3">{label(c)}{c.status === "PAID" && c.paidAt ? ` · ${fmtDate(c.paidAt)}` : ""}</td><td className="p-3 font-mono text-xs">{c.payoutRef ?? "—"}</td>
               </tr>
             ))}
           </tbody>
