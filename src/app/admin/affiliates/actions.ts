@@ -30,7 +30,7 @@ export async function reviewAffiliate(fd: FormData) {
       data: { code, status: "APPROVED", active: true, approvedAt: a.approvedAt ?? new Date(), reviewNote: note, commissionType: "percent", commissionValue },
     });
     await log(admin.id, "affiliate.approve", { id, code }, `Approved affiliate ${a.name} (${code})`);
-    if (a.email && a.status !== "APPROVED") await emailAffiliateApproved({ to: a.email, name: a.name.split(" ")[0], code, rate: a.commissionValue || AFFILIATE.rate });
+    if (a.email && a.status !== "APPROVED") await emailAffiliateApproved({ to: a.email, name: a.name.split(" ")[0], code, rate: commissionValue });
   } else if (decision === "reject") {
     await prisma.affiliate.update({ where: { id }, data: { status: "REJECTED", active: false, reviewNote: note } });
     await log(admin.id, "affiliate.reject", { id }, `Rejected affiliate ${a.name}`);
