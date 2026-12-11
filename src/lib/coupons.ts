@@ -2,6 +2,7 @@ import "server-only";
 import type { Coupon, Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { validInviter } from "@/lib/referrals";
+import { AFFILIATE, affiliateBuyerDiscountOn } from "@/lib/affiliates";
 
 export const MAX_COUPON_DISCOUNT_PERCENT = 10;
 
@@ -106,7 +107,7 @@ export async function quoteCode(raw: string, plan: Plan, userId?: string): Promi
     };
   }
   return {
-    ok: true, referral: ref, code: ref, price: plan.price, extraMonths: 0,
-    note: { hi: `Referral code ${ref} laga. Aapko pehle se sabse kam (final) price mil raha hai.`, en: `Referral code ${ref} applied. You already get the lowest final price.` },
+    ok: true, referral: ref, code: ref, price: plan.price - affiliateBuyerDiscountOn(plan.price), extraMonths: 0,
+    note: { hi: `Affiliate code ${ref} applied: ${AFFILIATE.buyerDiscountPct}% discount mila.`, en: `Affiliate code ${ref} applied: ${AFFILIATE.buyerDiscountPct}% off for you.` },
   };
 }
