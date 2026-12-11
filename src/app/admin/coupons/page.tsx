@@ -95,8 +95,8 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         <h2 className="font-display text-base font-bold">Coupon audit history</h2>
         <p className="mt-1 text-xs text-ink-3">Latest 20 create, pause, resume and revoke events.</p>
         <table className="mt-3 w-full min-w-[520px] text-left text-sm">
-          <thead className="text-xs text-ink-3"><tr><th className="p-2">Date</th><th className="p-2">Action</th><th className="p-2">Details</th><th className="p-2">Reason</th></tr></thead>
-          <tbody>{audit.map((a) => <tr key={a.id} className="border-t border-slate-100"><td className="p-2">{fmtDate(a.createdAt)}</td><td className="p-2">{a.action}</td><td className="p-2 font-mono text-xs">{JSON.stringify(a.details ?? {})}</td><td className="p-2 text-xs">{a.reason}</td></tr>)}</tbody>
+          <thead className="text-xs text-ink-3"><tr><th className="p-2">Date</th><th className="p-2">Action</th><th className="p-2">Admin ID</th><th className="p-2">Details</th><th className="p-2">Reason</th></tr></thead>
+          <tbody>{audit.map((a) => <tr key={a.id} className="border-t border-slate-100"><td className="p-2">{fmtDate(a.createdAt)}</td><td className="p-2">{a.action}</td><td className="p-2 font-mono text-xs">{a.adminId}</td><td className="p-2 font-mono text-xs">{JSON.stringify(a.details ?? {})}</td><td className="p-2 text-xs">{a.reason}</td></tr>)}</tbody>
         </table>
         {audit.length === 0 && <p className="py-3 text-sm text-ink-2">No coupon changes recorded yet.</p>}
       </section>
