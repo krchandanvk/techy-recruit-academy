@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { quoteCode } from "@/lib/coupons";
+import { couponMinimumPrice, quoteCode } from "@/lib/coupons";
 import { MAX_SINGLE_CART } from "@/lib/orders";
 
 // Preview a coupon on the checkout page. The order route re-checks it.
@@ -14,6 +14,6 @@ export async function POST(req: NextRequest) {
   const q = await quoteCode(String(b.coupon ?? ""), plan, user.id);
   // Several single courses in one order: the coupon applies to each course.
   const qty = plan.type === "SINGLE" ? Math.min(MAX_SINGLE_CART, Math.max(1, Math.floor(Number(b.qty) || 1))) : 1;
-  if (q.ok && qty > 1) return NextResponse.json({ ...q, price: Math.max(plan.floorPrice * qty, q.price * qty) });
+  if (q.ok && qty > 1) return NextResponse.json({ ...q, price: Math.max(couponMinimumPrice(plan) * qty, q.price * qty) });
   return NextResponse.json(q);
 }
