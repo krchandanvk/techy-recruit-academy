@@ -16,7 +16,8 @@ export async function POST(req: NextRequest) {
   const qty = plan.type === "SINGLE" ? Math.min(MAX_SINGLE_CART, Math.max(1, Math.floor(Number(b.qty) || 1))) : 1;
   if (q.ok && qty > 1) {
     const referralQuote = "referral" in q;
-    return NextResponse.json({ ...q, price: referralQuote ? q.price * qty : Math.max(couponMinimumPrice(plan) * qty, q.price * qty) });
+    const percentageCoupon = "type" in q && q.type === "percent_mrp";
+    return NextResponse.json({ ...q, price: referralQuote || percentageCoupon ? q.price * qty : Math.max(couponMinimumPrice(plan) * qty, q.price * qty) });
   }
   return NextResponse.json(q);
 }
