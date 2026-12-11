@@ -3,6 +3,12 @@ import type { Coupon, Plan } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { validInviter } from "@/lib/referrals";
 
+export const MAX_COUPON_DISCOUNT_PERCENT = 10;
+
+export function couponMinimumPrice(plan: Plan) {
+  return Math.ceil(plan.price * (1 - MAX_COUPON_DISCOUNT_PERCENT / 100));
+}
+
 export const COUPON_TYPES = {
   percent_mrp: "Percent off selling price",
   flat: "Flat ₹ off",
@@ -22,7 +28,7 @@ function appliesToPlan(c: Coupon, plan: Plan) {
 
 /**
  * Coupons discount the already-advertised GST-inclusive selling price.
- * A hard 20% maximum discount protects plan economics; extra-month coupons
+ * A hard 10% maximum discount protects plan economics; extra-month coupons
  * remain non-monetary. The same quote is recomputed by the order endpoint.
  */
 export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string): Promise<CouponQuote> {
@@ -41,18 +47,18 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
     if (mine >= c.perUserLimit) return { ok: false, reason: "already_used" };
   }
 
-  const maxDiscount = Math.floor(plan.price * 0.2);
+  const maxDiscount = plan.price - couponMinimumPrice(plan);
   let price = plan.price;
   let extraMonths = 0;
   if (c.type === "percent_mrp") {
-    const requested = Math.round(plan.price * Math.min(c.value, 20) / 100);
+    const requested = Math.round(plan.price * Math.min(c.value, MAX_COUPON_DISCOUNT_PERCENT) / 100);
     price = plan.price - Math.min(maxDiscount, requested);
   } else if (c.type === "flat") {
     price = plan.price - Math.min(maxDiscount, c.value);
   } else if (c.type === "extra_month") {
     extraMonths = Math.max(0, Math.min(c.value, 12));
   }
-  price = Math.max(plan.price - maxDiscount, Math.min(plan.price, price));
+  price = Math.max(couponMinimumPrice(plan), Math.min(plan.price, price));
 
   const discount = plan.price - price;
   const note =
