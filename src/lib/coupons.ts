@@ -4,10 +4,12 @@ import { prisma } from "@/lib/db";
 import { validInviter } from "@/lib/referrals";
 import { AFFILIATE, affiliateBuyerDiscountOn } from "@/lib/affiliates";
 
-export const MAX_COUPON_DISCOUNT_PERCENT = 99;
+export const MAX_COUPON_DISCOUNT_PERCENT = 100;
 
-export function couponMinimumPrice(plan: Plan) {
-  return Math.ceil(plan.price * (1 - MAX_COUPON_DISCOUNT_PERCENT / 100));
+// Admin coupons may fully comp a course. This helper remains for callers that
+// need the coupon minimum; coupon discounts themselves have no price floor.
+export function couponMinimumPrice(_plan: Plan) {
+  return 0;
 }
 
 export const COUPON_TYPES = {
@@ -29,8 +31,9 @@ function appliesToPlan(c: Coupon, plan: Plan) {
 
 /**
  * Coupons discount the already-advertised GST-inclusive selling price.
- * Admins may set percentage coupons up to 99%; flat coupons retain the 10% price floor; extra-month coupons
- * remain non-monetary. The same quote is recomputed by the order endpoint.
+ * Admins may set percentage coupons up to 100%, and flat coupons may reduce
+ * the selling price to zero. Extra-month coupons remain non-monetary. The same
+ * quote is recomputed by the order endpoint.
  */
 export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string): Promise<CouponQuote> {
   const code = normaliseCode(rawCode);
@@ -48,18 +51,17 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
     if (mine >= c.perUserLimit) return { ok: false, reason: "already_used" };
   }
 
-  const maxDiscount = plan.price - couponMinimumPrice(plan);
   let price = plan.price;
   let extraMonths = 0;
   if (c.type === "percent_mrp") {
     const requested = Math.round(plan.price * Math.min(c.value, MAX_COUPON_DISCOUNT_PERCENT) / 100);
     price = plan.price - requested;
   } else if (c.type === "flat") {
-    price = plan.price - Math.min(maxDiscount, c.value);
+    price = plan.price - Math.min(plan.price, c.value);
   } else if (c.type === "extra_month") {
     extraMonths = Math.max(0, Math.min(c.value, 12));
   }
-  price = c.type === "percent_mrp" ? Math.max(1, Math.min(plan.price, price)) : Math.max(couponMinimumPrice(plan), Math.min(plan.price, price));
+  price = Math.max(0, Math.min(plan.price, price));
 
   const discount = plan.price - price;
   const note =
