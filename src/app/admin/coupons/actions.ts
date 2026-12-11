@@ -6,7 +6,7 @@ import { requireRole, MANAGER_ROLES } from "@/lib/auth";
 import { COUPON_TYPES, normaliseCode } from "@/lib/coupons";
 import { COURSES, CAREER_PATHS } from "@/data/courses";
 
-const s = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
+const s = (fd: FormData, k: string, max = 300) => String(fd.get(k) ?? "").trim().slice(0, max);
 
 export async function createCoupon(fd: FormData) {
   const admin = await requireRole(MANAGER_ROLES);
