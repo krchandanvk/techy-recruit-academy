@@ -91,7 +91,7 @@ export type CodeQuote =
 
 /**
  * What the buyer typed in "Coupon or referral code": a coupon first, else an
- * affiliate's referral code (no price change); invite code rewards the inviter.
+ * affiliate referral code (10% buyer discount); invite code rewards the inviter.
  */
 export async function quoteCode(raw: string, plan: Plan, userId?: string): Promise<CodeQuote> {
   const q = await quoteCoupon(raw, plan, userId);
