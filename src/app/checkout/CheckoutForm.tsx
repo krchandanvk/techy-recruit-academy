@@ -242,7 +242,8 @@ export default function CheckoutForm({
 
       <dl className="mt-5 space-y-2 rounded-2xl bg-page p-4 text-sm">
         <div className="flex justify-between"><dt>MRP</dt><dd className="text-ink-3"><s>{inr(opt.mrp)}</s></dd></div>
-        <div className="flex justify-between"><dt><T hi="Discount" en="Discount" /></dt><dd className="text-[#166534]">− {inr(opt.mrp - (up ? opt.price : basePrice))}</dd></div>
+        <div className="flex justify-between"><dt><T hi="Plan discount" en="Plan discount" /></dt><dd className="text-[#166534]">− {inr(Math.max(0, opt.mrp - opt.price))}</dd></div>
+        {coupon && coupon.price < opt.price && <div className="flex justify-between"><dt><T hi="Coupon discount" en="Coupon discount" /></dt><dd className="text-[#166534]">− {inr(opt.price - coupon.price)}</dd></div>}
         {rewardOff > 0 && <div className="flex justify-between"><dt><T hi="Invite reward (10%)" en="Invite reward (10%)" /></dt><dd className="text-[#166534]">− {inr(rewardOff)}</dd></div>}
         {up && <div className="flex justify-between"><dt><T hi="Upgrade credit" en="Upgrade credit" /></dt><dd className="text-[#166534]">− {inr(up.credit, 2)}</dd></div>}
         {coupon && coupon.extraMonths > 0 && (
