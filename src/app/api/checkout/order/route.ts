@@ -16,8 +16,6 @@ import { fulfilFreeOrder } from "@/lib/orders";
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
-  // While public payments are off, staff can still run a real checkout to test it.
-  if (!paymentsEnabled() && !(user && isStaff(user))) return NextResponse.json({ error: "payments_off" }, { status: 403 });
   if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
 
   const body = (await req.json().catch(() => ({}))) as {
@@ -107,6 +105,11 @@ export async function POST(req: NextRequest) {
   const referrerId = typedInvite ?? (await validInviter(req.cookies.get(REFERRAL.cookie)?.value, user.id));
   price = Math.max(0, price);
   const gst = gstFromInclusive(price, state);
+  // Free promotional orders do not require the payment gateway. Paid public
+  // orders remain blocked while payments are disabled (staff can test them).
+  if (!paymentsEnabled() && gst.total > 0 && !isStaff(user)) {
+    return NextResponse.json({ error: "payments_off" }, { status: 403 });
+  }
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
   // Reserve limited coupons atomically with order creation. The advisory lock
