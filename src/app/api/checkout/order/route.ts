@@ -7,7 +7,7 @@ import { createRazorpayOrder, paymentsEnabled } from "@/lib/razorpay";
 import { gstFromInclusive } from "@/lib/pricing";
 import { extensionPrice } from "@/lib/extensions";
 import { COMPANY } from "@/lib/company";
-import { quoteCode, validAffiliate } from "@/lib/coupons";
+import { couponMinimumPrice, quoteCode, validAffiliate } from "@/lib/coupons";
 import { INDIAN_STATES } from "@/lib/states";
 import { quoteUpgrade } from "@/lib/upgrade";
 import { REFERRAL, availableDiscount, rewardDiscountOn, validInviter } from "@/lib/referrals";
@@ -56,7 +56,8 @@ export async function POST(req: NextRequest) {
       extraMonths = q.extraMonths;
     }
   }
-  price = Math.max(purchase.plan.floorPrice * qty, price);
+  if (couponCode) price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
+  else price = Math.max(purchase.plan.floorPrice * qty, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
