@@ -152,6 +152,7 @@ export default function CheckoutForm({
       const data = await res.json();
       if (res.status === 401) { router.push(`/login?next=${encodeURIComponent(location.pathname + location.search)}`); return; }
       if (!res.ok) { setErr(data.error in ERR ? data.error : "generic"); setBusy(false); return; }
+      if (data.free === true) { router.replace("/dashboard?paid=1&free=1"); router.refresh(); return; }
       if (!(await loadRazorpay()) || !window.Razorpay) { setErr("script"); setBusy(false); return; }
 
       const rzp = new window.Razorpay({
