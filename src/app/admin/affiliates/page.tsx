@@ -7,7 +7,7 @@ import { AFFILIATE, AFFILIATE_TYPES, suggestCode } from "@/lib/affiliates";
 import { fmtDate } from "@/lib/dates";
 import { inr } from "@/lib/pricing";
 import { ADMIN_NAV } from "../nav";
-import { payAffiliate, reviewAffiliate, voidCommission } from "./actions";
+import { payAffiliate, reviewAffiliate, voidCommission, updateAffiliateCommission } from "./actions";
 
 export const metadata: Metadata = { title: "Affiliates | Admin", robots: { index: false } };
 const field = "min-h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm";
@@ -16,6 +16,7 @@ const ERR: Record<string, string> = {
   code: "Code kam se kam 4 akshar ka ho (A-Z, 0-9).",
   exists: "Ye code pehle se kisi affiliate ya coupon ka hai.",
   ref: "Payout reference (UTR / UPI ref) likho.",
+  rate: "Commission rate 1% se 100% ke beech hona chahiye.",
 };
 
 export default async function AdminAffiliates({ searchParams }: { searchParams: Promise<{ saved?: string; paid?: string; error?: string }> }) {
@@ -90,6 +91,11 @@ export default async function AdminAffiliates({ searchParams }: { searchParams: 
                 <span className="text-sm tabular-nums text-ink-2">{live.length} sales · earned {inr(total(live), 2)} · payable <strong>{inr(total(due), 2)}</strong> · UPI {a.upiId ?? "—"}</span>
               </summary>
               <p className="mt-2 text-sm text-ink-2">{a.email} · {a.contact}{a.reviewNote ? ` · Note: ${a.reviewNote}` : ""}</p>
+              <form action={updateAffiliateCommission} className="mt-3 flex flex-wrap items-end gap-2">
+                <input type="hidden" name="id" value={a.id} />
+                <label className="text-xs font-semibold">Commission rate (%)<br /><input name="commissionValue" type="number" min="1" max="100" required defaultValue={a.commissionValue} className={`${field} w-24`} /></label>
+                <SubmitButton className="min-h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">Update rate</SubmitButton>
+              </form>
 
               <div className="mt-3 flex flex-wrap gap-3">
                 {due.length > 0 && (
