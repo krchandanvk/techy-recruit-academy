@@ -53,8 +53,11 @@ export async function payAffiliate(fd: FormData) {
   const ref = s(fd, "payoutRef", 100);
   if (!ref) redirect("/admin/affiliates?error=ref");
   const cutoff = new Date(Date.now() - AFFILIATE.holdDays * 86400000);
+  const payableWhere = { affiliateId: id, OR: [{ status: "APPROVED" as const }, { status: "PENDING" as const, createdAt: { lte: cutoff } }] };
+  const balance = await prisma.commission.aggregate({ where: payableWhere, _sum: { amount: true } });
+  if ((balance._sum.amount ?? 0) < AFFILIATE.minPayout) redirect("/admin/affiliates?error=minimum");
   const res = await prisma.commission.updateMany({
-    where: { affiliateId: id, OR: [{ status: "APPROVED" }, { status: "PENDING", createdAt: { lte: cutoff } }] },
+    where: payableWhere,
     data: { status: "PAID", paidAt: new Date(), payoutRef: ref },
   });
   await log(admin.id, "affiliate.payout", { id, ref, count: res.count }, `Paid ${res.count} commissions (ref ${ref})`);
