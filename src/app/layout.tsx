@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { COMPANY } from "@/lib/company";
 import { RefCapture } from "@/components/RefCapture";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="antialiased">
         <RefCapture />
         {children}
+        <Analytics />
       </body>
     </html>
   );
