@@ -15,6 +15,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
   const user = await requireRole(MANAGER_ROLES, "/admin/coupons");
   const { saved, error } = await searchParams;
   const coupons = await prisma.coupon.findMany({ orderBy: { code: "asc" } });
+  const audit = await prisma.auditLog.findMany({ where: { action: { startsWith: "coupon." } }, orderBy: { createdAt: "desc" }, take: 20 });
   const usage = await prisma.order.groupBy({ by: ["couponCode"], where: { status: "PAID", couponCode: { not: null } }, _count: true, _sum: { total: true } });
   const used = new Map(usage.map((u) => [u.couponCode, u]));
 
@@ -24,7 +25,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         Promotional coupons are created by admins only. Admin-created percentage coupons can apply any chosen discount from 1% to 100% of the selling price. A 100% percentage coupon or a flat coupon equal to the selling price grants access free; no Razorpay payment is created. Affiliate referral codes are managed separately under Affiliates: they give the buyer 10% off and earn the affiliate 10% commission. Coupon and affiliate discounts do not stack. Extra-month coupons add access time without changing the payment amount.
       </p>
       {saved && <p role="status" className="mt-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Coupon ban gaya.</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : "Saari details sahi bharo (percent 100 se zyada nahi)."}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : error === "targeting" ? "Eligibility ya email targeting sahi bharo." : "Saari details sahi bharo (percent 100 se zyada nahi)."}</p>}
 
       <form action={createCoupon} className="card mt-4 grid gap-3 p-5 sm:grid-cols-3 lg:grid-cols-6">
         <label className="text-xs font-semibold lg:col-span-1">Code<input name="code" required placeholder="LAUNCH20" className={`${field} uppercase`} /></label>
@@ -44,6 +45,10 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         <label className="text-xs font-semibold">Total limit<input name="maxUses" type="number" min="1" placeholder="No limit" className={field} /></label>
         <label className="text-xs font-semibold">Per student<input name="perUserLimit" type="number" min="0" defaultValue="1" className={field} /></label>
         <label className="text-xs font-semibold sm:col-span-2">Valid till (optional)<input name="validTill" type="date" className={field} /></label>
+        <label className="text-xs font-semibold sm:col-span-2">Starts on (optional)<input name="validFrom" type="date" className={field} /></label>
+        <label className="text-xs font-semibold">Student eligibility<select name="eligibility" className={field}><option value="all">All students</option><option value="new">New students only</option><option value="existing">Existing students only</option></select></label>
+        <label className="text-xs font-semibold">Minimum cart (₹)<input name="minCart" type="number" min="0" placeholder="No minimum" className={field} /></label>
+        <label className="text-xs font-semibold sm:col-span-3">Allowed student emails (comma-separated, optional)<input name="emails" type="text" placeholder="student@example.com, another@example.com" className={field} /></label>
         <div className="flex items-end sm:col-span-1"><SubmitButton className="min-h-10 w-full rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Coupon banao</SubmitButton></div>
       </form>
 
@@ -76,6 +81,16 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         </table>
         {coupons.length === 0 && <p className="p-5 text-sm text-ink-2">Abhi koi coupon nahi.</p>}
       </div>
+
+      <section className="card mt-6 overflow-x-auto p-4">
+        <h2 className="font-display text-base font-bold">Coupon audit history</h2>
+        <p className="mt-1 text-xs text-ink-3">Latest 20 create, pause and resume events.</p>
+        <table className="mt-3 w-full min-w-[520px] text-left text-sm">
+          <thead className="text-xs text-ink-3"><tr><th className="p-2">Date</th><th className="p-2">Action</th><th className="p-2">Details</th><th className="p-2">Reason</th></tr></thead>
+          <tbody>{audit.map((a) => <tr key={a.id} className="border-t border-slate-100"><td className="p-2">{fmtDate(a.createdAt)}</td><td className="p-2">{a.action}</td><td className="p-2 font-mono text-xs">{JSON.stringify(a.details ?? {})}</td><td className="p-2 text-xs">{a.reason}</td></tr>)}</tbody>
+        </table>
+        {audit.length === 0 && <p className="py-3 text-sm text-ink-2">No coupon changes recorded yet.</p>}
+      </section>
     </AppShell>
   );
 }
