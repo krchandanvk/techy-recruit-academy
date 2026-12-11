@@ -21,17 +21,17 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
   return (
     <AppShell user={user} nav={ADMIN_NAV} active="/admin/coupons" title="Coupons" extraLink={{ href: "/dashboard", label: "Student view" }}>
       <p className="max-w-3xl rounded-xl bg-page px-4 py-3 text-sm text-ink-2">
-        Promotional coupons are created by admins only. Admin-created percentage coupons can apply any chosen discount from 1% to 99% of the selling price. Flat-amount coupons retain the existing minimum-price protection. Affiliate referral codes are managed separately under Affiliates: they give the buyer 10% off and earn the affiliate 10% commission. Coupon and affiliate discounts do not stack. Extra-month coupons add access time without changing the payment amount.
+        Promotional coupons are created by admins only. Admin-created percentage coupons can apply any chosen discount from 1% to 100% of the selling price. A 100% percentage coupon or a flat coupon equal to the selling price grants access free; no Razorpay payment is created. Affiliate referral codes are managed separately under Affiliates: they give the buyer 10% off and earn the affiliate 10% commission. Coupon and affiliate discounts do not stack. Extra-month coupons add access time without changing the payment amount.
       </p>
       {saved && <p role="status" className="mt-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Coupon ban gaya.</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : "Saari details sahi bharo (percent 99 se zyada nahi)."}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : "Saari details sahi bharo (percent 100 se zyada nahi)."}</p>}
 
       <form action={createCoupon} className="card mt-4 grid gap-3 p-5 sm:grid-cols-3 lg:grid-cols-6">
         <label className="text-xs font-semibold lg:col-span-1">Code<input name="code" required placeholder="LAUNCH20" className={`${field} uppercase`} /></label>
         <label className="text-xs font-semibold">Type
           <select name="type" className={field}>{Object.entries(COUPON_TYPES).map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
         </label>
-        <label className="text-xs font-semibold">Value (% 1–99 / ₹ / months)<input name="value" type="number" min="1" required className={field} /></label>
+        <label className="text-xs font-semibold">Value (% 1–100 / ₹ / months)<input name="value" type="number" min="1" required className={field} /></label>
         <label className="text-xs font-semibold">Kis plan pe
           <select name="appliesTo" className={field}>
             <option value="all">Saare plans</option>
