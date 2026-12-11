@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireRole, MANAGER_ROLES } from "@/lib/auth";
 import { COUPON_TYPES, normaliseCode } from "@/lib/coupons";
+import { COURSES, CAREER_PATHS } from "@/data/courses";
 
 const s = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
@@ -30,7 +31,7 @@ export async function createCoupon(fd: FormData) {
   const courses = s(fd, "courseSlugs", 2000).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   const paths = s(fd, "pathSlugs", 2000).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   const slugOk = (x: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
-  if (!["all", "new", "existing"].includes(eligibility) || emails.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)) || courses.some((x) => !slugOk(x)) || paths.some((x) => !slugOk(x))) redirect("/admin/coupons?error=targeting");
+  if (!["all", "new", "existing"].includes(eligibility) || emails.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)) || courses.some((x) => !slugOk(x) || !COURSES.some((course) => course.slug === x)) || paths.some((x) => !slugOk(x) || !CAREER_PATHS.some((path) => path.slug === x))) redirect("/admin/coupons?error=targeting");
   const rules = { plans: plansRaw === "all" ? [] : [plansRaw], courses, paths, validFrom: fromDate ? fromDate.toISOString() : null, eligibility, emails, minCart };
   await prisma.coupon.create({
     data: {
