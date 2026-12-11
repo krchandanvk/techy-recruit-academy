@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
           extensionPrice: extPrice,
         },
       });
-    }, { isolationLevel: "Serializable" });
+    });
   } catch (error) {
     const reason = error instanceof Error ? error.message : "";
     if (reason === "COUPON_USED_UP" || reason === "COUPON_ALREADY_USED" || reason === "COUPON_NO_LONGER_VALID") {
