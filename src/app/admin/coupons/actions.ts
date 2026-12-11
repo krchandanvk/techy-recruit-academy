@@ -13,7 +13,7 @@ export async function createCoupon(fd: FormData) {
   const type = s(fd, "type");
   const value = Number.parseInt(s(fd, "value"), 10);
   if (!code || !(type in COUPON_TYPES) || !Number.isFinite(value) || value <= 0) redirect("/admin/coupons?error=fields");
-  if (type === "percent_mrp" && value > 90) redirect("/admin/coupons?error=fields");
+  if (type === "percent_mrp" && value > 20) redirect("/admin/coupons?error=fields");
   if ((await prisma.coupon.findUnique({ where: { code } })) || (await prisma.affiliate.findUnique({ where: { code } }))) redirect("/admin/coupons?error=exists");
 
   const maxUses = Number.parseInt(s(fd, "maxUses"), 10);
