@@ -50,6 +50,8 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         <label className="text-xs font-semibold">Student eligibility<select name="eligibility" className={field}><option value="all">All students</option><option value="new">New students only</option><option value="existing">Existing students only</option></select></label>
         <label className="text-xs font-semibold">Minimum cart (₹)<input name="minCart" type="number" min="0" placeholder="No minimum" className={field} /></label>
         <label className="text-xs font-semibold sm:col-span-3">Allowed student emails (comma-separated, optional)<input name="emails" type="text" placeholder="student@example.com, another@example.com" className={field} /></label>
+        <label className="text-xs font-semibold sm:col-span-3">Specific course slugs (comma-separated, optional)<input name="courseSlugs" type="text" placeholder="python-for-data-science, sql-for-bi" className={field} /></label>
+        <label className="text-xs font-semibold sm:col-span-3">Specific career-path slugs (comma-separated, optional)<input name="pathSlugs" type="text" placeholder="data-analytics, full-stack-development" className={field} /></label>
         <div className="flex items-end sm:col-span-1"><SubmitButton className="min-h-10 w-full rounded-xl bg-coral-dark px-4 text-sm font-bold text-white">Coupon banao</SubmitButton></div>
       </form>
 
@@ -91,7 +93,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
 
       <section className="card mt-6 overflow-x-auto p-4">
         <h2 className="font-display text-base font-bold">Coupon audit history</h2>
-        <p className="mt-1 text-xs text-ink-3">Latest 20 create, pause and resume events.</p>
+        <p className="mt-1 text-xs text-ink-3">Latest 20 create, pause, resume and revoke events.</p>
         <table className="mt-3 w-full min-w-[520px] text-left text-sm">
           <thead className="text-xs text-ink-3"><tr><th className="p-2">Date</th><th className="p-2">Action</th><th className="p-2">Details</th><th className="p-2">Reason</th></tr></thead>
           <tbody>{audit.map((a) => <tr key={a.id} className="border-t border-slate-100"><td className="p-2">{fmtDate(a.createdAt)}</td><td className="p-2">{a.action}</td><td className="p-2 font-mono text-xs">{JSON.stringify(a.details ?? {})}</td><td className="p-2 text-xs">{a.reason}</td></tr>)}</tbody>
