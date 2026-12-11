@@ -24,7 +24,7 @@ export type CouponQuote =
 
 export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
 
-type CouponRules = { plans?: string[]; validFrom?: string | null; eligibility?: "all" | "new" | "existing"; emails?: string[]; minCart?: number };
+type CouponRules = { plans?: string[]; validFrom?: string | null; eligibility?: "all" | "new" | "existing"; emails?: string[]; minCart?: number; revoked?: boolean };
 
 function couponRules(c: Coupon): CouponRules | null {
   if (!c.appliesTo?.startsWith("{")) return null;
@@ -49,6 +49,7 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, 
   const now = new Date();
   if (c.validTill && c.validTill < now) return { ok: false, reason: "expired" };
   const rules = couponRules(c);
+  if (rules?.revoked) return { ok: false, reason: "invalid" };
   if (rules?.validFrom && new Date(rules.validFrom) > now) return { ok: false, reason: "invalid" };
   if (!appliesToPlan(c, plan, rules)) return { ok: false, reason: "not_for_plan" };
   if (rules?.minCart && cartValue < rules.minCart) return { ok: false, reason: "not_for_plan" };
