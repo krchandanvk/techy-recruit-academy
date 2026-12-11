@@ -21,10 +21,10 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
   return (
     <AppShell user={user} nav={ADMIN_NAV} active="/admin/coupons" title="Coupons" extraLink={{ href: "/dashboard", label: "Student view" }}>
       <p className="max-w-3xl rounded-xl bg-page px-4 py-3 text-sm text-ink-2">
-        Monetary coupons now discount the advertised selling price (GST-inclusive), up to a maximum of 20%. Percent coupons accept 1–20%; flat coupons are also capped at 20% of the plan price. Extra-month coupons add access time without changing the payment amount.
+        Monetary coupons now discount the advertised selling price (GST-inclusive), up to a maximum of 10%. Percent coupons accept 1–10%; flat coupons are also capped at 10% of the plan price. Extra-month coupons add access time without changing the payment amount.
       </p>
       {saved && <p role="status" className="mt-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Coupon ban gaya.</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : "Saari details sahi bharo (percent 90 se zyada nahi)."}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : "Saari details sahi bharo (percent 10 se zyada nahi)."}</p>}
 
       <form action={createCoupon} className="card mt-4 grid gap-3 p-5 sm:grid-cols-3 lg:grid-cols-6">
         <label className="text-xs font-semibold lg:col-span-1">Code<input name="code" required placeholder="LAUNCH20" className={`${field} uppercase`} /></label>
