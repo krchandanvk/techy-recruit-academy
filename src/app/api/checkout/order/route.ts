@@ -43,6 +43,7 @@ export async function POST(req: NextRequest) {
   const qty = purchase.qty;
   let price = purchase.plan.price * qty;
   let couponCode: string | null = null;
+  let couponType: string | null = null;
   let extraMonths = 0;
   let typedReferral: string | null = null;
   let typedInvite: string | null = null;
@@ -54,10 +55,11 @@ export async function POST(req: NextRequest) {
     else {
       price = q.price * qty;
       couponCode = q.code;
+      couponType = q.type;
       extraMonths = q.extraMonths;
     }
   }
-  if (couponCode) price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
+  if (couponCode && couponType !== "percent_mrp") price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
   else if (!typedReferral) price = Math.max(purchase.plan.floorPrice * qty, price);
 
   // Upgrade credit: pay only the difference over a recent earlier order.
