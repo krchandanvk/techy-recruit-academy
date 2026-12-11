@@ -109,34 +109,68 @@ export async function POST(req: NextRequest) {
   const gst = gstFromInclusive(price, state);
   if (user.state !== state) await prisma.user.update({ where: { id: user.id }, data: { state } });
 
-  const order = await prisma.order.create({
-    data: {
-      userId: user.id,
-      planId: purchase.plan.id,
-      mrp: purchase.plan.mrp * qty + extPrice,
-      discount: Math.max(0, Math.round(purchase.plan.mrp * qty + extPrice - gst.total)),
-      taxable: gst.taxable,
-      cgst: gst.cgst,
-      sgst: gst.sgst,
-      igst: gst.igst,
-      total: gst.total,
-      buyerState: state,
-      currency,
-      noRefundAccepted: true,
-      courseNums: purchase.courseNums,
-      pathSlug: purchase.pathSlug,
-      couponCode,
-      affiliateCode,
-      extraMonths,
-      upgradeCredit,
-      upgradeFromId,
-      referrerId,
-      rewardId,
-      rewardDiscount,
-      extensionMonths: extMonths,
-      extensionPrice: extPrice,
-    },
-  });
+  // Reserve limited coupons atomically with order creation. The advisory lock
+  // serializes concurrent checkouts for the same code. Recent pending orders
+  // count as reservations for 30 minutes; failed/abandoned attempts then expire.
+  let order;
+  try {
+    order = await prisma.$transaction(async (tx) => {
+      if (couponCode) {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${couponCode}))`;
+        const coupon = await tx.coupon.findUnique({ where: { code: couponCode } });
+        if (!coupon || !coupon.active || (coupon.validTill && coupon.validTill < new Date())) {
+          throw new Error("COUPON_NO_LONGER_VALID");
+        }
+        const reservationSince = new Date(Date.now() - 30 * 60 * 1000);
+        const usageWhere = {
+          couponCode,
+          OR: [{ status: "PAID" as const }, { status: "PENDING" as const, createdAt: { gte: reservationSince } }],
+        };
+        if (coupon.maxUses != null) {
+          const used = await tx.order.count({ where: usageWhere });
+          if (used >= coupon.maxUses) throw new Error("COUPON_USED_UP");
+        }
+        if (coupon.perUserLimit > 0) {
+          const mine = await tx.order.count({ where: { ...usageWhere, userId: user.id } });
+          if (mine >= coupon.perUserLimit) throw new Error("COUPON_ALREADY_USED");
+        }
+      }
+      return tx.order.create({
+        data: {
+          userId: user.id,
+          planId: purchase.plan.id,
+          mrp: purchase.plan.mrp * qty + extPrice,
+          discount: Math.max(0, Math.round(purchase.plan.mrp * qty + extPrice - gst.total)),
+          taxable: gst.taxable,
+          cgst: gst.cgst,
+          sgst: gst.sgst,
+          igst: gst.igst,
+          total: gst.total,
+          buyerState: state,
+          currency,
+          noRefundAccepted: true,
+          courseNums: purchase.courseNums,
+          pathSlug: purchase.pathSlug,
+          couponCode,
+          affiliateCode,
+          extraMonths,
+          upgradeCredit,
+          upgradeFromId,
+          referrerId,
+          rewardId,
+          rewardDiscount,
+          extensionMonths: extMonths,
+          extensionPrice: extPrice,
+        },
+      });
+    }, { isolationLevel: "Serializable" });
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "";
+    if (reason === "COUPON_USED_UP" || reason === "COUPON_ALREADY_USED" || reason === "COUPON_NO_LONGER_VALID") {
+      return NextResponse.json({ error: reason.toLowerCase() }, { status: 409 });
+    }
+    throw error;
+  }
 
   if (gst.total === 0) {
     await fulfilFreeOrder(order.id);
