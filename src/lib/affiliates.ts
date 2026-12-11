@@ -5,7 +5,8 @@ import type { Prisma } from "@prisma/client";
  * excluding GST (the order's taxable value), on every successful (paid) order.
  */
 export const AFFILIATE = {
-  rate: 10,
+  rate: 10, // commission percentage of paid taxable value (excluding GST)
+  buyerDiscountPct: 10, // buyer discount when a valid affiliate code is applied
   cookieDays: 30,
   minPayout: 500, // ₹, paid once the approved balance crosses this
   holdDays: 7, // a commission becomes payable this many days after the payment
@@ -18,6 +19,8 @@ export const AFFILIATE_TYPES = {
   coach: { hi: "Teacher / coach / institute", en: "Teacher / coach / institute" },
   other: { hi: "Other", en: "Other" },
 } as const;
+
+export const affiliateBuyerDiscountOn = (price: number) => Math.round((price * AFFILIATE.buyerDiscountPct) / 100);
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 export const commissionOn = (taxable: number, rate: number = AFFILIATE.rate) => round2((taxable * rate) / 100);
