@@ -4,12 +4,13 @@ import { requireRole, MANAGER_ROLES } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { COUPON_TYPES } from "@/lib/coupons";
 import { ADMIN_NAV } from "../nav";
-import { createCoupon, toggleCoupon } from "./actions";
+import { createCoupon, toggleCoupon, revokeCoupon } from "./actions";
 import { fmtDate } from "@/lib/dates";
 import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Coupons | Admin", robots: { index: false } };
 const field = "mt-1 block min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm";
+function revoked(appliesTo: string) { try { return appliesTo.startsWith("{") && (JSON.parse(appliesTo) as { revoked?: boolean }).revoked === true; } catch { return false; } }
 
 export default async function AdminCoupons({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const user = await requireRole(MANAGER_ROLES, "/admin/coupons");
@@ -25,7 +26,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
         Promotional coupons are created by admins only. Admin-created percentage coupons can apply any chosen discount from 1% to 100% of the selling price. A 100% percentage coupon or a flat coupon equal to the selling price grants access free; no Razorpay payment is created. Affiliate referral codes are managed separately under Affiliates: they give the buyer 10% off and earn the affiliate 10% commission. Coupon and affiliate discounts do not stack. Extra-month coupons add access time without changing the payment amount.
       </p>
       {saved && <p role="status" className="mt-4 rounded-xl bg-[#DCFCE7] px-4 py-3 text-sm text-[#166534]">Coupon ban gaya.</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : error === "targeting" ? "Eligibility ya email targeting sahi bharo." : "Saari details sahi bharo (percent 100 se zyada nahi)."}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-tint px-4 py-3 text-sm text-coral-text">{error === "exists" ? "Is naam ka coupon pehle se hai." : error === "targeting" ? "Eligibility, dates ya email targeting sahi bharo." : error === "revoked" ? "Revoked coupon ko dobara activate nahi kar sakte." : "Saari details sahi bharo (percent 100 se zyada nahi)."}</p>}
 
       <form action={createCoupon} className="card mt-4 grid gap-3 p-5 sm:grid-cols-3 lg:grid-cols-6">
         <label className="text-xs font-semibold lg:col-span-1">Code<input name="code" required placeholder="LAUNCH20" className={`${field} uppercase`} /></label>
@@ -60,7 +61,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
               const u = used.get(c.code);
               return (
                 <tr key={c.id} className={`border-t border-slate-100 ${c.active ? "" : "text-ink-3"}`}>
-                  <td className="p-3 font-mono font-semibold">{c.code}</td>
+                  <td className="p-3 font-mono font-semibold">{c.code}<span className="ml-2 text-[10px]">{revoked(c.appliesTo) ? "REVOKED" : c.active ? "ACTIVE" : "PAUSED"}</span></td>
                   <td className="p-3">{COUPON_TYPES[c.type as keyof typeof COUPON_TYPES] ?? c.type}: {c.value}</td>
                   <td className="p-3 text-xs">{c.appliesTo.startsWith("{") ? "Targeted rules" : c.appliesTo}</td>
                   <td className="p-3 text-xs">{c.maxUses ?? "∞"} total · {c.perUserLimit}/student</td>
@@ -68,11 +69,17 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
                   <td className="p-3">{u?._count ?? 0}</td>
                   <td className="p-3">₹{Math.round(u?._sum.total ?? 0).toLocaleString("en-IN")}</td>
                   <td className="p-3 text-right">
-                    <form action={toggleCoupon}>
-                      <input type="hidden" name="id" value={c.id} />
-                      <input type="hidden" name="active" value={String(!c.active)} />
-                      <SubmitButton className="min-h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">{c.active ? "Band karo" : "Chalu karo"}</SubmitButton>
-                    </form>
+                    <div className="flex justify-end gap-2">
+                      {!revoked(c.appliesTo) && <form action={toggleCoupon}>
+                        <input type="hidden" name="id" value={c.id} />
+                        <input type="hidden" name="active" value={String(!c.active)} />
+                        <SubmitButton className="min-h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">{c.active ? "Pause" : "Resume"}</SubmitButton>
+                      </form>}
+                      {!revoked(c.appliesTo) && <form action={revokeCoupon}>
+                        <input type="hidden" name="id" value={c.id} />
+                        <SubmitButton className="min-h-9 rounded-lg border border-red-200 px-3 text-xs font-semibold text-red-700">Revoke</SubmitButton>
+                      </form>}
+                    </div>
                   </td>
                 </tr>
               );
