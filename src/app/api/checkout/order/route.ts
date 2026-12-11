@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   if (body.coupon) {
     const q = await quoteCode(body.coupon, purchase.plan, user.id);
     if (!q.ok) return NextResponse.json({ error: `coupon_${q.reason}` }, { status: 400 });
-    if ("referral" in q) typedReferral = q.referral;
+    if ("referral" in q) { typedReferral = q.referral; price = q.price * qty; }
     else if ("invite" in q) typedInvite = q.invite;
     else {
       price = q.price * qty;
