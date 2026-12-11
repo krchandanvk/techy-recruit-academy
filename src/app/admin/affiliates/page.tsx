@@ -17,6 +17,7 @@ const ERR: Record<string, string> = {
   exists: "Ye code pehle se kisi affiliate ya coupon ka hai.",
   ref: "Payout reference (UTR / UPI ref) likho.",
   rate: "Commission rate 1% se 100% ke beech hona chahiye.",
+  minimum: `Payout ke liye minimum ₹${AFFILIATE.minPayout} payable balance zaroori hai.`,
 };
 
 export default async function AdminAffiliates({ searchParams }: { searchParams: Promise<{ saved?: string; paid?: string; error?: string }> }) {
