@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ ok: false, reason: "invalid" });
   }
-  const q = await quoteCode(String(b.coupon), plan, user.id);
+  const q = await quoteCode(String(b.coupon), plan, user.id, plan.price * qty);
   // Several single courses in one order: the coupon applies to each course.
   if (q.ok && qty > 1) {
     const referralQuote = "referral" in q;
