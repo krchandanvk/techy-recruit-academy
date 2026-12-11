@@ -24,7 +24,8 @@ export type CouponQuote =
 
 export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
 
-type CouponRules = { plans?: string[]; validFrom?: string | null; eligibility?: "all" | "new" | "existing"; emails?: string[]; minCart?: number; revoked?: boolean };
+type CouponRules = { plans?: string[]; courses?: string[]; paths?: string[]; validFrom?: string | null; eligibility?: "all" | "new" | "existing"; emails?: string[]; minCart?: number; revoked?: boolean };
+type CouponContext = { courseSlugs?: string[]; pathSlug?: string | null };
 
 function couponRules(c: Coupon): CouponRules | null {
   if (!c.appliesTo?.startsWith("{")) return null;
@@ -42,7 +43,7 @@ function appliesToPlan(c: Coupon, plan: Plan, rules: CouponRules | null) {
  * the selling price to zero. Extra-month coupons remain non-monetary. The same
  * quote is recomputed by the order endpoint.
  */
-export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, cartValue = plan.price): Promise<CouponQuote> {
+export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, cartValue = plan.price, context: CouponContext = {}): Promise<CouponQuote> {
   const code = normaliseCode(rawCode);
   const c = code ? await prisma.coupon.findUnique({ where: { code } }) : null;
   if (!c || !c.active) return { ok: false, reason: "invalid" };
@@ -52,6 +53,8 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, 
   if (rules?.revoked) return { ok: false, reason: "invalid" };
   if (rules?.validFrom && new Date(rules.validFrom) > now) return { ok: false, reason: "invalid" };
   if (!appliesToPlan(c, plan, rules)) return { ok: false, reason: "not_for_plan" };
+  if (rules?.courses?.length && !rules.courses.some((slug) => context.courseSlugs?.includes(slug))) return { ok: false, reason: "not_for_plan" };
+  if (rules?.paths?.length && (!context.pathSlug || !rules.paths.includes(context.pathSlug))) return { ok: false, reason: "not_for_plan" };
   if (rules?.minCart && cartValue < rules.minCart) return { ok: false, reason: "not_for_plan" };
   if (userId && rules) {
     const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
@@ -118,8 +121,8 @@ export type CodeQuote =
  * What the buyer typed in "Coupon or referral code": a coupon first, else an
  * affiliate referral code (10% buyer discount); invite code rewards the inviter.
  */
-export async function quoteCode(raw: string, plan: Plan, userId?: string, cartValue = plan.price): Promise<CodeQuote> {
-  const q = await quoteCoupon(raw, plan, userId, cartValue);
+export async function quoteCode(raw: string, plan: Plan, userId?: string, cartValue = plan.price, context: CouponContext = {}): Promise<CodeQuote> {
+  const q = await quoteCoupon(raw, plan, userId, cartValue, context);
   if (q.ok || q.reason !== "invalid") return q;
   const ref = await validAffiliate(raw, userId);
   if (!ref) {
