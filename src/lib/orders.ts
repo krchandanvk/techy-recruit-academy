@@ -90,6 +90,21 @@ export async function fulfilOrder(orderId: string, payment: { razorpayPaymentId:
   return result;
 }
 
+/** Fulfil a fully discounted order without inventing a gateway payment record. */
+export async function fulfilFreeOrder(orderId: string) {
+  const order = await prisma.order.findUnique({ where: { id: orderId }, select: { total: true, status: true } });
+  if (!order || order.total !== 0 || order.status !== "PENDING") throw new Error("FREE_ORDER_NOT_ELIGIBLE");
+  const result = await grantOrder(orderId, null);
+  if (result.granted) {
+    try { after(() => sendPaymentEmail(orderId)); } catch { await sendPaymentEmail(orderId); }
+    const inviterId = "inviterId" in result ? result.inviterId : null;
+    if (inviterId) {
+      try { after(() => sendInviteRewardEmail(inviterId)); } catch { await sendInviteRewardEmail(inviterId); }
+    }
+  }
+  return result;
+}
+
 async function sendPaymentEmail(orderId: string) {
   const o = await prisma.order.findUnique({ where: { id: orderId }, include: { plan: true, user: true } });
   if (!o) return;
@@ -115,25 +130,27 @@ async function sendInviteRewardEmail(inviterId: string) {
 
 const getCourseByNum = (n: number) => COURSES.find((c) => c.num === n)?.title ?? `Course ${n}`;
 
-async function grantOrder(orderId: string, payment: { razorpayPaymentId: string; method?: string | null; raw?: unknown; signatureVerified: boolean }) {
+async function grantOrder(orderId: string, payment: { razorpayPaymentId: string; method?: string | null; raw?: unknown; signatureVerified: boolean } | null) {
   return prisma.$transaction(async (tx) => {
     const claimed = await tx.order.updateMany({
       where: { id: orderId, fulfilledAt: null },
       data: { status: "PAID", fulfilledAt: new Date() },
     });
 
-    await tx.payment.upsert({
-      where: { razorpayPaymentId: payment.razorpayPaymentId },
-      update: { signatureVerified: payment.signatureVerified || undefined },
-      create: {
-        orderId,
-        razorpayPaymentId: payment.razorpayPaymentId,
-        signatureVerified: payment.signatureVerified,
-        method: payment.method ?? null,
-        capturedAt: new Date(),
-        rawWebhook: payment.raw === undefined ? undefined : (payment.raw as object),
-      },
-    });
+    if (payment) {
+      await tx.payment.upsert({
+        where: { razorpayPaymentId: payment.razorpayPaymentId },
+        update: { signatureVerified: payment.signatureVerified || undefined },
+        create: {
+          orderId,
+          razorpayPaymentId: payment.razorpayPaymentId,
+          signatureVerified: payment.signatureVerified,
+          method: payment.method ?? null,
+          capturedAt: new Date(),
+          rawWebhook: payment.raw === undefined ? undefined : (payment.raw as object),
+        },
+      });
+    }
 
     if (claimed.count === 0) return { granted: false };
 
