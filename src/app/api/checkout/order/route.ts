@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
   try {
     order = await prisma.$transaction(async (tx) => {
       if (couponCode) {
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${couponCode}, 0))`;
+        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${couponCode}, 0))`;
         const coupon = await tx.coupon.findUnique({ where: { code: couponCode } });
         if (!coupon || !coupon.active || (coupon.validTill && coupon.validTill < new Date())) {
           throw new Error("COUPON_NO_LONGER_VALID");
