@@ -62,7 +62,7 @@ export default async function AdminCoupons({ searchParams }: { searchParams: Pro
                 <tr key={c.id} className={`border-t border-slate-100 ${c.active ? "" : "text-ink-3"}`}>
                   <td className="p-3 font-mono font-semibold">{c.code}</td>
                   <td className="p-3">{COUPON_TYPES[c.type as keyof typeof COUPON_TYPES] ?? c.type}: {c.value}</td>
-                  <td className="p-3 text-xs">{c.appliesTo}</td>
+                  <td className="p-3 text-xs">{c.appliesTo.startsWith("{") ? "Targeted rules" : c.appliesTo}</td>
                   <td className="p-3 text-xs">{c.maxUses ?? "∞"} total · {c.perUserLimit}/student</td>
                   <td className="p-3 text-xs">{c.validTill ? fmtDate(c.validTill) : "—"}</td>
                   <td className="p-3">{u?._count ?? 0}</td>
