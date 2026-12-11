@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { validInviter } from "@/lib/referrals";
 
 export const COUPON_TYPES = {
-  percent_mrp: "Percent off MRP",
+  percent_mrp: "Percent off selling price",
   flat: "Flat ₹ off",
   extra_month: "Extra free months",
 } as const;
@@ -17,14 +17,13 @@ export const normaliseCode = (c: string) => c.trim().toUpperCase().replace(/[^A-
 
 function appliesToPlan(c: Coupon, plan: Plan) {
   if (!c.appliesTo || c.appliesTo === "all") return true;
-  // Comma list of plan types (SINGLE, PATH, PICK_N, ALL_ACCESS) or plan codes (single, career_path, pick_10, all_access)
   return c.appliesTo.split(",").map((x) => x.trim()).some((x) => x === plan.type || x === plan.code);
 }
 
 /**
- * Work out the price after a coupon. The price never goes below the plan's
- * floor price (the advertised final price), so percent/flat coupons only bite
- * when a plan is priced above its floor; extra-month coupons always add time.
+ * Coupons discount the already-advertised GST-inclusive selling price.
+ * A hard 20% maximum discount protects plan economics; extra-month coupons
+ * remain non-monetary. The same quote is recomputed by the order endpoint.
  */
 export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string): Promise<CouponQuote> {
   const code = normaliseCode(rawCode);
@@ -42,19 +41,26 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string):
     if (mine >= c.perUserLimit) return { ok: false, reason: "already_used" };
   }
 
+  const maxDiscount = Math.floor(plan.price * 0.2);
   let price = plan.price;
   let extraMonths = 0;
-  if (c.type === "percent_mrp") price = Math.round(plan.mrp * (1 - c.value / 100));
-  else if (c.type === "flat") price = plan.price - c.value;
-  else if (c.type === "extra_month") extraMonths = Math.max(0, Math.min(c.value, 12));
-  price = Math.max(plan.floorPrice, Math.min(plan.price, price));
+  if (c.type === "percent_mrp") {
+    const requested = Math.round(plan.price * Math.min(c.value, 20) / 100);
+    price = plan.price - Math.min(maxDiscount, requested);
+  } else if (c.type === "flat") {
+    price = plan.price - Math.min(maxDiscount, c.value);
+  } else if (c.type === "extra_month") {
+    extraMonths = Math.max(0, Math.min(c.value, 12));
+  }
+  price = Math.max(plan.price - maxDiscount, Math.min(plan.price, price));
 
+  const discount = plan.price - price;
   const note =
     extraMonths > 0
       ? { hi: `${code} laga: ${extraMonths} mahine extra FREE`, en: `${code} applied: ${extraMonths} extra months FREE` }
-      : price < plan.price
-        ? { hi: `${code} laga: ₹${plan.price - price} aur kam`, en: `${code} applied: ₹${plan.price - price} off` }
-        : { hi: `${code} laga. Aapko pehle se sabse kam (final) price mil raha hai.`, en: `${code} applied. You already get the lowest final price.` };
+      : discount > 0
+        ? { hi: `${code} laga: ₹${discount} discount`, en: `${code} applied: ₹${discount} off` }
+        : { hi: `${code} laga, lekin is plan par monetary discount available nahi hai.`, en: `${code} applied, but no monetary discount is available for this plan.` };
   return { ok: true, code, price, extraMonths, note };
 }
 
@@ -78,14 +84,13 @@ export type CodeQuote =
 
 /**
  * What the buyer typed in "Coupon or referral code": a coupon first, else an
- * affiliate's referral code (no price change; the referrer earns commission).
+ * affiliate's referral code (no price change); invite code rewards the inviter.
  */
 export async function quoteCode(raw: string, plan: Plan, userId?: string): Promise<CodeQuote> {
   const q = await quoteCoupon(raw, plan, userId);
   if (q.ok || q.reason !== "invalid") return q;
   const ref = await validAffiliate(raw, userId);
   if (!ref) {
-    // A friend's invite code: no price change; the friend who invited earns a reward.
     const inviter = await validInviter(raw, userId);
     if (!inviter) return q;
     const code = normaliseCode(raw);
