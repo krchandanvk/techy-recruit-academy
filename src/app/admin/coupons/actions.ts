@@ -13,8 +13,8 @@ export async function createCoupon(fd: FormData) {
   const code = normaliseCode(s(fd, "code"));
   const type = s(fd, "type");
   const value = Number.parseInt(s(fd, "value"), 10);
-  if (!code || !(type in COUPON_TYPES) || !Number.isFinite(value) || value <= 0) redirect("/admin/coupons?error=fields");
-  if (type === "percent_mrp" && value > 100) redirect("/admin/coupons?error=fields");
+  if (!code || !Object.prototype.hasOwnProperty.call(COUPON_TYPES, type) || !Number.isFinite(value) || value <= 0) redirect("/admin/coupons?error=fields");
+  if ((type === "percent_mrp" && value > 100) || (type === "extra_month" && value > 12)) redirect("/admin/coupons?error=fields");
   if ((await prisma.coupon.findUnique({ where: { code } })) || (await prisma.affiliate.findUnique({ where: { code } }))) redirect("/admin/coupons?error=exists");
 
   const maxUses = Number.parseInt(s(fd, "maxUses"), 10);
@@ -25,6 +25,7 @@ export async function createCoupon(fd: FormData) {
   const fromDate = from ? new Date(from + "T00:00:00+05:30") : null;
   if ((tillDate && Number.isNaN(tillDate.getTime())) || (fromDate && Number.isNaN(fromDate.getTime())) || (tillDate && fromDate && tillDate < fromDate)) redirect("/admin/coupons?error=targeting");
   const plansRaw = s(fd, "appliesTo") || "all";
+  if (!["all", "SINGLE", "PATH", "PICK_N", "ALL_ACCESS"].includes(plansRaw)) redirect("/admin/coupons?error=targeting");
   const emails = s(fd, "emails", 2000).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   const eligibility = s(fd, "eligibility") || "all";
   const minCart = Math.max(0, Number.parseInt(s(fd, "minCart"), 10) || 0);
