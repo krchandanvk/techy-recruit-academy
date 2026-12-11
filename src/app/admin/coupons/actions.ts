@@ -24,7 +24,7 @@ export async function createCoupon(fd: FormData) {
   const emails = s(fd, "emails", 2000).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
   const eligibility = s(fd, "eligibility") || "all";
   const minCart = Math.max(0, Number.parseInt(s(fd, "minCart"), 10) || 0);
-  if (!["all", "new", "existing"].includes(eligibility) || emails.some((x) => !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x))) redirect("/admin/coupons?error=targeting");
+  if (!["all", "new", "existing"].includes(eligibility) || emails.some((x) => !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(x))) redirect("/admin/coupons?error=targeting");
   const rules = { plans: plansRaw === "all" ? [] : [plansRaw], validFrom: from ? new Date(from + "T00:00:00+05:30").toISOString() : null, eligibility, emails, minCart };
   await prisma.coupon.create({
     data: {
