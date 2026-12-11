@@ -59,8 +59,15 @@ export async function POST(req: NextRequest) {
       extraMonths = q.extraMonths;
     }
   }
-  if (couponCode && couponType !== "percent_mrp") price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
-  else if (!typedReferral) price = Math.max(purchase.plan.floorPrice * qty, price);
+  // Percentage coupons (1–99%) must retain the exact discounted selling price;
+  // do not re-apply the plan floor after quoteCode has validated the coupon.
+  if (couponCode && couponType === "percent_mrp") {
+    price = Math.max(1 * qty, price);
+  } else if (couponCode) {
+    price = Math.max(couponMinimumPrice(purchase.plan) * qty, price);
+  } else if (!typedReferral) {
+    price = Math.max(purchase.plan.floorPrice * qty, price);
+  }
 
   // Upgrade credit: pay only the difference over a recent earlier order.
   let upgradeCredit = 0;
