@@ -772,6 +772,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: GST Executive ₹1.2-8.3 L (1-11 yrs, 917 salaries); starting ~₹1.2 L; consulting ₹6.8-8.6 L (5 yrs)", url: "https://www.ambitionbox.com/profile/gst-executive-salary", asOf: "Feb 2025" },
     ],
   },
+  38: {
+    whyItHelps: [
+      { hi: "Premiere Pro + CapCut: agencies, media aur creators dono ki maang ke tools.", en: "Premiere Pro + CapCut: the tools agencies, media and creators all ask for." },
+      { hi: "Cuts, audio mix, colour, graphics aur export: poora professional workflow, sirf effects nahi.", en: "Cuts, audio mixing, colour, graphics and export: the full professional workflow, not just effects." },
+      { hi: "1 YouTube video + 5 Reels + showreel: remote editing jobs aur freelance clients ke liye portfolio.", en: "1 YouTube video + 5 Reels + a showreel: a portfolio for remote editing jobs and freelance clients." },
+    ],
+    roles: ["Video Editor", "YouTube Editor (remote)", "Reels / Shorts Editor", "Junior Editor (media / agency)", "Aage: Senior Editor, Post-production Lead, Colourist"],
+    ctc: [
+      { title: "Video Editor", fresher: "₹1 L se shuru", mid: "₹1 - 6.6 L (1-9 saal)", senior: "Senior Editor ₹8.5 - 9.9 L (4-10 saal)" },
+      { title: "Junior Video Editor", fresher: "₹1.5 - 3.5 L (fresher)", mid: "₹1.2 - 4.8 L (0-5 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Job salary kam se shuru hoti hai; media (jaise Zee, Times Internet), edtech aur bade creators zyada dete hain. Remote YouTube editing aur freelance retainers se kamaai kaafi badh sakti hai; showreel sabse bada factor.", en: "Job salaries start low; media (like Zee, Times Internet), edtech and big creators pay more. Remote YouTube editing and freelance retainers can raise income a lot; the showreel is the biggest factor." },
+    companyTypes: ["Media aur entertainment companies", "Digital agencies aur production houses", "Edtech aur corporate video teams", "YouTube creators / freelance (remote)"],
+    exampleCompanies: ["Zee Entertainment", "Times Internet", "Pinkvilla", "360 Digital Idea"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior / Video Editor, freelance clients.", en: "0-2 yrs: Junior or Video Editor, freelance clients." },
+      { hi: "2-5 saal: Senior Editor, YouTube channel ka lead editor.", en: "2-5 yrs: Senior Editor, lead editor for a YouTube channel." },
+      { hi: "5+ saal: Post-production Lead, Colourist, apna studio.", en: "5+ yrs: Post-production Lead, Colourist, your own studio." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Video Editor ₹1-6.6 L (1-9 yrs, 11.7k salaries); Zee Entertainment ₹4-8.4 L; Senior Editor ₹8.5-9.9 L (4-10 yrs)", url: "https://www.ambitionbox.com/profile/video-editor-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Junior Video Editor ₹1.2-4.8 L (0-5 yrs); fresher ₹1.5-3.5 L", url: "https://www.ambitionbox.com/profile/junior-video-editor-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
