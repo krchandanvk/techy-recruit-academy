@@ -749,6 +749,29 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Junior Video Editor ₹1.2-4.8 L (0-5 yrs); fresher ₹1.5-3.5 L", url: "https://www.ambitionbox.com/profile/junior-video-editor-salary", asOf: "2025" },
     ],
   },
+  35: {
+    whyItHelps: [
+      { hi: "GST returns, ITC reconciliation aur e-invoicing: har registered business ko roz chahiye.", en: "GST returns, ITC reconciliation and e-invoicing: needed every day by every registered business." },
+      { hi: "Income-tax Act 2025, TDS (section 392-394) aur ROC basics: naye kanoon ke saath updated.", en: "Income-tax Act 2025, TDS (sections 392-394) and ROC basics: updated for the new law." },
+      { hi: "3 mahine ka practice GST pack + compliance calendar: CA firms ke interview mein dikhane layak.", en: "A 3-month practice GST pack + compliance calendar: ready to show in CA-firm interviews." },
+    ],
+    roles: ["GST Executive", "Tax Associate / Assistant", "Accounts & Taxation Executive", "Compliance Executive", "Aage: Tax Consultant, Indirect Tax Manager"],
+    ctc: [
+      { title: "GST Executive", fresher: "₹1.2 L se shuru", mid: "₹1.2 - 8.3 L (1-11 saal)", senior: "Consulting mein ₹6.8 - 8.6 L (5 saal)" },
+    ],
+    ctcNote: { hi: "Chhoti CA firms mein shuruaat kam hai; Big 4, consulting aur bade corporates zyada dete hain. Tally / Zoho + Excel reconciliation skill aur CA Inter / CMA jaise qualifications se tez growth.", en: "Small CA firms start low; the Big 4, consulting and large corporates pay more. Tally / Zoho + Excel reconciliation skills and qualifications like CA Inter / CMA speed up growth." },
+    companyTypes: ["CA aur tax consultancy firms", "Big 4 aur consulting (indirect tax)", "Manufacturing, trading aur e-commerce companies", "GST software / GSP companies"],
+    exampleCompanies: ["RSM India", "Masters India", "Deloitte", "Karnavat & Co."],
+    cities: [...METRO, "Surat", "Jaipur", "Remote"],
+    growth: [
+      { hi: "0-2 saal: GST / Tax Executive (returns, reconciliation).", en: "0-2 yrs: GST or Tax Executive (returns, reconciliation)." },
+      { hi: "2-5 saal: Senior Tax Associate (audits, notices, advisory support).", en: "2-5 yrs: Senior Tax Associate (audits, notices, advisory support)." },
+      { hi: "5+ saal: Tax / Indirect Tax Manager, apni consultancy.", en: "5+ yrs: Tax or Indirect Tax Manager, your own consultancy." },
+    ],
+    sources: [
+      { label: "AmbitionBox: GST Executive ₹1.2-8.3 L (1-11 yrs, 917 salaries); starting ~₹1.2 L; consulting ₹6.8-8.6 L (5 yrs)", url: "https://www.ambitionbox.com/profile/gst-executive-salary", asOf: "Feb 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
