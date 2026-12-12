@@ -848,6 +848,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "PMI: updated PMP exam from 9 July 2026 (People 33%, Process 41%, Business Environment 26%)", url: "https://www.pmi.org/certifications/project-management-pmp/new-exam", asOf: "Dec 2026" },
     ],
   },
+  47: {
+    whyItHelps: [
+      { hi: "ICD-10-CM, CPT, HCPCS aur modifiers: India ki US healthcare RCM industry ki core skill.", en: "ICD-10-CM, CPT, HCPCS and modifiers: the core skill of India's US-healthcare RCM industry." },
+      { hi: "Billing cycle, claims aur denials: coder ke alawa AR, posting aur denial roles ke raaste bhi.", en: "The billing cycle, claims and denials: paths into AR, posting and denial roles as well as coding." },
+      { hi: "100 charts + accuracy score + CPC prep: life science / pharmacy / nursing grads ke liye non-clinical career.", en: "100 charts + an accuracy score + CPC prep: a non-clinical career for life science / pharmacy / nursing grads." },
+    ],
+    roles: ["Medical Coder (trainee / associate)", "AR Caller", "Medical Billing Executive", "Charge Entry / Payment Posting", "Aage: Senior Coder, QA Auditor, Coding Team Lead"],
+    ctc: [
+      { title: "Medical Coder", fresher: "₹1.2 - 4 L (fresher)", mid: "₹1.8 - 5.1 L (healthcare / IT services)", senior: "Top tak ~₹9.4 L" },
+      { title: "CPC Medical Coder", fresher: "₹0.9 - 2.9 L (fresher)", mid: "₹1.2 - 6 L", senior: "—" },
+    ],
+    ctcNote: { hi: "CPC jaise certification aur 95%+ accuracy se salary aur promotion tez hote hain. Night shift aam hai; Chennai, Hyderabad, Bengaluru, Noida / Gurugram, Pune mein sabse zyada openings.", en: "Certifications like the CPC and 95%+ accuracy speed up pay and promotion. Night shifts are common; the most openings are in Chennai, Hyderabad, Bengaluru, Noida / Gurugram and Pune." },
+    companyTypes: ["Healthcare RCM companies", "IT / BPM companies ki healthcare divisions", "US hospital groups ke GCCs", "Medical billing firms"],
+    exampleCompanies: ["Optum", "CorroHealth", "Access Healthcare", "Exela Technologies"],
+    cities: ["Chennai", "Hyderabad", "Bengaluru", "Delhi NCR (Gurugram, Noida)", "Pune", "Mumbai", "Coimbatore"],
+    growth: [
+      { hi: "0-2 saal: Trainee / Associate Medical Coder, AR Caller.", en: "0-2 yrs: Trainee or Associate Medical Coder, AR Caller." },
+      { hi: "2-5 saal: Senior Coder (specialty / inpatient), QA.", en: "2-5 yrs: Senior Coder (specialty / inpatient), QA." },
+      { hi: "5+ saal: QA Auditor, Team Lead, Coding Manager, trainer.", en: "5+ yrs: QA Auditor, Team Lead, Coding Manager, trainer." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Medical Coder fresher ₹1.2-4 L; healthcare ₹1.8-5.1 L; highest ~₹9.4 L; starting ~₹1.6 L", url: "https://www.ambitionbox.com/profile/medical-coder-salary", asOf: "2025" },
+      { label: "AmbitionBox: CPC Medical Coder ₹1.2-6 L; fresher ₹0.9-2.9 L", url: "https://www.ambitionbox.com/profile/cpc-medical-coder-salary", asOf: "Jun 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
