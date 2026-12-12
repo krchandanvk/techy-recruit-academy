@@ -724,6 +724,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "PayScale: Social Media Manager India median ₹3.58 L (₹1.79-8.48 L)", url: "https://www.payscale.com/research/IN/Job=Social_Media_Manager/Salary", asOf: "2026" },
     ],
   },
+  31: {
+    whyItHelps: [
+      { hi: "Hooks, scripting aur retention: har brand ko Reels / Shorts banane wale chahiye.", en: "Hooks, scripting and retention: every brand needs people who can make Reels / Shorts." },
+      { hi: "Sirf phone + CapCut se shoot aur edit: kam kharche mein shuruaat, freelance ke liye ready.", en: "Shoot and edit with just a phone + CapCut: a low-cost start, ready for freelancing." },
+      { hi: "10 published videos + growth report: asli numbers wala portfolio.", en: "10 published videos + a growth report: a portfolio with real numbers." },
+    ],
+    roles: ["Reels / Shorts Editor", "Short-form Video Creator", "Social Media Video Executive", "Freelance video editor", "Aage: Video Lead, Content Producer, creator business"],
+    ctc: [
+      { title: "Video Editor", fresher: "₹1 L se shuru", mid: "₹1 - 6.6 L (1-9 saal)", senior: "Senior Editor ₹8.5 - 9.9 L (4-10 saal)" },
+      { title: "Junior Video Editor", fresher: "₹1.5 - 3.5 L (fresher)", mid: "₹1.2 - 4.8 L (0-5 saal)", senior: "—" },
+    ],
+    ctcNote: { hi: "Naukri ki salary kam se shuru hoti hai, par freelance Reels editing (per video ya monthly retainer) aur apna creator account kamaai badha sakte hain. Media, edtech aur bade brands zyada dete hain.", en: "Job salaries start low, but freelance Reels editing (per video or a monthly retainer) and your own creator account can raise income. Media, edtech and big brands pay more." },
+    companyTypes: ["Digital aur social media agencies", "D2C brands aur startups", "Media aur edtech companies", "Creators / freelance clients"],
+    exampleCompanies: ["Zee Entertainment", "Times Internet", "Pinkvilla", "AdEngage"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: Reels editor / video intern, freelance clients.", en: "0-1 yr: Reels editor or video intern, freelance clients." },
+      { hi: "1-4 saal: Video Editor / Short-form lead for brands.", en: "1-4 yrs: Video Editor or short-form lead for brands." },
+      { hi: "4+ saal: Content Producer, Video Lead ya apna creator / agency business.", en: "4+ yrs: Content Producer, Video Lead, or your own creator / agency business." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Video Editor ₹1-6.6 L (1-9 yrs, 11.7k salaries); Senior Editor ₹8.5-9.9 L (4-10 yrs)", url: "https://www.ambitionbox.com/profile/video-editor-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Junior Video Editor ₹1.2-4.8 L (0-5 yrs); fresher ₹1.5-3.5 L", url: "https://www.ambitionbox.com/profile/junior-video-editor-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
