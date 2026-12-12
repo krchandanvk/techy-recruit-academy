@@ -674,6 +674,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: SEO Manager ₹3-16.5 L (3-12 yrs, 3.2k salaries), highest ₹22 L", url: "https://www.ambitionbox.com/profile/seo-manager-salary", asOf: "Mar 2025" },
     ],
   },
+  28: {
+    whyItHelps: [
+      { hi: "Meta aur Google Ads dono: India mein performance marketing jobs ke do sabse zyada maange jaane wale platforms.", en: "Both Meta and Google Ads: the two most in-demand platforms for performance marketing jobs in India." },
+      { hi: "Tracking (pixel, CAPI, GA4) aur ROAS / CPA ki samajh: yahi junior ko senior se alag karti hai.", en: "Tracking (pixel, CAPI, GA4) and a grip on ROAS / CPA: what separates juniors from seniors." },
+      { hi: "Live / sandbox campaign + client report: interview aur freelance clients ke liye proof.", en: "A live / sandbox campaign + client report: proof for interviews and freelance clients." },
+    ],
+    roles: ["Performance Marketing Executive", "PPC / Paid Media Executive", "Meta Ads Specialist", "Google Ads Specialist", "Aage: Performance Marketing Manager, Growth Manager"],
+    ctc: [
+      { title: "Performance Marketing Executive", fresher: "₹2.2 L se shuru", mid: "₹2.2 - 6.6 L (0-8 saal)", senior: "—" },
+      { title: "Performance Marketer", fresher: "—", mid: "₹2.8 - 10 L (marketing / advertising)", senior: "₹3 - 18 L (internet companies)" },
+    ],
+    ctcNote: { hi: "Agency roles kam se shuru hote hain; D2C, e-commerce aur internet companies (bade ad budgets) zyada dete hain. Jitna bada budget aapne sambhala aur ROAS dikhaya, utni salary.", en: "Agency roles start lower; D2C, e-commerce and internet companies (big ad budgets) pay more. The bigger the budgets you've managed and the ROAS you can show, the higher the pay." },
+    companyTypes: ["Performance / digital agencies", "D2C aur e-commerce brands", "Edtech, fintech aur internet companies", "Freelance / consultants"],
+    exampleCompanies: ["Sociomark", "Adglobal360", "Acture Media"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Performance / PPC Executive (campaign setup, reports).", en: "0-2 yrs: Performance or PPC Executive (campaign setup, reports)." },
+      { hi: "2-5 saal: Performance Marketing Specialist / Senior (budgets, strategy, creatives).", en: "2-5 yrs: Performance Marketing Specialist or Senior (budgets, strategy, creatives)." },
+      { hi: "5+ saal: Performance / Growth Manager, Head of Acquisition.", en: "5+ yrs: Performance or Growth Manager, Head of Acquisition." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Performance Executive ₹2.2-6.6 L (0-8 yrs); starting ~₹2.2 L", url: "https://www.ambitionbox.com/profile/performance-executive-salary", asOf: "Jan 2025" },
+      { label: "AmbitionBox: Performance Marketer ₹3-18 L (Internet), ₹2.8-10 L (Marketing & Advertising)", url: "https://www.ambitionbox.com/profile/performance-marketer-salary", asOf: "2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
