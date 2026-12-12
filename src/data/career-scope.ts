@@ -699,6 +699,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Performance Marketer ₹3-18 L (Internet), ₹2.8-10 L (Marketing & Advertising)", url: "https://www.ambitionbox.com/profile/performance-marketer-salary", asOf: "2025" },
     ],
   },
+  30: {
+    whyItHelps: [
+      { hi: "Strategy, pillars aur calendar: sirf post karna nahi, plan karke results laana.", en: "Strategy, pillars and calendars: not just posting, but planning for results." },
+      { hi: "Canva, CapCut aur AI tools se tez content, plus community management aur analytics.", en: "Fast content with Canva, CapCut and AI tools, plus community management and analytics." },
+      { hi: "30-day calendar + 10 posts: job interview aur freelance clients dono ke liye ready portfolio.", en: "A 30-day calendar + 10 posts: a ready portfolio for job interviews and freelance clients." },
+    ],
+    roles: ["Social Media Executive", "Social Media Manager", "Content Strategist (junior)", "Freelance social media manager", "Aage: Social Media Lead, Brand / Digital Marketing Manager"],
+    ctc: [
+      { title: "Social Media Manager", fresher: "₹1.2 L se shuru", mid: "₹1.2 - 10 L (1-8 saal)", senior: "—" },
+      { title: "Social Media Manager (PayScale)", fresher: "₹1.8 L (10th percentile)", mid: "₹3.6 L (median)", senior: "₹8.5 L (90th percentile)" },
+    ],
+    ctcNote: { hi: "Chhoti agencies mein shuruaat kam hai; brands, D2C aur bade agencies zyada dete hain. Freelance mein 2-4 clients se alag se kamaai ho sakti hai; results wala portfolio sabse bada factor hai.", en: "Small agencies start low; brands, D2C and large agencies pay more. Freelancing with 2-4 clients can add income; a portfolio with results is the biggest factor." },
+    companyTypes: ["Digital aur social media agencies", "D2C, retail aur e-commerce brands", "Edtech, media aur startups", "Freelance / personal brands"],
+    exampleCompanies: ["Ketto", "Media Vidya", "Bytescare", "Urban Monkey"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Social Media Executive / Coordinator.", en: "0-2 yrs: Social Media Executive or Coordinator." },
+      { hi: "2-5 saal: Social Media Manager (strategy, clients, team).", en: "2-5 yrs: Social Media Manager (strategy, clients, team)." },
+      { hi: "5+ saal: Social / Brand Lead, Digital Marketing Manager, apni agency.", en: "5+ yrs: Social or Brand Lead, Digital Marketing Manager, your own agency." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Social Media Manager ₹1.2-10 L (1-8 yrs, 7.1k salaries); starting ~₹1.2 L", url: "https://www.ambitionbox.com/profile/social-media-manager-salary", asOf: "Mar 2025" },
+      { label: "PayScale: Social Media Manager India median ₹3.58 L (₹1.79-8.48 L)", url: "https://www.payscale.com/research/IN/Job=Social_Media_Manager/Salary", asOf: "2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
