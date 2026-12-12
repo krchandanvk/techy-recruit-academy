@@ -1003,6 +1003,33 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Google Cloud: Associate Cloud Engineer certification page", url: "https://cloud.google.com/learn/certification/cloud-engineer", asOf: "2026" },
     ],
   },
+  17: {
+    whyItHelps: [
+      { hi: "Har bank, fintech aur SaaS company ko regular VAPT chahiye (RBI, CERT-In, client audits); trained pentesters kam hain.", en: "Every bank, fintech and SaaS company needs regular VAPT (RBI, CERT-In, client audits); trained pentesters are scarce." },
+      { hi: "Recon, scanning, OWASP Top 10, lab exploitation aur report writing: junior VAPT analyst ka poora workflow.", en: "Recon, scanning, OWASP Top 10, lab exploitation and report writing: a junior VAPT analyst's whole workflow." },
+      { hi: "Legal practice-lab pentest report: interview aur bug bounty dono ke liye portfolio.", en: "A legal practice-lab pentest report: a portfolio for both interviews and bug bounties." },
+    ],
+    roles: ["VAPT Analyst", "Junior Penetration Tester", "Web Application Security Tester", "Bug Bounty Hunter (freelance)", "Aage: Senior Pentester, Red Team, AppSec Engineer"],
+    ctc: [
+      { title: "Penetration Tester (0-2 yrs)", fresher: "₹3 L", mid: "₹4.6 L (median)", senior: "₹8 L" },
+      { title: "Penetration Tester (2-5 yrs)", fresher: "₹5 L", mid: "₹8 L (median)", senior: "₹15 L" },
+      { title: "Penetration Tester (5-8 yrs)", fresher: "₹10 L", mid: "₹15.4 L (median)", senior: "₹25 L+" },
+    ],
+    ctcNote: { hi: "Shuruaati salary kam ho sakti hai; certifications (CEH, eJPT, OSCP), bug bounty record aur lab writeups se growth tez hoti hai. Bug bounty kamaai fixed nahi hoti.", en: "Starting salaries can be low; certifications (CEH, eJPT, OSCP), a bug bounty record and lab write-ups speed up growth. Bug bounty income isn't fixed." },
+    companyTypes: ["Cybersecurity consulting / VAPT firms", "CERT-In empanelled auditors", "Banks, fintech aur SaaS companies", "Big 4 aur IT services security teams"],
+    exampleCompanies: ["Deloitte", "EY", "KPMG", "PwC", "TCS", "Wipro", "Quick Heal"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: VAPT analyst / intern, eJPT ya CEH, labs aur writeups.", en: "0-1 yr: VAPT analyst / intern, eJPT or CEH, labs and write-ups." },
+      { hi: "1-3 saal: Penetration Tester, web + network + API testing, OSCP.", en: "1-3 yrs: Penetration Tester, web + network + API testing, OSCP." },
+      { hi: "3+ saal: Senior Pentester, Red Team, AppSec / Security Consultant.", en: "3+ yrs: Senior Pentester, Red Team, AppSec / Security Consultant." },
+    ],
+    sources: [
+      { label: "Flexiple: Penetration Tester India median by experience (₹4.6 L at 0-2 yrs, ₹8 L at 2-5, ₹15.4 L at 5-8)", url: "https://flexiple.com/salary/penetration-tester", asOf: "Aug 2026" },
+      { label: "PayScale: Penetration Tester India average base ₹5.16 L", url: "https://www.payscale.com/research/IN/Job=Penetration_Tester/Salary", asOf: "2026" },
+      { label: "Indeed India: Penetration Tester average ₹17.3 L (13 salaries)", url: "https://in.indeed.com/salaries/penetration-tester-Salaries", asOf: "Jan 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
