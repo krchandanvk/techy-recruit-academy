@@ -976,6 +976,33 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Microsoft Learn: AZ-900 study guide (skills measured)", url: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900", asOf: "Jan 2026" },
     ],
   },
+  13: {
+    whyItHelps: [
+      { hi: "GCP data, AI aur Kubernetes ke liye popular; India mein Google Cloud partners aur IT services GCP engineers dhoondhte hain.", en: "GCP is popular for data, AI and Kubernetes; Google Cloud partners and IT services in India look for GCP engineers." },
+      { hi: "IAM, Compute, GKE, networking, storage aur monitoring: Associate Cloud Engineer ka poora daily kaam.", en: "IAM, Compute, GKE, networking, storage and monitoring: an Associate Cloud Engineer's whole daily job." },
+      { hi: "3-tier app + cost report: interview mein hands-on proof aur ACE exam ki taiyari ek saath.", en: "A 3-tier app + cost report: hands-on interview proof and ACE exam prep together." },
+    ],
+    roles: ["Associate Cloud Engineer", "GCP Engineer", "Cloud Support Engineer", "Junior DevOps (GCP)", "Aage: Professional Cloud Architect / DevOps Engineer"],
+    ctc: [
+      { title: "Cloud Engineer (all clouds)", fresher: "₹5 L", mid: "₹10.7 L (average)", senior: "₹18 L+" },
+      { title: "GCP Engineer", fresher: "₹4 L", mid: "₹11.7 L (median)", senior: "₹20 L" },
+    ],
+    ctcNote: { hi: "Experience ke saath range badi hai; ACE certificate + Kubernetes + Terraform + Linux skills se offers behtar. Bina experience fresher offers zyada tar neeche ki range mein.", en: "The range widens with experience; ACE + Kubernetes + Terraform + Linux skills improve offers. Fresher offers without experience are mostly at the lower end." },
+    companyTypes: ["Google Cloud partners aur consultancies", "IT services companies", "Product startups aur data / AI companies", "Telecom aur retail enterprises"],
+    exampleCompanies: ["TCS", "Infosys", "Wipro", "Accenture", "Tech Mahindra", "Capgemini", "Deloitte"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: cloud support, junior GCP engineer, ACE certification.", en: "0-1 yr: cloud support, junior GCP engineer, ACE certification." },
+      { hi: "1-3 saal: GCP / Cloud Engineer, GKE + Terraform.", en: "1-3 yrs: GCP / Cloud Engineer, GKE + Terraform." },
+      { hi: "3+ saal: Senior Cloud / DevOps Engineer, Professional Cloud Architect.", en: "3+ yrs: Senior Cloud / DevOps Engineer, Professional Cloud Architect." },
+    ],
+    sources: [
+      { label: "Indeed India: Cloud Engineer average ₹10,74,920 / yr (116 salaries)", url: "https://in.indeed.com/career/cloud-engineer/salaries", asOf: "Sep 2026" },
+      { label: "Flexiple: GCP Engineer India median ₹11.7 L", url: "https://flexiple.com/salary/google-cloud-platform", asOf: "Aug 2026" },
+      { label: "AmbitionBox: GCP Engineer in IT services ₹3.7-20 L", url: "https://ambitionbox.com/profile/gcp-engineer-salary", asOf: "2025" },
+      { label: "Google Cloud: Associate Cloud Engineer certification page", url: "https://cloud.google.com/learn/certification/cloud-engineer", asOf: "2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
