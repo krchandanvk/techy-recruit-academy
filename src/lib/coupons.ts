@@ -53,7 +53,7 @@ export async function quoteCoupon(rawCode: string, plan: Plan, userId?: string, 
   if (rules?.revoked) return { ok: false, reason: "invalid" };
   if (rules?.validFrom && new Date(rules.validFrom) > now) return { ok: false, reason: "invalid" };
   if (!appliesToPlan(c, plan, rules)) return { ok: false, reason: "not_for_plan" };
-  if (rules?.courses?.length && !rules.courses.some((slug) => context.courseSlugs?.includes(slug))) return { ok: false, reason: "not_for_plan" };
+  if (rules?.courses?.length && (!context.courseSlugs?.length || !context.courseSlugs.every((slug) => rules.courses!.includes(slug)))) return { ok: false, reason: "not_for_plan" };
   if (rules?.paths?.length && (!context.pathSlug || !rules.paths.includes(context.pathSlug))) return { ok: false, reason: "not_for_plan" };
   if (rules?.minCart && cartValue < rules.minCart) return { ok: false, reason: "not_for_plan" };
   if (userId && rules) {
