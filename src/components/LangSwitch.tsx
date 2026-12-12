@@ -28,7 +28,7 @@ export function useLang(): Lang {
 
 export function LangSwitch({ dark = true }: { dark?: boolean }) {
   const lang = useLang();
-  const base = "min-h-9 rounded-full px-3 text-xs font-bold transition-colors";
+  const base = "min-h-9 whitespace-nowrap rounded-full px-3 text-xs font-bold transition-colors";
   const on = dark ? "bg-page text-navy" : "bg-navy text-white";
   const off = dark ? "text-[#E2E4F3] hover:text-white" : "text-ink-2 hover:text-navy";
   return (

@@ -31,7 +31,7 @@ export function useCurrency(): Currency {
  */
 export function CurrencySwitch({ dark = true }: { dark?: boolean }) {
   const cur = useCurrency();
-  const base = "min-h-9 rounded-full px-3 text-xs font-bold tabular-nums transition-colors";
+  const base = "min-h-9 whitespace-nowrap rounded-full px-3 text-xs font-bold tabular-nums transition-colors";
   const on = dark ? "bg-page text-navy" : "bg-navy text-white";
   const off = dark ? "text-[#E2E4F3] hover:text-white" : "text-ink-2 hover:text-navy";
   return (

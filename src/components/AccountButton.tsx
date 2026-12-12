@@ -14,7 +14,7 @@ export function AccountButton({ compact = false }: { compact?: boolean }) {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => setSignedIn(hasSession()), []);
 
-  const cls = `inline-flex min-h-11 items-center rounded-xl bg-coral-dark text-sm font-bold text-white ${compact ? "px-3" : "px-4"}`;
+  const cls = `inline-flex min-h-10 items-center whitespace-nowrap rounded-xl bg-coral-dark text-sm font-bold text-white ${compact ? "px-3" : "px-4"}`;
   return signedIn ? (
     <Link href="/dashboard" className={cls}>{compact ? <T hi="Dashboard" en="Dashboard" /> : <T hi="Mera dashboard" en="My dashboard" />}</Link>
   ) : (

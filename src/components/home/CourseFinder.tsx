@@ -75,7 +75,7 @@ const TIME_LABEL: Record<string, { hi: string; en: string }> = {
 
 function Chips({ name, options, value, onChange }: { name: string; options: Opt[]; value: string; onChange: (v: string) => void }) {
   return (
-    <div role="radiogroup" aria-label={name} className="mt-3 flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={name} className="mt-2.5 flex flex-wrap gap-1.5 sm:gap-2">
       {options.map((o) => {
         const on = value === o.id;
         return (
@@ -85,7 +85,7 @@ function Chips({ name, options, value, onChange }: { name: string; options: Opt[
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.id)}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${
+            className={`min-h-9 rounded-full border px-3 text-[13px] font-semibold sm:min-h-10 sm:px-4 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${
               on ? "border-coral bg-coral text-navy" : "border-navy-3 text-[#E2E4F3] hover:border-coral hover:text-white"
             }`}
           >
@@ -101,7 +101,7 @@ function Chips({ name, options, value, onChange }: { name: string; options: Opt[
 function MultiChips({ name, options, value, max, onChange }: { name: string; options: Opt[]; value: string[]; max: number; onChange: (v: string[]) => void }) {
   const full = value.length >= max;
   return (
-    <div role="group" aria-label={name} className="mt-3 flex flex-wrap gap-2">
+    <div role="group" aria-label={name} className="mt-2.5 flex flex-wrap gap-1.5 sm:gap-2">
       {options.map((o) => {
         const on = value.includes(o.id);
         const blocked = !on && full;
@@ -116,7 +116,7 @@ function MultiChips({ name, options, value, max, onChange }: { name: string; opt
               if (on) onChange(value.filter((v) => v !== o.id));
               else if (!full) onChange([...value, o.id]);
             }}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${
+            className={`min-h-9 rounded-full border px-3 text-[13px] font-semibold sm:min-h-10 sm:px-4 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${
               on
                 ? "border-coral bg-coral text-navy"
                 : blocked
@@ -193,32 +193,32 @@ export function CourseFinder({ ready = [], pathsOpen = [], bundlesOpen = false }
   return (
     <section id="course-finder" aria-labelledby="finder-title" className="mt-16 scroll-mt-6 overflow-hidden rounded-3xl bg-navy text-white">
       <div className="grid lg:grid-cols-[1.1fr_1fr]">
-        <div className="p-6 sm:p-10">
-          <h2 id="finder-title" className="font-display text-3xl font-bold leading-tight"><T hi="Kaunsa course aapke liye sahi hai?" en="Which course is right for you?" /></h2>
-          <p className="mt-2 max-w-xl text-[#C9CCE6]"><T hi="4 chhote sawaal. Jawab do, hum aapke interest aur goal ke hisaab se course ya bundle suggest karenge." en="4 quick questions. Answer them and we will suggest a course or bundle for your interest and goal." /></p>
+        <div className="p-5 sm:p-10">
+          <h2 id="finder-title" className="font-display text-2xl font-bold leading-tight sm:text-3xl"><T hi="Kaunsa course aapke liye sahi hai?" en="Which course is right for you?" /></h2>
+          <p className="mt-2 max-w-xl text-sm text-[#C9CCE6] sm:text-base"><T hi="4 chhote sawaal. Jawab do, hum aapke interest aur goal ke hisaab se course ya bundle suggest karenge." en="4 quick questions. Answer them and we will suggest a course or bundle for your interest and goal." /></p>
 
-          <fieldset className="mt-8">
-            <legend className="font-display text-lg font-semibold">1. <T hi="Aap abhi kya karte ho?" en="What do you do right now?" /></legend>
+          <fieldset className="mt-6 sm:mt-8">
+            <legend className="font-display text-base font-semibold sm:text-lg">1. <T hi="Aap abhi kya karte ho?" en="What do you do right now?" /></legend>
             <Chips name="Aap abhi kya karte ho" options={STAGES} value={stage} onChange={setStage} />
           </fieldset>
-          <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">2. <T hi="Aapko kya pasand hai?" en="What do you enjoy?" /></legend>
+          <fieldset className="mt-5 sm:mt-7">
+            <legend className="font-display text-base font-semibold sm:text-lg">2. <T hi="Aapko kya pasand hai?" en="What do you enjoy?" /></legend>
             <p className="mt-1 text-sm text-[#C9CCE6]">
               <T hi={`${MAX_INTERESTS} tak chun sakte ho. Jo pehle chunoge, uske hisaab se main Career Course suggest hoga.`} en={`Pick up to ${MAX_INTERESTS}. The first one you pick sets the main Career Course.`} />
             </p>
             <MultiChips name="Aapko kya pasand hai" options={INTERESTS} value={interests} max={MAX_INTERESTS} onChange={setInterests} />
           </fieldset>
-          <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">3. <T hi="Course se kya chahiye?" en="What do you want from a course?" /></legend>
+          <fieldset className="mt-5 sm:mt-7">
+            <legend className="font-display text-base font-semibold sm:text-lg">3. <T hi="Course se kya chahiye?" en="What do you want from a course?" /></legend>
             <Chips name="Course se kya chahiye" options={GOALS} value={goal} onChange={setGoal} />
           </fieldset>
-          <fieldset className="mt-7">
-            <legend className="font-display text-lg font-semibold">4. <T hi="Roz kitna time de sakte ho?" en="How much time can you give daily?" /></legend>
+          <fieldset className="mt-5 sm:mt-7">
+            <legend className="font-display text-base font-semibold sm:text-lg">4. <T hi="Roz kitna time de sakte ho?" en="How much time can you give daily?" /></legend>
             <Chips name="Roz kitna time" options={TIMES} value={time} onChange={setTime} />
           </fieldset>
         </div>
 
-        <div className="bg-navy-2 p-6 sm:p-10" aria-live="polite">
+        <div className="bg-navy-2 p-5 sm:p-10" aria-live="polite">
           {!result ? (
             <div className="flex h-full flex-col justify-center">
               <p className="font-display text-xl font-semibold"><T hi="Aapka recommendation yahan aayega" en="Your recommendation will appear here" /></p>
