@@ -898,6 +898,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Salesforce Administrator ₹2.5-12 L (7.3k salaries); highest ~₹19.2 L", url: "https://www.ambitionbox.com/profile/salesforce-administrator-salary", asOf: "Mar 2025" },
     ],
   },
+  2: {
+    whyItHelps: [
+      { hi: "LLM APIs, RAG, tools aur memory: GenAI / LLM Developer job descriptions ki core skills.", en: "LLM APIs, RAG, tools and memory: the core skills in GenAI / LLM Developer job descriptions." },
+      { hi: "LangChain / LangGraph se agents aur Streamlit / FastAPI deploy: notebook se aage, live product.", en: "Agents with LangChain / LangGraph and deployment with Streamlit / FastAPI: beyond the notebook, a live product." },
+      { hi: "Deployed business agent + evaluation: freshers ko bhi GenAI roles mein alag dikhata hai.", en: "A deployed business agent + evaluation: makes even freshers stand out for GenAI roles." },
+    ],
+    roles: ["AI Engineer (GenAI / LLM)", "LLM Application Developer", "Python Developer (AI)", "AI Automation Engineer", "Aage: Senior AI Engineer, AI Architect"],
+    ctc: [
+      { title: "AI Engineer", fresher: "₹3 - 22 L (fresher range)", mid: "₹4 - 30 L (IT services)", senior: "Top tak ~₹44 L" },
+      { title: "Generative AI Developer", fresher: "—", mid: "₹4.1 L (1-3 saal avg), ₹5.8 L (3-6 saal)", senior: "₹30.9 L (9-12 saal avg)" },
+    ],
+    ctcNote: { hi: "Range bahut chaudi hai: IT services mein shuruaat kam, par deployed GenAI projects wale freshers product companies / startups mein kaafi zyada paate hain. Live projects aur evaluation sabse bada factor.", en: "The range is very wide: IT services start lower, but freshers with deployed GenAI projects get much more at product companies / startups. Live projects and evaluation are the biggest factor." },
+    companyTypes: ["AI startups aur product companies", "IT services aur consulting (GenAI practices)", "GCCs aur enterprises (internal AI tools)", "Freelance / automation agencies"],
+    exampleCompanies: ["Accenture", "Cognizant", "Capgemini", "Genpact"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior AI / Python Developer, LLM apps.", en: "0-2 yrs: Junior AI or Python Developer, LLM apps." },
+      { hi: "2-5 saal: AI Engineer (RAG, agents, evaluation, production).", en: "2-5 yrs: AI Engineer (RAG, agents, evaluation, production)." },
+      { hi: "5+ saal: Senior AI Engineer, AI Architect, AI team lead.", en: "5+ yrs: Senior AI Engineer, AI Architect, AI team lead." },
+    ],
+    sources: [
+      { label: "AmbitionBox: AI Engineer fresher ₹3-22 L; IT services ₹4-30 L; highest ~₹44 L", url: "https://www.ambitionbox.com/profile/ai-engineer-salary", asOf: "2025" },
+      { label: "upGrad (AmbitionBox data): GenAI Developer ₹4.1 L (1-3 yrs), ₹5.8 L (3-6 yrs), ₹30.9 L (9-12 yrs)", url: "https://www.upgrad.com/blog/genai-developer-salary/", asOf: "2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
