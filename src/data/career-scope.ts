@@ -649,6 +649,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Junior UI UX Designer fresher ₹1-4.7 L", url: "https://www.ambitionbox.com/profile/junior-ui-ux-designer-salary", asOf: "Jul 2025" },
     ],
   },
+  27: {
+    whyItHelps: [
+      { hi: "Keyword research, on-page aur technical SEO: har digital marketing job ki neev.", en: "Keyword research, on-page and technical SEO: the foundation of every digital marketing job." },
+      { hi: "Content strategy, link building, local aur AI search: 2026 ki SEO jobs ki asli maang.", en: "Content strategy, link building, local and AI search: what 2026 SEO jobs really ask for." },
+      { hi: "Website audit + 3-month plan: interview aur freelance clients dono ke liye portfolio.", en: "A website audit + 3-month plan: a portfolio for both interviews and freelance clients." },
+    ],
+    roles: ["SEO Executive", "SEO Analyst / Specialist", "Content SEO Executive", "Freelance SEO consultant", "Aage: SEO Manager, Growth / Digital Marketing Manager"],
+    ctc: [
+      { title: "SEO Executive", fresher: "₹0.7 - 3.6 L (fresher)", mid: "₹1 - 4.2 L (0-4 saal)", senior: "Senior Executive ₹2.1 - 7.5 L (2-11 saal)" },
+      { title: "SEO Manager", fresher: "—", mid: "₹3 L se shuru (3+ saal)", senior: "₹3 - 16.5 L (3-12 saal), top ₹22 L tak" },
+    ],
+    ctcNote: { hi: "Agency roles mein shuruaat kam hoti hai; product companies, e-commerce aur SaaS zyada dete hain. Results wala portfolio aur freelance clients se side income bhi badhti hai.", en: "Agency roles start lower; product companies, e-commerce and SaaS pay more. A portfolio with results, and freelance clients, also add income." },
+    companyTypes: ["Digital marketing aur SEO agencies", "E-commerce aur D2C brands", "SaaS aur product companies", "Media, edtech aur publishers"],
+    exampleCompanies: ["Info Edge", "Simplilearn", "Neil Patel Digital India", "ProProfs"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: SEO Executive / Analyst (audits, on-page, reporting).", en: "0-2 yrs: SEO Executive or Analyst (audits, on-page, reporting)." },
+      { hi: "2-5 saal: SEO Specialist / Senior Executive (strategy, content, links).", en: "2-5 yrs: SEO Specialist or Senior Executive (strategy, content, links)." },
+      { hi: "5+ saal: SEO Manager, Head of SEO / Growth.", en: "5+ yrs: SEO Manager, Head of SEO or Growth." },
+    ],
+    sources: [
+      { label: "AmbitionBox: SEO Executive ₹1-4.2 L (0-4 yrs, 17k salaries); fresher ₹0.7-3.6 L; Senior Executive ₹2.1-7.5 L (2-11 yrs)", url: "https://www.ambitionbox.com/profile/seo-executive-salary", asOf: "Dec 2024" },
+      { label: "AmbitionBox: SEO Manager ₹3-16.5 L (3-12 yrs, 3.2k salaries), highest ₹22 L", url: "https://www.ambitionbox.com/profile/seo-manager-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
