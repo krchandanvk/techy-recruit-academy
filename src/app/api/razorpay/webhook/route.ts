@@ -20,7 +20,8 @@ export async function POST(req: NextRequest) {
   if (!order) return NextResponse.json({ ok: true });
 
   if (event.event === "payment.captured" || event.event === "order.paid") {
-    await fulfilOrder(order.id, { razorpayPaymentId: p.id, method: p.method, raw: event, signatureVerified: false });
+    // The webhook body signature was verified above, so record it as verified.
+    await fulfilOrder(order.id, { razorpayPaymentId: p.id, method: p.method, raw: event, signatureVerified: true });
   } else if (event.event === "payment.failed" && !order.fulfilledAt) {
     await prisma.order.update({ where: { id: order.id }, data: { status: "FAILED" } });
   }

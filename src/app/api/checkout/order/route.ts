@@ -78,7 +78,8 @@ export async function POST(req: NextRequest) {
   // A valid affiliate link gives the buyer 10% off when no admin coupon is used.
   // Admin coupons and affiliate discounts do not stack; affiliate attribution still earns commission.
   const affiliateCode = typedReferral ?? (await validAffiliate(req.cookies.get("tra_ref")?.value, user.id));
-  if (affiliateCode && !typedReferral && !couponCode && !upgradeFromId) price -= affiliateBuyerDiscountOn(price);
+  // Per course x qty, rounded the same way as the quote preview (avoids a ₹1 mismatch).
+  if (affiliateCode && !typedReferral && !couponCode && !upgradeFromId) price -= affiliateBuyerDiscountOn(purchase.plan.price) * qty;
   // Invite-a-friend reward: 10% off this order (not with upgrade credit).
   let rewardId: string | null = null;
   let rewardDiscount = 0;
