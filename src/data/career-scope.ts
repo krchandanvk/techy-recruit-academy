@@ -923,6 +923,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "upGrad (AmbitionBox data): GenAI Developer ₹4.1 L (1-3 yrs), ₹5.8 L (3-6 yrs), ₹30.9 L (9-12 yrs)", url: "https://www.upgrad.com/blog/genai-developer-salary/", asOf: "2026" },
     ],
   },
+  5: {
+    whyItHelps: [
+      { hi: "No-code + AI se hafton mein MVP: startups aur small businesses isi ke liye freelancers dhoondhte hain.", en: "An MVP in weeks with no-code + AI: exactly what startups and small businesses hire freelancers for." },
+      { hi: "Database, AI API, login aur payments: poora app banana, sirf design nahi.", en: "Database, AI API, login and payments: building a whole app, not just a design." },
+      { hi: "Live AI app + case study: job aur freelance clients dono ke liye proof.", en: "A live AI app + case study: proof for both jobs and freelance clients." },
+    ],
+    roles: ["No-code Developer", "MVP Builder (freelance)", "Bubble / FlutterFlow Developer", "Internal Tools Builder", "Aage: Product Builder, apna SaaS / agency"],
+    ctc: [
+      { title: "No-code Developer", fresher: "₹3.1 L (25th percentile)", mid: "₹7.6 L (average)", senior: "₹17 L (75th percentile)" },
+      { title: "Bubble.io Developer", fresher: "₹4.9 L (25th percentile)", mid: "₹7.3 L (median)", senior: "₹14.6 L (75th percentile)" },
+    ],
+    ctcNote: { hi: "Data kam salaries pe hai, isliye range chaudi hai. Is skill mein freelancing aur project-based kamaai (MVP per project) aam hai; portfolio aur clients ke results sabse bada factor.", en: "Data comes from few salaries, so the range is wide. Freelancing and project-based income (per MVP) are common for this skill; a portfolio and client results are the biggest factor." },
+    companyTypes: ["Startups aur founders", "Small businesses aur agencies", "Companies ki internal tools teams", "Freelance platforms (Upwork, Fiverr)"],
+    exampleCompanies: ["Startups", "Digital agencies", "SMEs"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: freelance MVPs, junior no-code developer.", en: "0-1 yr: freelance MVPs, junior no-code developer." },
+      { hi: "1-3 saal: no-code / low-code developer, internal tools, retainers.", en: "1-3 yrs: no-code / low-code developer, internal tools, retainers." },
+      { hi: "3+ saal: product builder, apni no-code agency ya SaaS.", en: "3+ yrs: product builder, your own no-code agency or SaaS." },
+    ],
+    sources: [
+      { label: "Glassdoor: No-code Developer India avg ₹7.6 L; 25th-75th percentile ₹3.13-17 L (small sample)", url: "https://www.glassdoor.co.in/Salaries/no-code-developer-salary-SRCH_KO0,17.htm", asOf: "2026" },
+      { label: "Flexiple: Bubble.io Developer India median ₹7.3 L; middle 50% ₹4.9-14.6 L", url: "https://flexiple.com/salary/bubble-io", asOf: "Aug 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
