@@ -873,6 +873,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: CPC Medical Coder ₹1.2-6 L; fresher ₹0.9-2.9 L", url: "https://www.ambitionbox.com/profile/cpc-medical-coder-salary", asOf: "Jun 2025" },
     ],
   },
+  53: {
+    whyItHelps: [
+      { hi: "Salesforce duniya ka sabse bada CRM hai: admins ki maang IT services, partners aur companies sabme.", en: "Salesforce is the world's biggest CRM: admins are in demand at IT services firms, partners and companies alike." },
+      { hi: "Data model, security, Flows aur dashboards: bina code ke business problems solve karna.", en: "Data model, security, Flows and dashboards: solving business problems without code." },
+      { hi: "Recruitment CRM org + Platform Administrator exam prep: demo dikhane layak portfolio.", en: "A Recruitment CRM org + Platform Administrator exam prep: a portfolio you can demo." },
+    ],
+    roles: ["Junior Salesforce Administrator", "CRM Executive", "Salesforce Support Analyst", "Salesforce Admin (certified)", "Aage: Senior Admin, Business Analyst, Consultant, Developer"],
+    ctc: [
+      { title: "Salesforce Administrator", fresher: "₹3.6 L (entry median)", mid: "₹6.4 L (median; 10-90%: ₹3 L - ₹20 L)", senior: "—" },
+      { title: "Salesforce Administrator (AmbitionBox)", fresher: "—", mid: "₹2.5 - 12 L", senior: "Top tak ~₹19.2 L" },
+    ],
+    ctcNote: { hi: "Certification + hands-on org demo se shuruaat behtar hoti hai. Salesforce partners, IT services (TCS, IBM) aur product companies mein openings; admin se BA, consultant ya developer track mein jaana aam hai.", en: "Certification + a hands-on org demo give a better start. Openings are at Salesforce partners, IT services (TCS, IBM) and product companies; moving from admin to the BA, consultant or developer track is common." },
+    companyTypes: ["Salesforce implementation partners", "IT services aur consulting", "Product companies aur GCCs", "Sales-heavy companies (BFSI, real estate, edtech)"],
+    exampleCompanies: ["TCS", "IBM", "Cloud Analogy", "Jio"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Junior Admin / CRM Executive / Support Analyst.", en: "0-2 yrs: Junior Admin, CRM Executive or Support Analyst." },
+      { hi: "2-5 saal: Salesforce Admin / Advanced Admin, Business Analyst.", en: "2-5 yrs: Salesforce Admin or Advanced Admin, Business Analyst." },
+      { hi: "5+ saal: Consultant, Solution Architect track, ya Developer.", en: "5+ yrs: Consultant, the Solution Architect track, or Developer." },
+    ],
+    sources: [
+      { label: "PayScale: Salesforce Administrator India median ₹6.37 L (₹3.02 L - ₹2 M); entry-level median ₹3.62 L", url: "https://www.payscale.com/research/IN/Job=Salesforce_Administrator/Salary", asOf: "2026" },
+      { label: "AmbitionBox: Salesforce Administrator ₹2.5-12 L (7.3k salaries); highest ~₹19.2 L", url: "https://www.ambitionbox.com/profile/salesforce-administrator-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
