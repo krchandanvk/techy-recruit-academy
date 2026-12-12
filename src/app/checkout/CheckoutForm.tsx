@@ -105,7 +105,7 @@ export default function CheckoutForm({
       const res = await fetch("/api/checkout/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planCode, coupon: code, qty: opt.qty ?? 1 }),
+        body: JSON.stringify({ planCode, coupon: code, qty: opt.qty ?? 1, courseSlug, courseSlugs, pathSlug }),
       });
       const q = await res.json().catch(() => ({}));
       if (q.ok) setCoupon(q);
