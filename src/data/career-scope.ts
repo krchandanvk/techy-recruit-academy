@@ -822,6 +822,32 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Copywriter ₹1.8-10 L (1-8 yrs, 2.6k salaries); Copywriter Consultant ₹4-13.4 L", url: "https://www.ambitionbox.com/profile/copywriter-salary", asOf: "Mar 2025" },
     ],
   },
+  46: {
+    whyItHelps: [
+      { hi: "Predictive + Agile + Hybrid: naya PMP exam (July 2026) aur asli projects dono yahi maangte hain.", en: "Predictive + Agile + Hybrid: what both the new PMP exam (July 2026) and real projects ask for." },
+      { hi: "Charter, WBS, critical path, EVM, risk register, Jira: interview mein dikhane layak artifacts.", en: "Charter, WBS, critical path, EVM, risk register, Jira: artifacts you can show in interviews." },
+      { hi: "PMP / CAPM / PSM prep: certification ke saath Project Coordinator se Scrum Master / PM tak ka raasta.", en: "PMP / CAPM / PSM prep: with certification, a path from Project Coordinator to Scrum Master / PM." },
+    ],
+    roles: ["Project Coordinator", "PMO Analyst", "Scrum Master", "Project Manager", "Aage: Program Manager, Agile Coach, Delivery Manager"],
+    ctc: [
+      { title: "Project Coordinator (IT, Scrum skills)", fresher: "₹2.8 L (25th percentile)", mid: "₹4.9 L (median)", senior: "₹5.6 L (75th percentile)" },
+      { title: "Scrum Master", fresher: "—", mid: "₹6.5 - 28 L (5-14 saal, project mgmt)", senior: "Project Manager Scrum Master ₹8.6 - 33 L (6-17 saal)" },
+    ],
+    ctcNote: { hi: "Seedhe Scrum Master / PM fresher roles kam hain; aam raasta Project Coordinator / PMO ya kisi domain (dev, QA, BA) se. IT services, GCCs aur product companies zyada dete hain; PMP / PSM certification aur asli project experience se growth tez.", en: "Direct fresher Scrum Master / PM roles are rare; the usual path is via Project Coordinator / PMO or a domain role (dev, QA, BA). IT services, GCCs and product companies pay more; PMP / PSM certification and real project experience speed up growth." },
+    companyTypes: ["IT services aur consulting", "GCCs (global capability centres)", "Product companies aur SaaS", "Construction, manufacturing, BFSI (predictive projects)"],
+    exampleCompanies: ["TCS", "Wipro", "Capgemini", "UST"],
+    cities: [...METRO],
+    growth: [
+      { hi: "0-3 saal: Project Coordinator / PMO Analyst / Junior Scrum Master.", en: "0-3 yrs: Project Coordinator, PMO Analyst or Junior Scrum Master." },
+      { hi: "3-8 saal: Scrum Master / Project Manager (PMP / PSM ke saath).", en: "3-8 yrs: Scrum Master or Project Manager (with PMP / PSM)." },
+      { hi: "8+ saal: Program Manager, Delivery Manager, Agile Coach.", en: "8+ yrs: Program Manager, Delivery Manager, Agile Coach." },
+    ],
+    sources: [
+      { label: "PayScale: Project Coordinator (IT) with ScrumMaster skills, India: median ₹4.87 L (₹2.81-5.6 L)", url: "https://www.payscale.com/research/IN/Job=Project_Coordinator%2C_Information_Technology_(IT)/Salary/c91c384e/ScrumMaster", asOf: "2025" },
+      { label: "AmbitionBox: Scrum Master ₹6.5-28 L (5-14 yrs, 6.7k salaries); Project Manager Scrum Master ₹8.6-33 L (6-17 yrs)", url: "https://www.ambitionbox.com/profile/project-manager-scrum-master-salary", asOf: "Mar 2025" },
+      { label: "PMI: updated PMP exam from 9 July 2026 (People 33%, Process 41%, Business Environment 26%)", url: "https://www.pmi.org/certifications/project-management-pmp/new-exam", asOf: "Dec 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
