@@ -948,6 +948,34 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "Flexiple: Bubble.io Developer India median ₹7.3 L; middle 50% ₹4.9-14.6 L", url: "https://flexiple.com/salary/bubble-io", asOf: "Aug 2026" },
     ],
   },
+  12: {
+    whyItHelps: [
+      { hi: "Azure India ke enterprises, banks aur IT services mein bada cloud hai; AZ-900 cloud career ki pehli seedhi.", en: "Azure is a big cloud for Indian enterprises, banks and IT services; AZ-900 is the first step of a cloud career." },
+      { hi: "Cloud concepts, identity, governance aur cost: IT support se cloud support tak jaane ki basic language.", en: "Cloud concepts, identity, governance and cost: the basic language for moving from IT support to cloud support." },
+      { hi: "Documented VM + storage lab: interview mein dikhane layak hands-on proof.", en: "A documented VM + storage lab: hands-on proof to show in interviews." },
+    ],
+    roles: ["Cloud Support Associate", "Azure Support Engineer (L1)", "Associate Cloud Engineer", "IT Support with cloud", "Aage: Azure Administrator (AZ-104), Cloud Engineer"],
+    ctc: [
+      { title: "Associate Cloud Engineer", fresher: "₹2.5 L", mid: "₹5-6 L", senior: "₹10 L" },
+      { title: "Azure Cloud Engineer (2+ yrs)", fresher: "₹3.5 L", mid: "₹7-8 L", senior: "₹14 L" },
+      { title: "Azure Cloud Administrator", fresher: "₹3.7 L", mid: "₹6-7 L", senior: "₹12 L" },
+    ],
+    ctcNote: { hi: "AZ-900 akela job nahi dilata; ye entry-level certificate hai. Hands-on labs, AZ-104 jaisa agla cert aur IT support / Linux / networking basics se salary badhti hai.", en: "AZ-900 alone doesn't land a job; it's an entry-level certificate. Hands-on labs, a next cert like AZ-104 and IT support / Linux / networking basics raise salaries." },
+    companyTypes: ["IT services aur consulting", "Managed service providers (MSPs)", "Banks, fintech aur enterprises", "Microsoft partners"],
+    exampleCompanies: ["TCS", "Infosys", "Wipro", "Accenture", "Cognizant", "Capgemini", "HCLTech"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-1 saal: cloud / IT support, L1 Azure support, AZ-900 + AZ-104 prep.", en: "0-1 yr: cloud / IT support, L1 Azure support, AZ-900 + AZ-104 prep." },
+      { hi: "1-3 saal: Azure Administrator, Cloud Engineer.", en: "1-3 yrs: Azure Administrator, Cloud Engineer." },
+      { hi: "3+ saal: Senior Cloud Engineer, DevOps, Azure Solutions Architect (AZ-305).", en: "3+ yrs: Senior Cloud Engineer, DevOps, Azure Solutions Architect (AZ-305)." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Azure Cloud Engineer India ₹3.5-14 L (1.8k salaries, 2+ yrs)", url: "https://ambitionbox.com/profile/azure-cloud-engineer-salary", asOf: "Mar 2025" },
+      { label: "AmbitionBox: Associate Cloud Engineer India ₹2.5-10 L", url: "https://ambitionbox.com/profile/associate-cloud-engineer-salary", asOf: "2025" },
+      { label: "AmbitionBox: Azure Cloud Administrator India ₹3.7-12 L", url: "https://ambitionbox.com/profile/azure-cloud-administrator-salary", asOf: "2025" },
+      { label: "Microsoft Learn: AZ-900 study guide (skills measured)", url: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900", asOf: "Jan 2026" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
