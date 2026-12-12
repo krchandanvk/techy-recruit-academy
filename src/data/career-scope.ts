@@ -797,6 +797,31 @@ export const CAREER_SCOPE: Record<number, CareerScope> = {
       { label: "AmbitionBox: Junior Video Editor ₹1.2-4.8 L (0-5 yrs); fresher ₹1.5-3.5 L", url: "https://www.ambitionbox.com/profile/junior-video-editor-salary", asOf: "2025" },
     ],
   },
+  44: {
+    whyItHelps: [
+      { hi: "Content aur copy dono: blog, ads, landing pages, emails: job descriptions mein yahi combo maanga jaata hai.", en: "Both content and copy: blogs, ads, landing pages and emails: the combination job descriptions ask for." },
+      { hi: "SEO writing aur AI-assisted workflow (fact-check ke saath): 2026 ki writing jobs ki asli zaroorat.", en: "SEO writing and an AI-assisted workflow (with fact-checking): what 2026 writing jobs really need." },
+      { hi: "10-piece portfolio + pitch kit: remote / freelance clients tak seedha pahunch.", en: "A 10-piece portfolio + pitch kit: direct access to remote / freelance clients." },
+    ],
+    roles: ["Content Writer", "Copywriter", "SEO Content Writer", "Content & Copywriter (agency)", "Aage: Senior Copywriter, Content Strategist, Content Lead"],
+    ctc: [
+      { title: "Copywriter and Content Writer", fresher: "₹1.8 L se shuru", mid: "₹1.8 - 7.3 L (1-8 saal)", senior: "Bengaluru mein ₹3 - 11.2 L" },
+      { title: "Copywriter", fresher: "—", mid: "₹1.8 - 10 L (1-8 saal)", senior: "Copywriter Consultant ₹4 - 13.4 L (1-12 saal)" },
+    ],
+    ctcNote: { hi: "Agencies aur chhoti firms mein shuruaat kam; IT services (jaise Accenture, TCS), SaaS aur internet companies zyada dete hain. Freelance (per piece / retainer) se side income; strong niche + portfolio sabse bada factor.", en: "Agencies and small firms start low; IT services (like Accenture, TCS), SaaS and internet companies pay more. Freelancing (per piece / retainer) adds income; a strong niche + portfolio is the biggest factor." },
+    companyTypes: ["Digital / ad agencies", "SaaS, fintech aur edtech companies", "IT services (content teams)", "Freelance / remote clients"],
+    exampleCompanies: ["Accenture", "TCS", "Leo Burnett", "Cuemath"],
+    cities: [...METRO, "Remote"],
+    growth: [
+      { hi: "0-2 saal: Content Writer / Junior Copywriter.", en: "0-2 yrs: Content Writer or Junior Copywriter." },
+      { hi: "2-5 saal: Senior Copywriter / SEO Content Specialist.", en: "2-5 yrs: Senior Copywriter or SEO Content Specialist." },
+      { hi: "5+ saal: Content Strategist, Content Lead, Creative / Copy Head.", en: "5+ yrs: Content Strategist, Content Lead, Creative or Copy Head." },
+    ],
+    sources: [
+      { label: "AmbitionBox: Copywriter and Content Writer ₹1.8-7.3 L (1-8 yrs); Bengaluru ₹3-11.2 L; starting ~₹1.8 L", url: "https://www.ambitionbox.com/profile/copywriter-and-content-writer-salary", asOf: "2025" },
+      { label: "AmbitionBox: Copywriter ₹1.8-10 L (1-8 yrs, 2.6k salaries); Copywriter Consultant ₹4-13.4 L", url: "https://www.ambitionbox.com/profile/copywriter-salary", asOf: "Mar 2025" },
+    ],
+  },
 };
 
 const CATEGORY_EMPLOYERS: Record<string, string[]> = {
